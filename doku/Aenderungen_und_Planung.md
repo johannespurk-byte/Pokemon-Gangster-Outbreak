@@ -128,6 +128,7 @@ Ganz Kanto sieht verwüstet aus. Alle Werkzeuge liegen in `tools/apocalypse/` un
 | Musik II | 15 neue Stücke: Kampfmusik (wild, Trainer, Arena, Champion), Routen und Städte | tools/music/gang\_music.py |
 | Arena-Musik | eigenes Stück pro Arena: Yell Punkrock, Skull Boom-Bap, Neo-Rocket Marsch, Aqua/Magma Tribal, Plasma Kathedrale, Flare Electro-Disco, Galaktik Weltraum-Synth, Giovanni Mafia-Noir | tools/music/gang\_gym\_music.py |
 | Häuser | eigene Grundrisse und Banden-Deko für alle Stadthäuser, PALLET SLUMS als Verstecke von Silvers Crew, Museum in YELL TOWN mit Fossil-Schwarzmarkt | town\_rooms.py |
+| Strände | Fässer, Reifen, Müll, Schutt, Sandsäcke, Wracks und Giftpfützen auf dem Sand von Route 19, 20 und 21; drei Beutetaschen auf Route 19 und 20 | beach\_deco.py |
 | Texte | fast alle NPC-, Trainer-, Arena- und Liga-Texte im Banden-Stil, inklusive Sevii-Inseln; Hinweise wie Passwörter bleiben | route\_texts.py, route\_texts\_rest.py |
 
 Doppelte Grafik-Tiles der Original-Tilesets werden zusammengelegt; so passen bis zu 6 Bodenarten und rund 60 Deko-Teile in jede Stadt. Feste Objekte werden nur gesetzt, wenn alle Wege verbunden bleiben.
@@ -228,6 +229,6 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 
 - [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen
 - [ ] In engen Tilesets (GRAVE TOWN, FLARE CITY, CLASH CITY, Indigo Plateau) fehlen Bus, Lager, umgekippte Autos und Schrotthaufen
-- [ ] Route 17, 19, 20 und 21 Süd haben keine Deko, Route 19 und 20 keine zusätzlichen Beutetaschen, Route 17 (Radweg) keine Bots
+- [x] Strände von Route 19, 20 und 21 mit Wrack-Teilen, Route 19 und 20 mit zusätzlichen Beutetaschen (beach\_deco.py). Route 17 bleibt mit Absicht ohne Deko und Bots: Auf dem Gefälle des Radwegs würden Bodenteile das Rollen stoppen, und die Tore auf Route 16 und 18 haben Bots.
 - [ ] Im Intro prüfen, ob noch ein Pokémon-Ruf zu hören ist
 - [ ] Künstler mehrerer Schurken-Sprites in CREDITS\_GANGSTER\_OUTBREAK.md nachtragen
