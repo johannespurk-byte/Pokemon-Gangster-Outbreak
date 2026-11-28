@@ -170,8 +170,8 @@ MtMoon_B2F_Text_Grunt1PostBattle::
 	.string "money…$"
 
 MtMoon_B2F_Text_Grunt2Intro::
-	.string "We, TEAM ROCKET, still dig in MT.\n"
-	.string "MOON!\p"
+	.string "We, TEAM ROCKET, still dig in the\n"
+	.string "YELL MINE!\p"
 	.string "TEAM YELL can scream all they\n"
 	.string "want!$"
 

@@ -105,5 +105,5 @@ Route3_Text_RobinPostBattle::
 
 Route3_Text_RouteSign::
 	.string "ROUTE 3\p"
-	.string "MT. MOON AHEAD - TEAM YELL TURF$"
+	.string "YELL MINE AHEAD - TEAM YELL TURF$"
 

@@ -868,7 +868,7 @@ PewterCity_Text_ClefairyCameFromMoon::
 	.string "CLEFAIRY came from the moon.\n"
 	.string "That's the rumor.\p"
 	.string "TEAM YELL sells MOON STONES from\n"
-	.string "MT. MOON at triple price.$"
+	.string "the YELL MINE at triple price.$"
 
 PewterCity_Text_BrockOnlySeriousTrainerHere::
 	.string "TEAM YELL took over the GYM.\p"
@@ -922,7 +922,7 @@ PewterCity_Text_TrainerTipsEarningEXP::
 PewterCity_Text_CallPoliceIfInfoOnThieves::
 	.string "NOTICE!\p"
 	.string "Thieves have been stealing\n"
-	.string "fossils from MT. MOON.\p"
+	.string "fossils from the YELL MINE.\p"
 	.string "The PEWTER POLICE are gone. Good\n"
 	.string "luck.$"
 

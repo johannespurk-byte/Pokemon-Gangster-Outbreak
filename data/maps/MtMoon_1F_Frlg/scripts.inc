@@ -128,6 +128,6 @@ MtMoon_1F_Text_ZubatIsABloodsucker::
 	.string "is TEAM YELL's toll.$"
 
 MtMoon_1F_Text_BrockHelpsExcavateFossils::
-	.string "I dig for fossils under MT. MOON.\p"
+	.string "I dig for fossils in the YELL MINE.\p"
 	.string "TEAM YELL sells them in PEWTER. I\n"
 	.string "just want to study them!$"

@@ -83,7 +83,7 @@ REST.update({
 
 # --- PEWTER CITY: TEAM YELL turf
 REST.update({
-    ('PewterCity', 'ClefairyCameFromMoon'): "CLEFAIRY came from the moon. That's the rumor.|TEAM YELL sells MOON STONES from MT. MOON at triple price.",
+    ('PewterCity', 'ClefairyCameFromMoon'): "CLEFAIRY came from the moon. That's the rumor.|TEAM YELL sells MOON STONES from the YELL MINE at triple price.",
     ('PewterCity', 'ReallyYouHaveToGo'): "Really? You absolutely have to go! Before TEAM YELL takes it over!",
     ('PewterCity', 'DoYouKnowWhatImDoing'): "Psssst! Do you know what I'm doing? Hiding from TEAM YELL.",
     ('PewterCity', 'AskedToDeliverThis'): "Glad I caught up to you! I'm PROF. OAK's AIDE.|I sneaked past SILVER's crew to deliver this. Here you go.",

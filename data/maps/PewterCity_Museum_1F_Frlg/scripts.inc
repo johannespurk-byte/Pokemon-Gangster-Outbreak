@@ -288,5 +288,5 @@ PewterCity_Museum_1F_FossilDealerItems:
 
 PewterCity_Museum_1F_Text_FossilDealer::
 	.string "KLONK! BLACK MARKET FOSSILS.\p"
-	.string "Fresh from MT. MOON.\n"
+	.string "Fresh from the YELL MINE.\n"
 	.string "No questions asked.$"

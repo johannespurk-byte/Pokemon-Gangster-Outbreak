@@ -33,12 +33,12 @@ Route4_Text_CrissyPostBattle::
 	.string "Are you scared?$"
 
 Route4_Text_MtMoonEntrance::
-	.string "MT. MOON\n"
+	.string "YELL MINE\n"
 	.string "Tunnel Entrance$"
 
 Route4_Text_RouteSign::
 	.string "ROUTE 4\n"
-	.string "MT. MOON - CERULEAN CITY$"
+	.string "YELL MINE - CERULEAN CITY$"
 
 Text_MegaPunchTeach::
 	.string "A punch of roaring ferocity!\p"
