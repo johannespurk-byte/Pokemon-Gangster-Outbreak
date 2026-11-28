@@ -9,7 +9,7 @@ Route21_North_Text_RonaldDefeat::
 	.string "Gah! Swallowed water!$"
 
 Route21_North_Text_RonaldPostBattle::
-	.string "Ships from CINNABAR pass here\n"
+	.string "Ships from GALAXY ISLE pass here\n"
 	.string "every night.$"
 
 Route21_North_Text_WadeIntro::

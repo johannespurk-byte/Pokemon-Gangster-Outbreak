@@ -11,7 +11,7 @@ SSAnne_2F_Room5_EventScript_LittleBoy::
 
 SSAnne_2F_Room5_Text_HaveYouGoneToSafariZone::
 	.string "Have you been to the SAFARI ZONE\n"
-	.string "in FUCHSIA?\p"
+	.string "in PLASMA CITY?\p"
 	.string "Go before TEAM PLASMA “frees” all\n"
 	.string "the POKéMON!$"
 

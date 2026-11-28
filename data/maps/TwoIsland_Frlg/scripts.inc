@@ -257,7 +257,7 @@ TwoIsland_Text_BringingItemsFromDistantLands::
 
 TwoIsland_Text_FellowMovedFromCeladonCity::
 	.string "That fellow moved here from\n"
-	.string "CELADON.\p"
+	.string "CLASH CITY.\p"
 	.string "He couldn't stand AQUA and MAGMA\n"
 	.string "anymore.$"
 

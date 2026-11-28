@@ -6,8 +6,9 @@ DiglettsCave_NorthEntrance_EventScript_Hiker::
 	end
 
 DiglettsCave_NorthEntrance_RockTunnelPitchBlack::
-	.string "I went inside ROCK TUNNEL, but it's\n"
-	.string "pitch-black and scary in there.\p"
+	.string "I went inside SKULL TUNNEL, but\n"
+	.string "it's pitch-black and scary in\l"
+	.string "there.\p"
 	.string "If I could get a POKéMON to use\n"
 	.string "FLASH and light it up…$"
 

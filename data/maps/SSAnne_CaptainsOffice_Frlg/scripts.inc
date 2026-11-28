@@ -80,7 +80,7 @@ SSAnne_CaptainsOffice_Text_ExplainCut::
 	.string "Using CUT, you can chop down\n"
 	.string "small trees.\p"
 	.string "Why not try it with the trees\n"
-	.string "around VERMILION CITY?$"
+	.string "around NEO PORT?$"
 
 SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon::
 	.string "CAPTAIN: …Whew!\p"
@@ -89,7 +89,7 @@ SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon::
 	.string "The S.S. ANNE will set sail soon.\n"
 	.string "With or without ARCHER!\p"
 	.string "Farewell, until we return to\n"
-	.string "VERMILION!$"
+	.string "NEO PORT!$"
 
 SSAnne_CaptainsOffice_Text_YouHaveNoRoomForThis::
 	.string "Oh, no!\n"

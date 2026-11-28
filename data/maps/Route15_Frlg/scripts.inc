@@ -57,7 +57,7 @@ Route15_Text_GraceDefeat::
 	.string "My outfit! It's ruined!$"
 
 Route15_Text_GracePostBattle::
-	.string "The parties in FUCHSIA are wild\n"
+	.string "The parties in PLASMA CITY are wild\n"
 	.string "these days.$"
 
 Route15_Text_OliviaIntro::
@@ -101,7 +101,7 @@ Route15_Text_CeliaDefeat::
 	.string "Okay, okay! You win!$"
 
 Route15_Text_CeliaPostBattle::
-	.string "The road to FUCHSIA isn't safe.\p"
+	.string "The road to PLASMA CITY isn't safe.\p"
 	.string "Watch out!$"
 
 Route15_Text_YazminIntro::
@@ -119,7 +119,7 @@ Route15_Text_YazminPostBattle::
 
 Route15_Text_RouteSign::
 	.string "ROUTE 15\p"
-	.string "West to FUCHSIA CITY - PLASMA\n"
+	.string "West to PLASMA CITY - PLASMA\n"
 	.string "TERRITORY$"
 
 Route15_Text_MyaIntro::

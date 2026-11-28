@@ -7,7 +7,7 @@ DiglettsCave_SouthEntrance_EventScript_OldMan::
 
 DiglettsCave_SouthEntrance_Text_DiglettDugThisTunnel::
 	.string "DIGLETT dug this long tunnel!\p"
-	.string "It goes all the way to VIRIDIAN.\n"
+	.string "It goes all the way to ROCKET CITY.\n"
 	.string "The ROCKETS use it to smuggle\p"
 	.string "things.$"
 

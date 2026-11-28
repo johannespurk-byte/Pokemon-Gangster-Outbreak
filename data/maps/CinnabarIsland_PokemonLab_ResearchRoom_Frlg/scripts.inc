@@ -31,7 +31,7 @@ CinnabarIsland_PokemonLab_ResearchRoom_Text_LegendaryBirdEmail::
 	.string "Every gang in KANTO is hunting\n"
 	.string "them.\p"
 	.string "We plan to explore the cavern near\n"
-	.string "CERULEAN first.\p"
+	.string "SKULL HARBOR first.\p"
 	.string "From: POKéMON RESEARCH TEAM…$"
 
 CinnabarIsland_PokemonLab_ResearchRoom_Text_AnAmberPipe::

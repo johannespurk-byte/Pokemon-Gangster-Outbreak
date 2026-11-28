@@ -72,7 +72,7 @@ Route10_PokemonCenter_1F_Text_NuggetUselessSoldFor5000::
 	.string "right?$"
 
 Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender::
-	.string "They say ghosts haunt LAVENDER\n"
+	.string "They say ghosts haunt GRAVE\n"
 	.string "TOWN.\p"
 	.string "Even the gangs stay away from it.$"
 

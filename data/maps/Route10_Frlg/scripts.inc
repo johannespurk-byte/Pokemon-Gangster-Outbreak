@@ -72,7 +72,7 @@ Route10_Text_TrentDefeat::
 	.string "Like a rockslide!$"
 
 Route10_Text_TrentPostBattle::
-	.string "Head to CERULEAN if you want\n"
+	.string "Head to SKULL HARBOR if you want\n"
 	.string "trouble.$"
 
 Route10_Text_CarolIntro::
@@ -87,11 +87,11 @@ Route10_Text_CarolPostBattle::
 	.string "Not from you, though!$"
 
 Route10_Text_RockTunnelDetourToLavender::
-	.string "ROCK TUNNEL\n"
-	.string "Detour to LAVENDER TOWN$"
+	.string "SKULL TUNNEL\n"
+	.string "Detour to GRAVE TOWN$"
 
 Route10_Text_RockTunnel::
-	.string "ROCK TUNNEL$"
+	.string "SKULL TUNNEL$"
 
 Route10_Text_PowerPlant::
 	.string "POWER PLANT$"

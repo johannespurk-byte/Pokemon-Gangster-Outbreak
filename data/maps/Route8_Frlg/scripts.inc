@@ -110,8 +110,8 @@ Route8_Text_JuliaPostBattle::
 	.string "Not from you, though!$"
 
 Route8_Text_UndergroundPathSign::
-	.string "UNDERGROUND PATH\n"
-	.string "CELADON CITY - LAVENDER TOWN$"
+	.string "FLARE PASSAGE\n"
+	.string "CLASH CITY - GRAVE TOWN$"
 
 Route8_Text_EliIntro::
 	.string "I'm the toughest kid on this road.\n"
@@ -121,7 +121,7 @@ Route8_Text_EliDefeat::
 	.string "No fair! You're way too strong!$"
 
 Route8_Text_EliPostBattle::
-	.string "The road to SAFFRON isn't safe.\p"
+	.string "The road to FLARE CITY isn't safe.\p"
 	.string "Watch out!$"
 
 Route8_Text_EliNotEnoughMons::

@@ -38,7 +38,7 @@ Route4_Text_MtMoonEntrance::
 
 Route4_Text_RouteSign::
 	.string "ROUTE 4\n"
-	.string "YELL MINE - CERULEAN CITY$"
+	.string "YELL MINE - SKULL HARBOR$"
 
 Text_MegaPunchTeach::
 	.string "A punch of roaring ferocity!\p"

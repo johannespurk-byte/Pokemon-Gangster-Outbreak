@@ -923,18 +923,18 @@ PewterCity_Text_CallPoliceIfInfoOnThieves::
 	.string "NOTICE!\p"
 	.string "Thieves have been stealing\n"
 	.string "fossils from the YELL MINE.\p"
-	.string "The PEWTER POLICE are gone. Good\n"
-	.string "luck.$"
+	.string "The YELL TOWN POLICE are gone.\n"
+	.string "Good luck.$"
 
 PewterCity_Text_MuseumOfScience::
-	.string "PEWTER MUSEUM OF SCIENCE$"
+	.string "YELL TOWN MUSEUM OF SCIENCE$"
 
 PewterCity_Text_GymSign::
-	.string "PEWTER CITY POKéMON GYM\p"
+	.string "YELL TOWN POKéMON GYM\p"
 	.string "BOSS: PIERS - TEAM YELL$"
 
 PewterCity_Text_CitySign::
-	.string "PEWTER CITY\p"
+	.string "YELL TOWN\p"
 	.string "A Stone Gray City. Loud All Night.$"
 
 PewterCity_Text_OhPlayer::

@@ -129,5 +129,5 @@ MtMoon_1F_Text_ZubatIsABloodsucker::
 
 MtMoon_1F_Text_BrockHelpsExcavateFossils::
 	.string "I dig for fossils in the YELL MINE.\p"
-	.string "TEAM YELL sells them in PEWTER. I\n"
+	.string "TEAM YELL sells them in YELL TOWN. I\n"
 	.string "just want to study them!$"

@@ -64,7 +64,7 @@ PokemonTower_6F_Text_EmiliaDefeat::
 	.string "I did not foresee this!$"
 
 PokemonTower_6F_Text_EmiliaPostBattle::
-	.string "Beware the road to VIRIDIAN.$"
+	.string "Beware the road to ROCKET CITY.$"
 
 PokemonTower_6F_Text_JenniferIntro::
 	.string "The ghosts told me you'd come.$"

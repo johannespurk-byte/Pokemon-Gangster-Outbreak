@@ -693,7 +693,7 @@
     },
     {
       "id": "MAPSEC_PALLET_TOWN",
-      "name": "PALLET TOWN",
+      "name": "PALLET SLUMS",
       "x": 4,
       "y": 11,
       "width": 1,
@@ -701,7 +701,7 @@
     },
     {
       "id": "MAPSEC_VIRIDIAN_CITY",
-      "name": "VIRIDIAN CITY",
+      "name": "ROCKET CITY",
       "x": 4,
       "y": 8,
       "width": 1,
@@ -709,7 +709,7 @@
     },
     {
       "id": "MAPSEC_PEWTER_CITY",
-      "name": "PEWTER CITY",
+      "name": "YELL TOWN",
       "x": 4,
       "y": 4,
       "width": 1,
@@ -717,7 +717,7 @@
     },
     {
       "id": "MAPSEC_CERULEAN_CITY",
-      "name": "CERULEAN CITY",
+      "name": "SKULL HARBOR",
       "x": 14,
       "y": 3,
       "width": 1,
@@ -725,7 +725,7 @@
     },
     {
       "id": "MAPSEC_LAVENDER_TOWN",
-      "name": "LAVENDER TOWN",
+      "name": "GRAVE TOWN",
       "x": 18,
       "y": 6,
       "width": 1,
@@ -733,7 +733,7 @@
     },
     {
       "id": "MAPSEC_VERMILION_CITY",
-      "name": "VERMILION CITY",
+      "name": "NEO PORT",
       "x": 14,
       "y": 9,
       "width": 1,
@@ -741,7 +741,7 @@
     },
     {
       "id": "MAPSEC_CELADON_CITY",
-      "name": "CELADON CITY",
+      "name": "CLASH CITY",
       "x": 11,
       "y": 6,
       "width": 1,
@@ -749,7 +749,7 @@
     },
     {
       "id": "MAPSEC_FUCHSIA_CITY",
-      "name": "FUCHSIA CITY",
+      "name": "PLASMA CITY",
       "x": 12,
       "y": 12,
       "width": 1,
@@ -757,7 +757,7 @@
     },
     {
       "id": "MAPSEC_CINNABAR_ISLAND",
-      "name": "CINNABAR ISLAND",
+      "name": "GALAXY ISLE",
       "x": 4,
       "y": 14,
       "width": 1,
@@ -773,7 +773,7 @@
     },
     {
       "id": "MAPSEC_SAFFRON_CITY",
-      "name": "SAFFRON CITY",
+      "name": "FLARE CITY",
       "x": 14,
       "y": 6,
       "width": 1,
@@ -1023,7 +1023,7 @@
     },
     {
       "id": "MAPSEC_UNDERGROUND_PATH",
-      "name": "UNDERGROUND PATH",
+      "name": "FLARE PASSAGE",
       "x": 14,
       "y": 7,
       "width": 1,
@@ -1031,7 +1031,7 @@
     },
     {
       "id": "MAPSEC_UNDERGROUND_PATH_2",
-      "name": "UNDERGROUND PATH",
+      "name": "FLARE PASSAGE",
       "name_clone": true,
       "x": 12,
       "y": 6,
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "MAPSEC_DIGLETTS_CAVE",
-      "name": "DIGLETT'S CAVE",
+      "name": "SMUGGLER TUNNEL",
       "x": 15,
       "y": 9,
       "width": 1,
@@ -1048,7 +1048,7 @@
     },
     {
       "id": "MAPSEC_KANTO_VICTORY_ROAD",
-      "name": "VICTORY ROAD",
+      "name": "ROCKET ROAD",
       "x": 2,
       "y": 4,
       "width": 1,
@@ -1096,7 +1096,7 @@
     },
     {
       "id": "MAPSEC_ROCK_TUNNEL",
-      "name": "ROCK TUNNEL",
+      "name": "SKULL TUNNEL",
       "x": 18,
       "y": 5,
       "width": 1,
@@ -1104,7 +1104,7 @@
     },
     {
       "id": "MAPSEC_SEAFOAM_ISLANDS",
-      "name": "SEAFOAM ISLANDS",
+      "name": "PLASMA ISLES",
       "x": 8,
       "y": 14,
       "width": 1,
@@ -1120,7 +1120,7 @@
     },
     {
       "id": "MAPSEC_CERULEAN_CAVE",
-      "name": "CERULEAN CAVE",
+      "name": "SKULL DEN",
       "x": 13,
       "y": 3,
       "width": 1,
@@ -1360,7 +1360,7 @@
     },
     {
       "id": "MAPSEC_MT_EMBER",
-      "name": "MT. EMBER",
+      "name": "EMBER DIG",
       "x": 2,
       "y": 3,
       "width": 1,
@@ -1376,7 +1376,7 @@
     },
     {
       "id": "MAPSEC_ICEFALL_CAVE",
-      "name": "ICEFALL CAVE",
+      "name": "POACHER CAVE",
       "x": 3,
       "y": 4,
       "width": 1,
@@ -1401,7 +1401,7 @@
     },
     {
       "id": "MAPSEC_DOTTED_HOLE",
-      "name": "DOTTED HOLE",
+      "name": "SAPPHIRE PIT",
       "x": 16,
       "y": 8,
       "width": 1,

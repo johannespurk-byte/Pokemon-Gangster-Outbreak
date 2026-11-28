@@ -848,7 +848,7 @@ OneIsland_PokemonCenter_1F_Text_BillsFirstMonWasAbra::
 	.string "a gang once!$"
 
 OneIsland_PokemonCenter_1F_Text_BillsHometownInGoldenrod::
-	.string "You're from PALLET TOWN, right?\p"
+	.string "You're from PALLET SLUMS, right?\p"
 	.string "I heard it's quiet there. Well, it\n"
 	.string "was.\p"
 	.string "BILL's hometown is GOLDENROD\n"
@@ -865,7 +865,7 @@ OneIsland_PokemonCenter_1F_Text_BillCantStomachMilk::
 OneIsland_PokemonCenter_1F_Text_CameFromPalletDontKnowIt::
 	.string "Oh, a stranger! Hi! Where are you\n"
 	.string "from?\p"
-	.string "…PALLET TOWN? Never heard of it!\n"
+	.string "…PALLET SLUMS? Never heard of it!\n"
 	.string "Is that a gang?$"
 
 OneIsland_PokemonCenter_1F_Text_EnormousVolcanoOnIsland::

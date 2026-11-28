@@ -176,7 +176,7 @@ VermilionCity_PokemonFanClub_Text_ReceivedBikeVoucherFromChairman::
 
 VermilionCity_PokemonFanClub_Text_ExplainBikeVoucher::
 	.string "Take that BIKE VOUCHER to the\n"
-	.string "BIKE SHOP in CERULEAN.\p"
+	.string "BIKE SHOP in SKULL HARBOR.\p"
 	.string "They'll give you a BICYCLE for\n"
 	.string "free.\p"
 	.string "My FEAROW flies me everywhere, so\n"

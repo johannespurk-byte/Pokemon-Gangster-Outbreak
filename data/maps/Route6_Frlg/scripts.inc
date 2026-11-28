@@ -35,7 +35,7 @@ Route6_Text_KeigoDefeat::
 	.string "No fair! You're way too strong!$"
 
 Route6_Text_KeigoPostBattle::
-	.string "The road to VERMILION isn't safe.\p"
+	.string "The road to NEO PORT isn't safe.\p"
 	.string "Watch out!$"
 
 Route6_Text_JeffIntro::
@@ -73,6 +73,6 @@ Route6_Text_ElijahPostBattle::
 	.string "Don't tell my mom I battled you.$"
 
 Route6_Text_UndergroundPathSign::
-	.string "UNDERGROUND PATH\n"
-	.string "CERULEAN CITY - VERMILION CITY$"
+	.string "FLARE PASSAGE\n"
+	.string "SKULL HARBOR - NEO PORT$"
 

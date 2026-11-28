@@ -527,7 +527,7 @@ CeladonCity_GameCorner_Text_GymGuyAdvice::
 	.string "You have better things to do,\n"
 	.string "boss in the making!\p"
 	.string "ARCHIE and MAXIE run the\n"
-	.string "CELADON GYM together.\p"
+	.string "CLASH CITY GYM together.\p"
 	.string "WATER and FIRE in one team.\n"
 	.string "Bring something for both!$"
 

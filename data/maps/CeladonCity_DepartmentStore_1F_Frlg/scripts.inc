@@ -14,7 +14,7 @@ CeladonCity_DepartmentStore_1F_EventScript_FloorSign::
 	end
 
 CeladonCity_DepartmentStore_1F_Text_WelcomeToDeptStore::
-	.string "Welcome to the CELADON DEPT.\n"
+	.string "Welcome to the CLASH CITY DEPT.\n"
 	.string "STORE. What's left of it.\p"
 	.string "TEAM AQUA and TEAM MAGMA fight\n"
 	.string "over every floor.\p"

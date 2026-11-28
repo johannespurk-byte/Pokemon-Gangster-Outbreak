@@ -19,7 +19,7 @@ SSAnne_2F_Room4_Text_LamarDefeat::
 	.string "Oh my. You're rather strong.$"
 
 SSAnne_2F_Room4_Text_LamarPostBattle::
-	.string "The parties in VERMILION are wild\n"
+	.string "The parties in NEO PORT are wild\n"
 	.string "these days.$"
 
 SSAnne_2F_Room4_Text_DawnIntro::

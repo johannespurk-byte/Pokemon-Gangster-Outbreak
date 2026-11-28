@@ -122,8 +122,8 @@ Route9_Text_ChrisRematchIntro::
 	.string "those good-looking POKéMON.$"
 
 Route9_Text_DrewRematchIntro::
-	.string "I'm taking ROCK TUNNEL to go to\n"
-	.string "LAVENDER…\p"
+	.string "I'm taking SKULL TUNNEL to go to\n"
+	.string "GRAVE TOWN…\p"
 	.string "But I keep getting stopped by\n"
 	.string "everyone along the way…$"
 
@@ -550,7 +550,7 @@ Route20_Text_BarryRematchIntro::
 
 Route20_Text_ShirleyRematchIntro::
 	.string "Are you jealous that I'm\n"
-	.string "vacationing on SEAFOAM?$"
+	.string "vacationing on PLASMA ISLES?$"
 
 Route20_Text_TiffanyRematchIntro::
 	.string "I love floating with the fishes\n"
@@ -576,11 +576,11 @@ Route20_Text_NoraRematchIntro::
 	.string "And, they've grown bigger!$"
 
 Route20_Text_MissyRematchIntro::
-	.string "I swam here from CINNABAR ISLAND.\n"
+	.string "I swam here from GALAXY ISLE.\n"
 	.string "It wasn't easy, like I said.$"
 
 Route20_Text_MelissaRematchIntro::
-	.string "CINNABAR, in the west, has a LAB\n"
+	.string "GALAXY ISLE, in the west, has a LAB\n"
 	.string "for POKéMON.\p"
 	.string "My daddy works there.$"
 
@@ -632,7 +632,7 @@ Route25_Text_JoeyRematchIntro::
 
 Route25_Text_DanRematchIntro::
 	.string "Dad took me to a great party on\n"
-	.string "the S.S. ANNE at VERMILION CITY.$"
+	.string "the S.S. ANNE at NEO PORT.$"
 
 Route25_Text_FlintRematchIntro::
 	.string "I'm a cool guy.\n"

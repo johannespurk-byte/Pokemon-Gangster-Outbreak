@@ -64,7 +64,7 @@ PokemonTower_5F_Text_RuthDefeat::
 	.string "My mind… is spinning!$"
 
 PokemonTower_5F_Text_RuthPostBattle::
-	.string "Beware the road to VIRIDIAN.$"
+	.string "Beware the road to ROCKET CITY.$"
 
 PokemonTower_5F_Text_KarinaIntro::
 	.string "The ghosts told me you'd come.$"

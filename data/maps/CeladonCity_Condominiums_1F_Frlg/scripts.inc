@@ -83,7 +83,7 @@ CeladonCity_Condominiums_1F_Text_DaisyComesToBuyTea::
 	.string "Oh, hello, dearie. Did you enjoy my\n"
 	.string "TEA?\p"
 	.string "Are you, by any chance, from\n"
-	.string "PALLET TOWN?\p"
+	.string "PALLET SLUMS?\p"
 	.string "A girl from PALLET, DAISY, drinks\n"
 	.string "TEA every day.\p"
 	.string "She sneaks into the DEPT. STORE\n"
@@ -96,6 +96,6 @@ CeladonCity_Condominiums_1F_Text_Nidoran::
 	.string "NIDORAN♀: Kya kyaoo!$"
 
 CeladonCity_Condominiums_1F_Text_ManagersSuite::
-	.string "CELADON MANSION\n"
+	.string "CLASH CITY MANSION\n"
 	.string "Manager's Suite$"
 

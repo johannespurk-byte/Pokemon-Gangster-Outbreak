@@ -160,7 +160,7 @@ OneIsland_KindleRoad_Text_MikNotEnoughMons::
 
 OneIsland_KindleRoad_Text_RouteSign::
 	.string "This is KINDLE ROAD.\p"
-	.string "Go straight for MT. EMBER. Beware\n"
+	.string "Go straight for EMBER DIG. Beware\n"
 	.string "of diggers!$"
 
 OneIsland_KindleRoad_Text_EmberSpaSign::

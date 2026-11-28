@@ -22,7 +22,7 @@ ThreeIsland_House2_Text_CantMakeThisSpoonBend::
 
 ThreeIsland_House2_Text_IAdmireSabrina::
 	.string "Have you heard of LYSANDRE in\n"
-	.string "SAFFRON?\p"
+	.string "FLARE CITY?\p"
 	.string "He took over the GYM with TEAM\n"
 	.string "FLARE. Scary, but so stylish!$"
 

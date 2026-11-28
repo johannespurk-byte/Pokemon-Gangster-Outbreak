@@ -38,7 +38,8 @@ Route25_Text_FlintDefeat::
 	.string "Okay, okay! You win!$"
 
 Route25_Text_FlintPostBattle::
-	.string "The road to CERULEAN isn't safe.\p"
+	.string "The road to SKULL HARBOR isn't\n"
+	.string "safe.\p"
 	.string "Watch out!$"
 
 Route25_Text_KelseyIntro::
@@ -84,7 +85,7 @@ Route25_Text_FranklinDefeat::
 	.string "Whoa! Rolled right over me!$"
 
 Route25_Text_FranklinPostBattle::
-	.string "Head to CERULEAN if you want\n"
+	.string "Head to SKULL HARBOR if you want\n"
 	.string "trouble.$"
 
 Route25_Text_NobIntro::
@@ -121,6 +122,6 @@ Route25_Text_MistyHighHopesAboutThisPlace::
 
 Route25_Text_AreYouHereAlone::
 	.string "Are you here alone?\p"
-	.string "Out on CERULEAN's cape, you'd\n"
+	.string "Out on SKULL HARBOR's cape, you'd\n"
 	.string "better bring your crew.$"
 

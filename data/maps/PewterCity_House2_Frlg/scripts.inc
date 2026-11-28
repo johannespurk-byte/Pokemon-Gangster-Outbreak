@@ -21,5 +21,5 @@ PewterCity_House2_Text_MonsEasierCatchIfStatused::
 	.string "Sleep, poison, burn, or paralysis…\n"
 	.string "They all help.\p"
 	.string "But nothing's a sure thing. Ask\n"
-	.string "any gambler in CELADON.$"
+	.string "any gambler in CLASH CITY.$"
 

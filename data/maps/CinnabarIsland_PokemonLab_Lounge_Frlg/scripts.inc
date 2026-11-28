@@ -83,7 +83,7 @@ CinnabarIsland_PokemonLab_Lounge_EventScript_NormaAlreadyTraded::
 
 CinnabarIsland_PokemonLab_Lounge_Text_FoundFossilInMtMoon::
 	.string "I bought this fossil on the\n"
-	.string "black market in PEWTER.\p"
+	.string "black market in YELL TOWN.\p"
 	.string "Don't tell anyone where\n"
 	.string "it came from.$"
 

@@ -62,7 +62,7 @@ Route16_NorthEntrance_2F_Text_RidingTogetherOnNewBikes::
 Route16_NorthEntrance_2F_Text_ItsCeladonDeptStore::
 	.string "Let's look through the\n"
 	.string "binoculars…\p"
-	.string "It's the CELADON DEPT. STORE!\n"
+	.string "It's the CLASH CITY DEPT. STORE!\n"
 	.string "There's an AQUA flag on the roof!$"
 
 Route16_NorthEntrance_2F_Text_LongPathOverWater::

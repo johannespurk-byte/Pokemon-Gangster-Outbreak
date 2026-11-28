@@ -14,6 +14,6 @@ SSAnne_B1F_Room3_Text_DylanDefeat::
 	.string "Sunk! Totally sunk!$"
 
 SSAnne_B1F_Room3_Text_DylanPostBattle::
-	.string "Ships from VERMILION pass here\n"
+	.string "Ships from NEO PORT pass here\n"
 	.string "every night.$"
 

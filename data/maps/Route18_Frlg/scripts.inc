@@ -60,12 +60,12 @@ Route18_Text_JacobDefeat::
 	.string "Like a rockslide!$"
 
 Route18_Text_JacobPostBattle::
-	.string "Head to CELADON if you want\n"
+	.string "Head to CLASH CITY if you want\n"
 	.string "trouble.$"
 
 Route18_Text_RouteSign::
 	.string "ROUTE 18\n"
-	.string "CELADON CITY - FUCHSIA CITY$"
+	.string "CLASH CITY - PLASMA CITY$"
 
 Route18_Text_CyclingRoadSign::
 	.string "CYCLING ROAD\p"

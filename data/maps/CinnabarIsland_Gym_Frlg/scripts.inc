@@ -776,13 +776,13 @@ CinnabarIsland_Gym_Text_GymGuyPostVictory::
 	.string "have to wait!$"
 
 CinnabarIsland_Gym_Text_GymStatue::
-	.string "CINNABAR POKéMON GYM\n"
+	.string "GALAXY ISLE POKéMON GYM\n"
 	.string "LEADER: CYRUS\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 CinnabarIsland_Gym_Text_GymStatuePlayerWon::
-	.string "CINNABAR POKéMON GYM\n"
+	.string "GALAXY ISLE POKéMON GYM\n"
 	.string "LEADER: CYRUS\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

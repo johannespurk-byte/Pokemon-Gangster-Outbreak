@@ -494,7 +494,7 @@ CeruleanCity_Text_WantBrightRedBicycle::
 	.string "it.$"
 
 CeruleanCity_Text_ThisIsCeruleanCave::
-	.string "This is CERULEAN CAVE.\p"
+	.string "This is SKULL DEN.\p"
 	.string "Horribly strong POKéMON live\n"
 	.string "inside. Even TEAM SKULL stays out.\p"
 	.string "Only a very special TRAINER may\n"
@@ -505,7 +505,7 @@ CeruleanCity_Text_ThisIsCeruleanCave::
 	.string "something truly great.$"
 
 CeruleanCity_Text_CitySign::
-	.string "CERULEAN CITY\p"
+	.string "SKULL HARBOR\p"
 	.string "A Mysterious Blue Aura… and TEAM\n"
 	.string "SKULL$"
 
@@ -521,6 +521,6 @@ CeruleanCity_Text_BikeShopSign::
 	.string "BIKE SHOP$"
 
 CeruleanCity_Text_GymSign::
-	.string "CERULEAN CITY POKéMON GYM\p"
+	.string "SKULL HARBOR POKéMON GYM\p"
 	.string "BOSS: GUZMA - TEAM SKULL$"
 

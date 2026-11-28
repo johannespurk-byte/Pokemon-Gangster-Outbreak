@@ -134,7 +134,7 @@ RocketHideout_B4F_Text_GiovanniDefeat::
 RocketHideout_B4F_Text_GiovanniPostBattle::
 	.string "You raise your POKéMON with care,\n"
 	.string "and you fight like a boss.\p"
-	.string "Take the SILPH SCOPE. LAVENDER's\n"
+	.string "Take the SILPH SCOPE. GRAVE TOWN's\n"
 	.string "ghosts won't stop you.\p"
 	.string "We'll meet again, {PLAYER}.$"
 

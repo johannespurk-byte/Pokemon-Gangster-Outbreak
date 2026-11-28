@@ -92,7 +92,7 @@ Route11_Text_YasuDefeat::
 	.string "No fair! You're way too strong!$"
 
 Route11_Text_YasuPostBattle::
-	.string "The road to VERMILION isn't safe.\p"
+	.string "The road to NEO PORT isn't safe.\p"
 	.string "Watch out!$"
 
 Route11_Text_BernieIntro::
@@ -117,5 +117,5 @@ Route11_Text_DavePostBattle::
 	.string "Don't tell my mom I battled you.$"
 
 Route11_Text_DiglettsCave::
-	.string "DIGLETT'S CAVE$"
+	.string "SMUGGLER TUNNEL$"
 

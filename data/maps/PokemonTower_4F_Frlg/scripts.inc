@@ -45,5 +45,5 @@ PokemonTower_4F_Text_JodyDefeat::
 	.string "I did not foresee this!$"
 
 PokemonTower_4F_Text_JodyPostBattle::
-	.string "Beware the road to VIRIDIAN.$"
+	.string "Beware the road to ROCKET CITY.$"
 

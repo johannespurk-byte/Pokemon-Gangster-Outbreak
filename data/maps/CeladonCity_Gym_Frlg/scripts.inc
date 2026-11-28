@@ -214,13 +214,13 @@ CeladonCity_Gym_Text_MaryPostBattle::
 	.string "got.$"
 
 CeladonCity_Gym_Text_GymStatue::
-	.string "CELADON POKéMON GYM\n"
+	.string "CLASH CITY POKéMON GYM\n"
 	.string "LEADER: ARCHIE\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 CeladonCity_Gym_Text_GymStatuePlayerWon::
-	.string "CELADON POKéMON GYM\n"
+	.string "CLASH CITY POKéMON GYM\n"
 	.string "LEADER: ARCHIE\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

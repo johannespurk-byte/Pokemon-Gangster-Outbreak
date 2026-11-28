@@ -7,6 +7,7 @@ UndergroundPath_WestEntrance_EventScript_BaldingMan::
 
 UndergroundPath_WestEntrance_Text_SleepyMonNearCeladon::
 	.string "A sleepy POKéMON blocks a road\n"
-	.string "near CELADON too. Even the gangs\p"
+	.string "near CLASH CITY too. Even the\l"
+	.string "gangs\p"
 	.string "can't move it!$"
 

@@ -32,10 +32,10 @@ VermilionCity_House3_Text_Pidgey::
 	.string "PIDGEY: Kurukkoo!$"
 
 VermilionCity_House3_Text_DearPippiLetter::
-	.string "Dear PIPPI,\n"
-	.string "I hope you're safe.\p"
-	.string "They say TEAM FLARE owns SAFFRON\n"
-	.string "now. VERMILION belongs to ARCHER.\p"
+	.string "Dear PIPPI, I hope you're safe.\p"
+	.string "They say TEAM FLARE owns FLARE\n"
+	.string "CITY now. NEO PORT belongs to\l"
+	.string "ARCHER.\p"
 	.string "Stay inside after dark!$"
 
 VermilionCity_House3_Text_SendMyPidgeyToUnionRoom::

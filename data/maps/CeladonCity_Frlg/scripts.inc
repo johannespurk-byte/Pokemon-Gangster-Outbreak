@@ -103,7 +103,7 @@ CeladonCity_EventScript_GameCornerSign::
 	end
 
 CeladonCity_Text_GotMyKoffingInCinnabar::
-	.string "I got my KOFFING in CINNABAR.\p"
+	.string "I got my KOFFING in GALAXY ISLE.\p"
 	.string "It's nice, but it breathes poison\n"
 	.string "on anyone in a gang jacket.$"
 
@@ -114,7 +114,7 @@ CeladonCity_Text_GymIsGreatFullOfWomen::
 	.string "day!$"
 
 CeladonCity_Text_GameCornerIsBadForCitysImage::
-	.string "CELADON used to be beautiful.\p"
+	.string "CLASH CITY used to be beautiful.\p"
 	.string "Now it's AQUA on one side, MAGMA\n"
 	.string "on the other, and ROCKET slots in\p"
 	.string "the middle.$"
@@ -148,23 +148,23 @@ CeladonCity_Text_ExplainXAccuracyDireHit::
 	.string "techniques.\p"
 	.string "DIRE HIT jacks up the likelihood\n"
 	.string "of critical hits.\p"
-	.string "Get your items at the CELADON\n"
+	.string "Get your items at the CLASH CITY\n"
 	.string "DEPT. STORE!$"
 
 CeladonCity_Text_CitySign::
-	.string "CELADON CITY\p"
+	.string "CLASH CITY\p"
 	.string "Half Blue, Half Red. Pick a Side.$"
 
 CeladonCity_Text_GymSign::
-	.string "CELADON CITY POKéMON GYM\p"
+	.string "CLASH CITY POKéMON GYM\p"
 	.string "BOSSES: ARCHIE and MAXIE - AQUA\n"
 	.string "and MAGMA$"
 
 CeladonCity_Text_MansionSign::
-	.string "CELADON MANSION$"
+	.string "CLASH CITY MANSION$"
 
 CeladonCity_Text_DeptStoreSign::
-	.string "Find what's left at the CELADON\n"
+	.string "Find what's left at the CLASH CITY\n"
 	.string "DEPT. STORE!$"
 
 CeladonCity_Text_GuardSpecProtectsFromStatus::
@@ -173,7 +173,7 @@ CeladonCity_Text_GuardSpecProtectsFromStatus::
 	.string "from status-reduction moves during\l"
 	.string "battle.\p"
 	.string "Get your items at the\n"
-	.string "CELADON DEPT. STORE!$"
+	.string "CLASH CITY DEPT. STORE!$"
 
 CeladonCity_Text_PrizeExchangeSign::
 	.string "COINS exchanged for prizes!\n"

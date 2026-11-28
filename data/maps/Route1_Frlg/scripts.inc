@@ -41,7 +41,7 @@ Route1_Text_WorkAtPokeMartTakeSample::
 	.string "keep coming. Here!$"
 
 Route1_Text_ComeSeeUsIfYouNeedPokeBalls::
-	.string "The machine in VIRIDIAN sells\n"
+	.string "The machine in ROCKET CITY sells\n"
 	.string "POKé BALLS. If TEAM ROCKET left\p"
 	.string "any.$"
 
@@ -58,7 +58,7 @@ Route1_Text_CanJumpFromLedges::
 
 Route1_Text_RouteSign::
 	.string "ROUTE 1\n"
-	.string "PALLET TOWN - VIRIDIAN CITY$"
+	.string "PALLET SLUMS - ROCKET CITY$"
 
 
 @ Gangster Outbreak: gang trainers (tools/route_trainers.py)

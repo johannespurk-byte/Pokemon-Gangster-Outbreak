@@ -96,8 +96,8 @@ Route7_EastEntrance_Text_ThatTeaLooksTasty::
 Route7_EastEntrance_Text_ThanksIllShareTeaWithGuards::
 	.string "Huh? For me? Gee, thanks! … … Glug,\n"
 	.string "glug… … … Gulp…\p"
-	.string "Going to SAFFRON? TEAM FLARE runs\n"
-	.string "it now… … … Go on through.\p"
+	.string "Going to FLARE CITY? TEAM FLARE\n"
+	.string "runs it now… … … Go on through.\p"
 	.string "I'll share this TEA with the other\n"
 	.string "guards!$"
 

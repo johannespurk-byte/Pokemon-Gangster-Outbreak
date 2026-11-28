@@ -25,7 +25,7 @@ TwoIsland_PokemonCenter_1F_EventScript_BugCatcher::
 TwoIsland_PokemonCenter_1F_Text_HaveYouVisitedGameCorner::
 	.string "Have you been to the GAME CORNER?\p"
 	.string "It's honest, unlike the ROCKET\n"
-	.string "one in CELADON!$"
+	.string "one in CLASH CITY!$"
 
 TwoIsland_PokemonCenter_1F_Text_OldLadyLivesOutOnCape::
 	.string "Not many people live on TWO\n"

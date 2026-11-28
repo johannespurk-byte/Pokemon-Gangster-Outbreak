@@ -14,7 +14,7 @@ Route14_Text_CarterDefeat::
 	.string "Whoa! Rolled right over me!$"
 
 Route14_Text_CarterPostBattle::
-	.string "Head to FUCHSIA if you want\n"
+	.string "Head to PLASMA CITY if you want\n"
 	.string "trouble.$"
 
 Route14_Text_MitchIntro::
@@ -120,7 +120,7 @@ Route14_Text_MalikPostBattle::
 
 Route14_Text_RouteSign::
 	.string "ROUTE 14\p"
-	.string "West to FUCHSIA CITY - PLASMA\n"
+	.string "West to PLASMA CITY - PLASMA\n"
 	.string "TERRITORY$"
 
 Route14_Text_KiriIntro::

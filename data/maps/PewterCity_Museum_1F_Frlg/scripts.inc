@@ -214,7 +214,7 @@ PewterCity_Museum_1F_Text_DoYouKnowWhatAmberIs::
 PewterCity_Museum_1F_Text_AmberContainsGeneticMatter::
 	.string "AMBER holds the genes of\n"
 	.string "ancient POKéMON.\p"
-	.string "The LAB on CINNABAR ISLAND can\n"
+	.string "The LAB on GALAXY ISLE can\n"
 	.string "bring them back to life.$"
 
 PewterCity_Museum_1F_Text_AmberIsFossilizedSap::

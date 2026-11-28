@@ -193,7 +193,7 @@ FourIsland_Text_LoreleiHasLotsOfStuffedDolls::
 FourIsland_Text_MadeSlushieUsingIcefallCaveIce::
 	.string "Ooh, chilly!\p"
 	.string "I made a slushie with ice from\n"
-	.string "ICEFALL CAVE. Watch out for\p"
+	.string "POACHER CAVE. Watch out for\p"
 	.string "poachers in there!$"
 
 FourIsland_Text_LoreleisHouse::

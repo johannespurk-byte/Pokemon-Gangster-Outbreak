@@ -34,7 +34,7 @@ CeladonCity_PokemonCenter_1F_Text_PokeFluteAwakensSleepingMons::
 
 CeladonCity_PokemonCenter_1F_Text_RodeHereFromFuchsia::
 	.string "I rode up CYCLING ROAD from\n"
-	.string "FUCHSIA.\p"
+	.string "PLASMA CITY.\p"
 	.string "TEAM AQUA chased me the whole\n"
 	.string "way!$"
 

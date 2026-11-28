@@ -145,42 +145,42 @@ PalletTown_PlayersHouse_1F_EventScript_Lookout7::
 PalletTown_PlayersHouse_1F_Text_Lookout0::
 	.string "TINO: Lookout report, boss!\p"
 	.string "PIERS runs the GYM in\n"
-	.string "PEWTER CITY. Start there!$"
+	.string "YELL TOWN. Start there!$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout1::
 	.string "TINO: Lookout report, boss!\p"
 	.string "GUZMA took over the GYM\n"
-	.string "in CERULEAN CITY.$"
+	.string "in SKULL HARBOR.$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout2::
 	.string "TINO: Lookout report, boss!\p"
 	.string "ARCHER holds the GYM in\n"
-	.string "VERMILION CITY.$"
+	.string "NEO PORT.$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout3::
 	.string "TINO: Lookout report, boss!\p"
 	.string "ARCHIE and MAXIE share the\n"
-	.string "GYM in CELADON CITY.$"
+	.string "GYM in CLASH CITY.$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout4::
 	.string "TINO: Lookout report, boss!\p"
 	.string "GHETSIS sits in the GYM\n"
-	.string "of FUCHSIA CITY.$"
+	.string "of PLASMA CITY.$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout5::
 	.string "TINO: Lookout report, boss!\p"
 	.string "LYSANDRE rules the GYM in\n"
-	.string "SAFFRON CITY.$"
+	.string "FLARE CITY.$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout6::
 	.string "TINO: Lookout report, boss!\p"
 	.string "CYRUS hides in the GYM on\n"
-	.string "CINNABAR ISLAND.$"
+	.string "GALAXY ISLE.$"
 
 PalletTown_PlayersHouse_1F_Text_Lookout7::
 	.string "TINO: Lookout report, boss!\p"
 	.string "GIOVANNI himself waits in\n"
-	.string "VIRIDIAN CITY. Make him proud!$"
+	.string "ROCKET CITY. Make him proud!$"
 
 PalletTown_PlayersHouse_1F_Text_LookoutLeague::
 	.string "TINO: Eight BADGES, boss!\p"

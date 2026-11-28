@@ -364,7 +364,7 @@ Route25_SeaCottage_Text_YouveGotTooMuchStuff::
 
 Route25_SeaCottage_Text_SSAnnePartyYouGoInstead::
 	.string "The S.S. ANNE is docked in\n"
-	.string "VERMILION.\p"
+	.string "NEO PORT.\p"
 	.string "ARCHER and TEAM ROCKET threw a\n"
 	.string "party on board. They invited me.\p"
 	.string "I'm not going near that crowd.\p"

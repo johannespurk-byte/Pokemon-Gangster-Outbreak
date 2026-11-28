@@ -197,7 +197,7 @@ SaffronCity_Gym_Text_CameronDefeat::
 
 SaffronCity_Gym_Text_CameronPostBattle::
 	.string "There used to be two POKéMON GYMS\n"
-	.string "in SAFFRON.\p"
+	.string "in FLARE CITY.\p"
 	.string "The FIGHTING DOJO next door lost\n"
 	.string "its GYM status, though.\p"
 	.string "We simply creamed them when we\n"
@@ -226,13 +226,13 @@ SaffronCity_Gym_Text_GymGuyPostVictory::
 	.string "fashion show is over!$"
 
 SaffronCity_Gym_Text_GymStatue::
-	.string "SAFFRON POKéMON GYM\n"
+	.string "FLARE CITY POKéMON GYM\n"
 	.string "LEADER: LYSANDRE\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 SaffronCity_Gym_Text_GymStatuePlayerWon::
-	.string "SAFFRON POKéMON GYM\n"
+	.string "FLARE CITY POKéMON GYM\n"
 	.string "LEADER: LYSANDRE\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

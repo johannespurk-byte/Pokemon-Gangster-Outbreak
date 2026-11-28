@@ -486,7 +486,7 @@ PalletTown_Text_RivalsHouse::
 	.string "Or don't come at all.$"
 
 PalletTown_Text_TownSign::
-	.string "PALLET TOWN\n"
+	.string "PALLET SLUMS\n"
 	.string "SILVER'S TURF.\p"
 	.string "Outsiders keep out!$"
 

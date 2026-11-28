@@ -183,13 +183,13 @@ PewterCity_Gym_Text_YoureChampMaterial::
 	.string "material!$"
 
 PewterCity_Gym_Text_GymStatue::
-	.string "PEWTER POKéMON GYM\n"
+	.string "YELL TOWN POKéMON GYM\n"
 	.string "LEADER: PIERS\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 PewterCity_Gym_Text_GymStatuePlayerWon::
-	.string "PEWTER POKéMON GYM\n"
+	.string "YELL TOWN POKéMON GYM\n"
 	.string "LEADER: PIERS\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

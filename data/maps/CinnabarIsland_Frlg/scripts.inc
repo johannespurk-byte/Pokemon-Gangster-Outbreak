@@ -368,7 +368,7 @@ CinnabarIsland_Text_ScientistsExperimentInMansion::
 	.string "same.$"
 
 CinnabarIsland_Text_IslandSign::
-	.string "CINNABAR ISLAND\p"
+	.string "GALAXY ISLE\p"
 	.string "TEAM GALACTIC's Island of\n"
 	.string "Science$"
 
@@ -376,7 +376,7 @@ CinnabarIsland_Text_PokemonLab::
 	.string "POKéMON LAB$"
 
 CinnabarIsland_Text_GymSign::
-	.string "CINNABAR ISLAND POKéMON GYM\p"
+	.string "GALAXY ISLE POKéMON GYM\p"
 	.string "BOSS: CYRUS - TEAM GALACTIC$"
 
 CinnabarIsland_Text_HeyIfItIsntPlayer::
@@ -412,14 +412,14 @@ CinnabarIsland_Text_IllBeWaitingInPokeCenter::
 
 CinnabarIsland_Text_MyPalsBoatArrived::
 	.string "Looks like my pal's boat arrived.\p"
-	.string "He sent it all the way to CINNABAR\n"
-	.string "to pick me up.$"
+	.string "He sent it all the way to GALAXY\n"
+	.string "ISLE to pick me up.$"
 
 CinnabarIsland_Text_IfYouHaveTriPassYouCanGoAgain::
 	.string "Long cruise, huh?\p"
 	.string "My buddy CELIO liked you.\p"
 	.string "He'd welcome you anytime.\p"
 	.string "With a TRI-PASS, you can take the\n"
-	.string "ferry from VERMILION PORT.\p"
+	.string "ferry from NEO PORT.\p"
 	.string "Thanks for coming along!$"
 

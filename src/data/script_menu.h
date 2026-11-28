@@ -833,7 +833,7 @@ static const u8 gText_SeviiIslands[] = _("SEVII ISLANDS");
 static const u8 gText_OneIsland[] = _("ONE ISLAND");
 static const u8 gText_TwoIsland[] = _("TWO ISLAND");
 static const u8 gText_ThreeIsland[] = _("THREE ISLAND");
-static const u8 gText_Vermilion[] = _("VERMILION");
+static const u8 gText_Vermilion[] = _("NEO PORT");
 
 static const struct MenuAction sMultichoiceList_Island23[] = {
     {gText_TwoIsland},

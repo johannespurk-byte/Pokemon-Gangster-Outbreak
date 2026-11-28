@@ -30,7 +30,7 @@ Route21_South_Text_RolandDefeat::
 	.string "Sunk! Totally sunk!$"
 
 Route21_South_Text_RolandPostBattle::
-	.string "Ships from CINNABAR pass here\n"
+	.string "Ships from GALAXY ISLE pass here\n"
 	.string "every night.$"
 
 Route21_South_Text_ClaudeIntro::

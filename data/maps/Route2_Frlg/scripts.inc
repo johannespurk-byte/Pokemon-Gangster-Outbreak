@@ -11,10 +11,10 @@ Route2_EventScript_DiglettsCaveSign::
 
 Route2_Text_RouteSign::
 	.string "ROUTE 2\n"
-	.string "VIRIDIAN CITY - PEWTER CITY$"
+	.string "ROCKET CITY - YELL TOWN$"
 
 Route2_Text_DiglettsCave::
-	.string "DIGLETT'S CAVE$"
+	.string "SMUGGLER TUNNEL$"
 
 
 @ Gangster Outbreak: gang trainers (tools/route_trainers.py)
@@ -47,7 +47,7 @@ Route2_Text_GangTrainer2Defeat:
 	.string "Okay, okay! You win!$"
 
 Route2_Text_GangTrainer2Post:
-	.string "The road to VIRIDIAN isn't safe.\p"
+	.string "The road to ROCKET CITY isn't safe.\p"
 	.string "Watch out!$"
 
 Route2_EventScript_GangTrainer3::

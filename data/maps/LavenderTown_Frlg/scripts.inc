@@ -70,7 +70,7 @@ LavenderTown_Text_GhostsAppearedInTower::
 	.string "the gangs killed.$"
 
 LavenderTown_Text_TownSign::
-	.string "LAVENDER TOWN\p"
+	.string "GRAVE TOWN\p"
 	.string "Too Quiet for the Gangs$"
 
 LavenderTown_Text_SilphScopeNotice::
@@ -79,7 +79,7 @@ LavenderTown_Text_SilphScopeNotice::
 	.string "SILPH CO.$"
 
 LavenderTown_Text_VolunteerPokemonHouse::
-	.string "LAVENDER VOLUNTEER\n"
+	.string "GRAVE TOWN VOLUNTEER\n"
 	.string "POKéMON HOUSE$"
 
 LavenderTown_Text_PokemonTowerSign::

@@ -123,7 +123,7 @@ ViridianForest_Text_CharlieDefeat::
 	.string "No fair! You're way too strong!$"
 
 ViridianForest_Text_CharliePostBattle::
-	.string "The road to VIRIDIAN isn't safe.\p"
+	.string "The road to ROCKET CITY isn't safe.\p"
 	.string "Watch out!$"
 
 ViridianForest_Text_RanOutOfPokeBalls::
@@ -161,6 +161,6 @@ ViridianForest_Text_WeakenMonsBeforeCapture::
 
 ViridianForest_Text_LeavingViridianForest::
 	.string "LEAVING VIRIDIAN FOREST\p"
-	.string "PEWTER CITY AHEAD - TEAM YELL\n"
+	.string "YELL TOWN AHEAD - TEAM YELL\n"
 	.string "TURF$"
 

@@ -39,7 +39,7 @@ Route20_Text_BarryDefeat::
 	.string "Gah! Swallowed water!$"
 
 Route20_Text_BarryPostBattle::
-	.string "Ships from CINNABAR pass here\n"
+	.string "Ships from GALAXY ISLE pass here\n"
 	.string "every night.$"
 
 Route20_Text_ShirleyIntro::
@@ -50,7 +50,7 @@ Route20_Text_ShirleyDefeat::
 	.string "Sunk! Totally sunk!$"
 
 Route20_Text_ShirleyPostBattle::
-	.string "Ships from CINNABAR pass here\n"
+	.string "Ships from GALAXY ISLE pass here\n"
 	.string "every night.$"
 
 Route20_Text_TiffanyIntro::
@@ -126,7 +126,7 @@ Route20_Text_MissyDefeat::
 	.string "Okay, okay! You win!$"
 
 Route20_Text_MissyPostBattle::
-	.string "The road to CINNABAR isn't safe.\p"
+	.string "The road to GALAXY ISLE isn't safe.\p"
 	.string "Watch out!$"
 
 Route20_Text_MelissaIntro::
@@ -140,7 +140,7 @@ Route20_Text_MelissaPostBattle::
 	.string "your eyes open.$"
 
 Route20_Text_SeafoamIslands::
-	.string "SEAFOAM ISLANDS$"
+	.string "PLASMA ISLES$"
 
 Route20_Text_MistyTrainsHere::
 	.string "Strong TRAINERS and WATER\n"

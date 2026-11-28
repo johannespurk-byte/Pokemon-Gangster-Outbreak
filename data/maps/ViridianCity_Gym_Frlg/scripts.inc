@@ -377,13 +377,13 @@ ViridianCity_Gym_Text_GymGuyPostVictory::
 	.string "himself!$"
 
 ViridianCity_Gym_Text_GymStatue::
-	.string "VIRIDIAN POKéMON GYM\n"
+	.string "ROCKET CITY POKéMON GYM\n"
 	.string "LEADER: ?\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 ViridianCity_Gym_Text_GymStatuePlayerWon::
-	.string "VIRIDIAN POKéMON GYM\n"
+	.string "ROCKET CITY POKéMON GYM\n"
 	.string "LEADER: GIOVANNI\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"
@@ -435,10 +435,11 @@ ViridianCity_Gym_Text_GangIntroSilverLeaves::
 	.string "this family, not some recruit!$"
 
 ViridianCity_Gym_Text_GangIntroGiovanniDex::
-	.string "GIOVANNI: My son has fire.\n"
-	.string "Good. You'll need it too.\p"
+	.string "GIOVANNI: My son has fire. Good.\n"
+	.string "You'll need it too.\p"
 	.string "Take this. A POKéDEX - stolen from\n"
-	.string "a certain professor in PALLET TOWN.\p"
+	.string "a certain professor in PALLET\l"
+	.string "SLUMS.\p"
 	.string "Our people upgraded it. It records\n"
 	.string "every POKéMON in the world.$"
 
@@ -458,7 +459,7 @@ ViridianCity_Gym_Text_GangIntroMission::
 	.string "again. Beat the GYM LEADERS to climb\l"
 	.string "the ranks. Reach UNDERBOSS,\l"
 	.string "and I'll test you myself.\p"
-	.string "ROUTE 2 lies north of VIRIDIAN.\n"
+	.string "ROUTE 2 lies north of ROCKET CITY.\n"
 	.string "Now go.$"
 
 ViridianCity_Gym_Text_GiovanniHQ::

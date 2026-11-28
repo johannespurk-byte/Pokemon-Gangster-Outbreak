@@ -12,7 +12,7 @@ Route3_EventScript_RouteSign::
 Route3_Text_TunnelFromCeruleanTiring::
 	.string "Whew… I better take a rest…\p"
 	.string "I ran all the way from TEAM SKULL\n"
-	.string "in CERULEAN!$"
+	.string "in SKULL HARBOR!$"
 
 Route3_Text_ColtonIntro::
 	.string "PIERS says kids can't fight. I'll\n"
@@ -88,7 +88,7 @@ Route3_Text_JamesDefeat::
 	.string "No fair! You're way too strong!$"
 
 Route3_Text_JamesPostBattle::
-	.string "The road to PEWTER isn't safe.\p"
+	.string "The road to YELL TOWN isn't safe.\p"
 	.string "Watch out!$"
 
 Route3_Text_RobinIntro::

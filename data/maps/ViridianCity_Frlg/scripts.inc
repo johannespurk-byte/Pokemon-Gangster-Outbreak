@@ -244,7 +244,7 @@ ViridianCity_EventScript_DoTutorialBattle::
 ViridianCity_Text_CanCarryMonsAnywhere::
 	.string "POKé BALLS on your belt! So you're\n"
 	.string "one of GIOVANNI's new recruits?\p"
-	.string "Keep them close. In VIRIDIAN,\n"
+	.string "Keep them close. In ROCKET CITY,\n"
 	.string "even POKéMON get pickpocketed.$"
 
 ViridianCity_Text_GymClosedWonderWhoLeaderIs::
@@ -253,7 +253,8 @@ ViridianCity_Text_GymClosedWonderWhoLeaderIs::
 	.string "there.$"
 
 ViridianCity_Text_ViridiansGymLeaderReturned::
-	.string "VIRIDIAN GYM's LEADER returned!$"
+	.string "ROCKET CITY GYM's LEADER\n"
+	.string "returned!$"
 
 ViridianCity_Text_WantToKnowAboutCaterpillarMons::
 	.string "Want to know about the two kinds\n"
@@ -275,7 +276,8 @@ ViridianCity_Text_GrandpaHasntHadCoffeeYet::
 	.string "ROCKET spy before his coffee.$"
 
 ViridianCity_Text_GoShoppingInPewterOccasionally::
-	.string "I go shopping in PEWTER sometimes.\p"
+	.string "I go shopping in YELL TOWN\n"
+	.string "sometimes.\p"
 	.string "TEAM YELL makes noise all night,\n"
 	.string "but at least they don't steal.$"
 
@@ -336,7 +338,7 @@ ViridianCity_Text_TooBusyForTeachyTV::
 	.string "But knowledge keeps you alive.$"
 
 ViridianCity_Text_CitySign::
-	.string "VIRIDIAN CITY\p"
+	.string "ROCKET CITY\p"
 	.string "GIOVANNI's City. Keep Walking.$"
 
 ViridianCity_Text_CatchMonsForEasierBattles::
@@ -352,9 +354,10 @@ ViridianCity_Text_MovesLimitedByPP::
 	.string "POKéMON at a POKéMON CENTER.$"
 
 ViridianCity_Text_GymSign::
-	.string "VIRIDIAN CITY POKéMON GYM\p"
+	.string "ROCKET CITY POKéMON GYM\p"
 	.string "BOSS: GIOVANNI - TEAM ROCKET HQ$"
 
 ViridianCity_Text_GymDoorsAreLocked::
-	.string "VIRIDIAN GYM's doors are locked…$"
+	.string "ROCKET CITY GYM's doors are\n"
+	.string "locked…$"
 

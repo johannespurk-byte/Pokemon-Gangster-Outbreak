@@ -59,7 +59,7 @@ Route9_Text_JeremyDefeat::
 	.string "Whoa! Rolled right over me!$"
 
 Route9_Text_JeremyPostBattle::
-	.string "Head to CERULEAN if you want\n"
+	.string "Head to SKULL HARBOR if you want\n"
 	.string "trouble.$"
 
 Route9_Text_BriceIntro::
@@ -82,7 +82,8 @@ Route9_Text_BrentDefeat::
 	.string "No fair! You're way too strong!$"
 
 Route9_Text_BrentPostBattle::
-	.string "The road to CERULEAN isn't safe.\p"
+	.string "The road to SKULL HARBOR isn't\n"
+	.string "safe.\p"
 	.string "Watch out!$"
 
 Route9_Text_AlanIntro::
@@ -109,5 +110,5 @@ Route9_Text_ConnerPostBattle::
 
 Route9_Text_RouteSign::
 	.string "ROUTE 9\n"
-	.string "CERULEAN CITY - ROCK TUNNEL$"
+	.string "SKULL HARBOR - SKULL TUNNEL$"
 

@@ -299,27 +299,27 @@ VermilionCity_Text_SSAnneVisitsOnceAYear::
 	.string "POKéMON, they say.$"
 
 VermilionCity_Text_CitySign::
-	.string "VERMILION CITY\p"
+	.string "NEO PORT\p"
 	.string "ROCKET HARBOR$"
 
 VermilionCity_Text_SnorlaxBlockingRoute12::
 	.string "NOTICE!\p"
 	.string "ROUTE 12 may be blocked off by a\n"
 	.string "sleeping POKéMON.\p"
-	.string "Detour through ROCK TUNNEL to\n"
-	.string "LAVENDER TOWN.\p"
-	.string "VERMILION POLICE$"
+	.string "Detour through SKULL TUNNEL to\n"
+	.string "GRAVE TOWN.\p"
+	.string "NEO PORT POLICE$"
 
 VermilionCity_Text_PokemonFanClubSign::
 	.string "POKéMON FAN CLUB\p"
 	.string "No gang colors inside!$"
 
 VermilionCity_Text_GymSign::
-	.string "VERMILION CITY POKéMON GYM\p"
+	.string "NEO PORT POKéMON GYM\p"
 	.string "BOSS: ARCHER - TEAM ROCKET$"
 
 VermilionCity_Text_VermilionHarbor::
-	.string "VERMILION HARBOR$"
+	.string "NEO PORT HARBOR$"
 
 VermilionCity_Text_WelcomeToTheSSAnne::
 	.string "Welcome to the S.S. ANNE!$"

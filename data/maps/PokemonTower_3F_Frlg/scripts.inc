@@ -34,7 +34,7 @@ PokemonTower_3F_Text_CarlyDefeat::
 	.string "I did not foresee this!$"
 
 PokemonTower_3F_Text_CarlyPostBattle::
-	.string "Beware the road to VIRIDIAN.$"
+	.string "Beware the road to ROCKET CITY.$"
 
 PokemonTower_3F_Text_PatriciaIntro::
 	.string "Your future is dark.\p"

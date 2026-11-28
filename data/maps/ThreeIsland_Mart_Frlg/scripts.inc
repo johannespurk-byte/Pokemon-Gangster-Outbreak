@@ -36,7 +36,7 @@ ThreeIsland_Mart_EventScript_Youngster::
 	end
 
 ThreeIsland_Mart_Text_TrueThatCeldadonDeptStoreBigger::
-	.string "Is it true? The CELADON DEPT.\n"
+	.string "Is it true? The CLASH CITY DEPT.\n"
 	.string "STORE is huge?\p"
 	.string "And AQUA and MAGMA fight over it?$"
 

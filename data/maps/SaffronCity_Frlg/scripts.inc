@@ -193,14 +193,14 @@ SaffronCity_Text_HesTakingASnooze::
 	.string "Hah! He's taking a snooze!$"
 
 SaffronCity_Text_CitySign::
-	.string "SAFFRON CITY\p"
+	.string "FLARE CITY\p"
 	.string "TEAM FLARE's Shining Golden City$"
 
 SaffronCity_Text_FightingDojo::
 	.string "FIGHTING DOJO$"
 
 SaffronCity_Text_GymSign::
-	.string "SAFFRON CITY POKéMON GYM\p"
+	.string "FLARE CITY POKéMON GYM\p"
 	.string "BOSS: LYSANDRE - TEAM FLARE$"
 
 SaffronCity_Text_FullHealCuresStatus::

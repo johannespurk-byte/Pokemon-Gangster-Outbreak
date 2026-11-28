@@ -124,7 +124,7 @@ RockTunnel_1F_Text_ArianaPostBattle::
 	.string "Or maybe your crew!$"
 
 RockTunnel_1F_Text_RouteSign::
-	.string "ROCK TUNNEL\p"
-	.string "CERULEAN CITY - LAVENDER TOWN. No\n"
+	.string "SKULL TUNNEL\p"
+	.string "SKULL HARBOR - GRAVE TOWN. No\n"
 	.string "Lights, No Laws.$"
 

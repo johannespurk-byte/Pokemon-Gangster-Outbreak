@@ -6,8 +6,8 @@ Route7_EventScript_UndergroundPathSign::
 	end
 
 Route7_Text_UndergroundPathSign::
-	.string "UNDERGROUND PATH\n"
-	.string "CELADON CITY - LAVENDER TOWN$"
+	.string "FLARE PASSAGE\n"
+	.string "CLASH CITY - GRAVE TOWN$"
 
 
 @ Gangster Outbreak: gang trainers (tools/route_trainers.py)

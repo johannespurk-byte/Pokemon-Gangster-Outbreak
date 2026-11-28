@@ -38,6 +38,6 @@ FourIsland_Mart_Text_LoreleiGrewUpOnThisIsland::
 
 FourIsland_Mart_Text_IcefallCaveIsFrigid::
 	.string "The SEVII ISLANDS are warm,\n"
-	.string "except ICEFALL CAVE.\p"
+	.string "except POACHER CAVE.\p"
 	.string "And poachers hide in there!$"
 

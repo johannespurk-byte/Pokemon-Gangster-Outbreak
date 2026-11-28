@@ -46,7 +46,7 @@ Route18_EastEntrance_2F_EventScript_AlreadyTraded::
 Route18_EastEntrance_2F_Text_PalletTownInWest::
 	.string "Let's look through the\n"
 	.string "binoculars…\p"
-	.string "PALLET TOWN is in the west.\n"
+	.string "PALLET SLUMS is in the west.\n"
 	.string "SILVER's turf.$"
 
 Route18_EastEntrance_2F_Text_PeopleSwimming::

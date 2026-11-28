@@ -19,14 +19,14 @@ Route11_EastEntrance_1F_Text_ManInLavenderRatesNames::
 	.string "up good names for POKéMON?\p"
 	.string "Especially if you've caught a\n"
 	.string "whole bunch?\p"
-	.string "In LAVENDER TOWN, there's a man\n"
+	.string "In GRAVE TOWN, there's a man\n"
 	.string "who rates POKéMON nicknames.\p"
 	.string "He can even help you rename your\n"
 	.string "POKéMON, too.$"
 
 Route11_EastEntrance_1F_Text_RockTunnelToReachLavender::
-	.string "If you want to reach LAVENDER\n"
-	.string "TOWN, take ROCK TUNNEL.\p"
-	.string "It starts north of CERULEAN, in\n"
+	.string "If you want to reach GRAVE\n"
+	.string "TOWN, take SKULL TUNNEL.\p"
+	.string "It starts north of SKULL HARBOR, in\n"
 	.string "TEAM SKULL land.$"
 

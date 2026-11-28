@@ -148,11 +148,11 @@ MtMoon_B2F_Text_WellEachTakeAFossil::
 
 MtMoon_B2F_Text_ThenThisFossilIsMine::
 	.string "All right. Then this fossil is mine!\n"
-	.string "Before the dealers in PEWTER get\p"
+	.string "Before the dealers in YELL TOWN get\p"
 	.string "it!$"
 
 MtMoon_B2F_Text_LabOnCinnabarRegeneratesFossils::
-	.string "Far away, on CINNABAR ISLAND,\n"
+	.string "Far away, on GALAXY ISLE,\n"
 	.string "there's a LAB that brings fossils\p"
 	.string "back to life.\p"
 	.string "TEAM GALACTIC runs it now, but it\n"

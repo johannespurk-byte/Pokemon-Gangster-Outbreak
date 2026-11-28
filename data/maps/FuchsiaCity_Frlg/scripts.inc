@@ -158,7 +158,7 @@ FuchsiaCity_Text_ItemBallInThere::
 	.string "Me, too! …Huh? That's a POKéMON?$"
 
 FuchsiaCity_Text_CitySign::
-	.string "FUCHSIA CITY\p"
+	.string "PLASMA CITY\p"
 	.string "Behold! It's TEAM PLASMA's City!$"
 
 FuchsiaCity_Text_SafariZoneSign::
@@ -179,7 +179,7 @@ FuchsiaCity_Text_SafariZoneOfficeSign::
 	.string "SAFARI ZONE OFFICE$"
 
 FuchsiaCity_Text_GymSign::
-	.string "FUCHSIA CITY POKéMON GYM\p"
+	.string "PLASMA CITY POKéMON GYM\p"
 	.string "BOSS: GHETSIS - TEAM PLASMA$"
 
 FuchsiaCity_Text_ChanseySign::

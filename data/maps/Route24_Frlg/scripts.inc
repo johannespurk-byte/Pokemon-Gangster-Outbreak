@@ -147,7 +147,8 @@ Route24_Text_EthanDefeat::
 	.string "No fair! You're way too strong!$"
 
 Route24_Text_EthanPostBattle::
-	.string "The road to CERULEAN isn't safe.\p"
+	.string "The road to SKULL HARBOR isn't\n"
+	.string "safe.\p"
 	.string "Watch out!$"
 
 Route24_Text_ReliIntro::

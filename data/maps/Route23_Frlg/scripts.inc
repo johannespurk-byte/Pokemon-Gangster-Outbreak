@@ -128,7 +128,7 @@ Route23_EventScript_VictoryRoadGateSign::
 	end
 
 Route23_Text_VictoryRoadGateSign::
-	.string "VICTORY ROAD GATE -\p"
+	.string "ROCKET ROAD GATE -\p"
 	.string "POKéMON LEAGUE$"
 
 
@@ -178,7 +178,7 @@ Route23_Text_GangTrainer3Defeat:
 	.string "Whoa! Rolled right over me!$"
 
 Route23_Text_GangTrainer3Post:
-	.string "Head to VIRIDIAN if you want\n"
+	.string "Head to ROCKET CITY if you want\n"
 	.string "trouble.$"
 
 Route23_EventScript_GangTrainer4::
@@ -194,7 +194,7 @@ Route23_Text_GangTrainer4Defeat:
 	.string "Oh my. You're rather strong.$"
 
 Route23_Text_GangTrainer4Post:
-	.string "The parties in VIRIDIAN are wild\n"
+	.string "The parties in ROCKET CITY are wild\n"
 	.string "these days.$"
 
 Route23_EventScript_GangTrainer5::

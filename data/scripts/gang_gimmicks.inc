@@ -43,7 +43,7 @@ Text_GangMegaRingExplain::
 	.string "a POKéMON holding its MEGA STONE\l"
 	.string "can MEGA EVOLVE once per battle.\p"
 	.string "Word is the GAME CORNER in\n"
-	.string "CELADON trades legends WITH\l"
+	.string "CLASH CITY trades legends WITH\l"
 	.string "their stones. Go get rich.$"
 
 Text_GangZRingIntro::

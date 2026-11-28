@@ -141,13 +141,13 @@ CeruleanCity_Gym_Text_WeMakePrettyGoodTeam::
 	.string "good crew!$"
 
 CeruleanCity_Gym_Text_GymStatue::
-	.string "CERULEAN POKéMON GYM\n"
+	.string "SKULL HARBOR POKéMON GYM\n"
 	.string "LEADER: GUZMA\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 CeruleanCity_Gym_Text_GymStatuePlayerWon::
-	.string "CERULEAN POKéMON GYM\n"
+	.string "SKULL HARBOR POKéMON GYM\n"
 	.string "LEADER: GUZMA\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

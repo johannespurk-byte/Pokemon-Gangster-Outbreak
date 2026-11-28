@@ -152,7 +152,8 @@ Route4_PokemonCenter_1F_Text_CanHaveSixMonsWithYou::
 	.string "carry only six POKéMON.$"
 
 Route4_PokemonCenter_1F_Text_TeamRocketAttacksCerulean::
-	.string "TEAM SKULL took over CERULEAN…\p"
+	.string "TEAM SKULL took over SKULL\n"
+	.string "HARBOR…\p"
 	.string "Not a day goes by without the\n"
 	.string "gangs in the news.$"
 

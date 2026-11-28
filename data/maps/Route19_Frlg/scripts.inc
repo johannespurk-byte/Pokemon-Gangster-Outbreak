@@ -56,7 +56,7 @@ Route19_Text_DavidDefeat::
 	.string "Sunk! Totally sunk!$"
 
 Route19_Text_DavidPostBattle::
-	.string "Ships from FUCHSIA pass here\n"
+	.string "Ships from PLASMA CITY pass here\n"
 	.string "every night.$"
 
 Route19_Text_TonyIntro::
@@ -115,7 +115,7 @@ Route19_Text_ConniePostBattle::
 
 Route19_Text_RouteSign::
 	.string "SEA ROUTE 19\p"
-	.string "FUCHSIA CITY - SEAFOAM ISLANDS$"
+	.string "PLASMA CITY - PLASMA ISLES$"
 
 Route19_Text_LiaIntro::
 	.string "GHETSIS says kids can't fight.\n"

@@ -374,13 +374,13 @@ VermilionCity_Gym_Text_GymGuyPostVictory::
 	.string "executive!$"
 
 VermilionCity_Gym_Text_GymStatue::
-	.string "VERMILION POKéMON GYM\n"
+	.string "NEO PORT POKéMON GYM\n"
 	.string "LEADER: ARCHER\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 VermilionCity_Gym_Text_GymStatuePlayerWon::
-	.string "VERMILION POKéMON GYM\n"
+	.string "NEO PORT POKéMON GYM\n"
 	.string "LEADER: ARCHER\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

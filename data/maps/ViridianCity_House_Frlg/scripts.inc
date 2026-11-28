@@ -24,7 +24,7 @@ ViridianCity_House_EventScript_NicknameSign::
 	end
 
 ViridianCity_House_Text_NicknamingIsFun::
-	.string "Everybody in VIRIDIAN works for\n"
+	.string "Everybody in ROCKET CITY works for\n"
 	.string "GIOVANNI now. Even me.\p"
 	.string "Give your POKéMON a tough name.\n"
 	.string "Names matter on the street.$"

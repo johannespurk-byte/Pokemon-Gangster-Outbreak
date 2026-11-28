@@ -148,12 +148,12 @@ Route12_Text_AndrewDefeat::
 	.string "Gah! Swallowed water!$"
 
 Route12_Text_AndrewPostBattle::
-	.string "Ships from VERMILION pass here\n"
+	.string "Ships from NEO PORT pass here\n"
 	.string "every night.$"
 
 Route12_Text_RouteSign::
 	.string "ROUTE 12\p"
-	.string "North to LAVENDER - ROCKET\n"
+	.string "North to GRAVE TOWN - ROCKET\n"
 	.string "CHECKPOINT$"
 
 Route12_Text_SportfishingArea::

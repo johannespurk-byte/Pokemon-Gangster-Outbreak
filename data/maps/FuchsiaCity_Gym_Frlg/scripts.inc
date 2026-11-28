@@ -162,7 +162,8 @@ FuchsiaCity_Gym_Text_NatePostBattle::
 FuchsiaCity_Gym_Text_PhilIntro::
 	.string "Stop right there!\p"
 	.string "The famed invisible walls of\n"
-	.string "FUCHSIA GYM have you frustrated?$"
+	.string "PLASMA CITY GYM have you\l"
+	.string "frustrated?$"
 
 FuchsiaCity_Gym_Text_PhilDefeat::
 	.string "No way! GHETSIS is gonna be mad!$"
@@ -211,13 +212,13 @@ FuchsiaCity_Gym_Text_GymGuyPostVictory::
 	.string "shaking!$"
 
 FuchsiaCity_Gym_Text_GymStatue::
-	.string "FUCHSIA POKéMON GYM\n"
+	.string "PLASMA CITY POKéMON GYM\n"
 	.string "LEADER: GHETSIS\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}$"
 
 FuchsiaCity_Gym_Text_GymStatuePlayerWon::
-	.string "FUCHSIA POKéMON GYM\n"
+	.string "PLASMA CITY POKéMON GYM\n"
 	.string "LEADER: GHETSIS\p"
 	.string "WINNING TRAINERS:\n"
 	.string "{RIVAL}, {PLAYER}$"

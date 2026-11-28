@@ -66,7 +66,7 @@ Route13_Text_AlmaDefeat::
 	.string "Okay, okay! You win!$"
 
 Route13_Text_AlmaPostBattle::
-	.string "The road to FUCHSIA isn't safe.\p"
+	.string "The road to PLASMA CITY isn't safe.\p"
 	.string "Watch out!$"
 
 Route13_Text_PerryIntro::

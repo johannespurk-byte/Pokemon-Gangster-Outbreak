@@ -150,7 +150,7 @@ Route16_Text_CyclingRoadSign::
 
 Route16_Text_RouteSign::
 	.string "ROUTE 16\p"
-	.string "CELADON CITY - FUCHSIA CITY$"
+	.string "CLASH CITY - PLASMA CITY$"
 
 Route16_Text_JedIntro::
 	.string "I found a loot bag yesterday!\p"
