@@ -160,6 +160,11 @@ def rebuild_1f():
         taken.add(best)
         moved += 1
 
+    def check_1f(g):
+        r = reachable(g, exit_warp)
+        return all(any((p[0] + a, p[1] + b) in r for a, b in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))
+                   for p in warps + [(o['x'], o['y']) for o in mj['object_events']])
+    apply_props('MtMoon_1F', grid, mj, check_1f)
     with open(os.path.join(ROOT, path), 'wb') as f:
         for row in grid:
             for v in row:
@@ -257,14 +262,24 @@ def rebuild_b1f():
             raise SystemExit('B1F: tunnel %s-%s runs into another tunnel' % (a, b))
         reach_all |= r
     moved = place_events(grid, mj, reach_all, set(warps))
+
+    def check_b1f(g):
+        for a, b in pairs:
+            r = reachable(g, a)
+            if b not in r:
+                return False
+        return all(any((p[0] + dx, p[1] + dy) in set().union(*[reachable(g, a) for a, _ in pairs])
+                       for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))
+                   for p in [(e['x'], e['y']) for e in mj.get('bg_events', [])])
+    apply_props('MtMoon_B1F', grid, mj, check_b1f)
     write(path, grid, mpath, mj)
     print('MtMoon_B1F: %d tunnels redrawn, %d events moved' % (len(B1F_TUNNELS), moved))
 
 
 # ------------------------------------------------------------------ B2F: new rocks in the halls
 
-B2F_PLATEAUS = [(33, 9, 6, 3), (21, 28, 3, 4), (25, 30, 5, 2)]
-B2F_CLUSTERS = [(39, 8), (31, 29), (12, 14)]
+B2F_PLATEAUS = [(33, 9, 6, 3)]
+B2F_CLUSTERS = [(12, 14)]
 
 
 def rebuild_b2f():
@@ -309,8 +324,93 @@ def rebuild_b2f():
         if (c['x'], c['y']) not in reach_all:
             raise SystemExit('B2F: trigger %s cut off' % ((c['x'], c['y']),))
     moved = place_events(grid, mj, reach_all, set(warps))
+
+    def check_b2f(g):
+        if [frozenset(i for i, q in enumerate(warps) if q in reachable(g, p)) for p in warps] != before:
+            return False
+        r = set()
+        for p in warps:
+            r |= reachable(g, p)
+        spots = [(o['x'], o['y']) for o in mj['object_events']] + [(c['x'], c['y']) for c in mj.get('coord_events', [])]
+        return all(any((p[0] + dx, p[1] + dy) in r for dx, dy in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0))) for p in spots)
+    apply_props('MtMoon_B2F', grid, mj, check_b2f)
     write(path, grid, mpath, mj)
     print('MtMoon_B2F: %d plateaus, %d boulder clusters, %d events moved' % (len(B2F_PLATEAUS), len(B2F_CLUSTERS), moved))
+
+
+
+# ------------------------------------------------------------------ TEAM YELL props (tools/apocalypse/cave_deco.py)
+
+DECO = json.load(open(os.path.join(ROOT, 'tools/apocalypse/cave_deco_ids.json')))
+
+# name, x, y  (2-wide / 2-tall props: x, y is the top-left tile)
+PROPS = {
+    'MtMoon_1F': [   # outpost at the entrance: barricade, camp, graffiti, guards' lights
+        ('crate_yell', 15, 35), ('crate', 16, 35), ('barrel', 20, 35), ('crate_yell', 21, 35),
+        ('lantern', 16, 32), ('lantern', 20, 32),
+        ('tent', 25, 34), ('fire_barrel', 27, 34), ('tent', 30, 34), ('crate', 32, 35),
+        ('tent', 3, 26), ('fire_barrel', 5, 26), ('barrel', 2, 28),
+        ('logo', 30, 24), ('logo', 9, 17),
+        ('crate', 8, 4), ('crate_yell', 9, 4), ('lantern', 7, 7),
+        ('crate', 23, 16), ('crate', 24, 16), ('lantern', 20, 16),
+        ('rubble', 34, 14), ('fire_barrel', 33, 6), ('crate_yell', 44, 8), ('barrel', 44, 9),
+    ],
+    'MtMoon_B1F': [   # moon stone mine: rails, carts, beams, crates
+        ('beam', 1, 3), ('beam', 7, 3), ('rails_v', 2, 4), ('rails_v', 2, 5), ('rails_v', 2, 6), ('rails_v', 2, 7),
+        ('minecart', 2, 8), ('crate', 6, 9), ('rails_h', 8, 16), ('rails_h', 9, 16), ('rails_h', 10, 16),
+        ('rails_h', 11, 16), ('rails_h', 12, 16), ('rails_h', 13, 16), ('rails_h', 14, 16), ('rails_h', 15, 16),
+        ('rails_h', 16, 16), ('minecart', 17, 16), ('beam', 11, 15), ('beam', 24, 15), ('rubble', 23, 18),
+        ('beam', 16, 2), ('beam', 23, 2), ('crate', 22, 6), ('crate_yell', 22, 7),
+        ('rails_h', 19, 9), ('rails_h', 20, 9), ('rails_h', 21, 9), ('rails_h', 22, 9), ('rails_h', 23, 9),
+        ('rails_h', 24, 9), ('minecart', 25, 9), ('beam', 30, 3), ('lantern', 28, 4),
+        ('beam', 33, 2), ('crate', 34, 8), ('crate', 35, 8), ('minecart', 37, 8), ('lantern', 41, 4),
+        ('beam', 40, 19), ('beam', 47, 19), ('rails_v', 46, 20), ('rails_v', 46, 21), ('rails_v', 46, 22),
+        ('rails_v', 46, 23), ('minecart', 46, 24), ('crate', 31, 27), ('rubble', 38, 33),
+        ('beam', 22, 33), ('crate_yell', 33, 35), ('lantern', 30, 32),
+    ],
+    'MtMoon_B2F': [   # TEAM YELL clubhouse: stage in the south hall, merch and fossil stash in the north-east
+        ('mic', 30, 29),
+        ('stage', 26, 29), ('stage', 27, 29), ('stage', 28, 29), ('stage', 29, 29), ('stage', 30, 29),
+        ('stage', 31, 29), ('stage', 32, 29), ('stage', 33, 29),
+        ('stage', 26, 30), ('stage', 27, 30), ('stage', 28, 30), ('stage', 29, 30), ('stage', 30, 30),
+        ('stage', 31, 30), ('stage', 32, 30), ('stage', 33, 30),
+        ('stage_edge', 26, 31), ('stage_edge', 27, 31), ('stage_edge', 28, 31), ('stage_edge', 29, 31),
+        ('stage_edge', 30, 31), ('stage_edge', 31, 31), ('stage_edge', 32, 31), ('stage_edge', 33, 31),
+        ('speaker', 25, 29), ('speaker', 34, 29), ('logo', 21, 29),
+        ('lantern', 19, 32), ('lantern', 24, 32), ('barrel', 15, 29), ('crate_yell', 16, 28),
+        ('merch', 29, 8), ('fossil_crate', 40, 9), ('fossil_crate', 41, 9), ('fossil_crate', 40, 10),
+        ('tent', 39, 12), ('fire_barrel', 31, 13), ('lantern', 28, 10),
+        ('crate_yell', 31, 15), ('crate', 32, 15), ('barrel', 23, 15), ('lantern', 32, 19),
+        ('crate', 9, 9), ('fossil_crate', 10, 9), ('lantern', 16, 9),
+        ('crate_yell', 4, 8), ('fire_barrel', 2, 12),
+    ],
+}
+
+
+def apply_props(mapname, grid, mj, check):
+    """put the props on plain floor; check(grid) must still hold afterwards (route stays open)"""
+    reserved = {(o['x'], o['y']) for o in mj['object_events']} | {(w['x'], w['y']) for w in mj['warp_events']}
+    reserved |= {(c['x'], c['y']) for c in mj.get('coord_events', [])} | {(b['x'], b['y']) for b in mj.get('bg_events', [])}
+    h, w = len(grid), len(grid[0])
+    placed = 0
+    for name, x, y in PROPS.get(mapname, []):
+        info = DECO[name]
+        cols = info['cols']
+        rows = len(info['metatiles']) // cols
+        cells = [(x + i % cols, y + i // cols) for i in range(len(info['metatiles']))]
+        if not all(0 <= cx < w and 0 <= cy < h and grid[cy][cx] == FLOOR and (cx, cy) not in reserved for cx, cy in cells):
+            print('  %s: %s at %d,%d does not fit' % (mapname, name, x, y))
+            continue
+        old = [grid[cy][cx] for cx, cy in cells]
+        for (cx, cy), mid in zip(cells, info['metatiles']):
+            grid[cy][cx] = mid | (ROCK if info['solid'] else (3 << 12))
+        if not check(grid):
+            for (cx, cy), v in zip(cells, old):
+                grid[cy][cx] = v
+            print('  %s: %s at %d,%d would block the way' % (mapname, name, x, y))
+            continue
+        placed += 1
+    print('  %s: %d of %d props' % (mapname, placed, len(PROPS.get(mapname, []))))
 
 
 if __name__ == '__main__':

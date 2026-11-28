@@ -1,0 +1,134 @@
+{
+ "crate": {
+  "metatiles": [
+   801
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "crate_yell": {
+  "metatiles": [
+   802
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "fossil_crate": {
+  "metatiles": [
+   803
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "minecart": {
+  "metatiles": [
+   804
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "rails_h": {
+  "metatiles": [
+   805
+  ],
+  "solid": false,
+  "cols": 1
+ },
+ "rails_v": {
+  "metatiles": [
+   806
+  ],
+  "solid": false,
+  "cols": 1
+ },
+ "beam": {
+  "metatiles": [
+   807
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "rubble": {
+  "metatiles": [
+   808
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "tent": {
+  "metatiles": [
+   809,
+   810
+  ],
+  "solid": true,
+  "cols": 2
+ },
+ "barrel": {
+  "metatiles": [
+   811
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "fire_barrel": {
+  "metatiles": [
+   812
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "lantern": {
+  "metatiles": [
+   813
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "stage": {
+  "metatiles": [
+   814
+  ],
+  "solid": false,
+  "cols": 1
+ },
+ "stage_edge": {
+  "metatiles": [
+   815
+  ],
+  "solid": false,
+  "cols": 1
+ },
+ "speaker": {
+  "metatiles": [
+   816,
+   817
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "mic": {
+  "metatiles": [
+   818
+  ],
+  "solid": true,
+  "cols": 1
+ },
+ "merch": {
+  "metatiles": [
+   819,
+   820
+  ],
+  "solid": true,
+  "cols": 2
+ },
+ "logo": {
+  "metatiles": [
+   821,
+   822,
+   823,
+   824
+  ],
+  "solid": false,
+  "cols": 2
+ }
+}
