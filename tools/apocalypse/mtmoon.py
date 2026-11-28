@@ -341,7 +341,7 @@ def rebuild_b2f():
 
 # ------------------------------------------------------------------ TEAM YELL props (tools/apocalypse/cave_deco.py)
 
-DECO = json.load(open(os.path.join(ROOT, 'tools/apocalypse/cave_deco_ids.json')))
+DECO = json.load(open(os.path.join(ROOT, 'tools/apocalypse/cave_deco_ids.json')))['data/tilesets/secondary/cave_frlg']
 
 # name, x, y  (2-wide / 2-tall props: x, y is the top-left tile)
 PROPS = {

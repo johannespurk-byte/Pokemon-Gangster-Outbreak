@@ -1,134 +1,528 @@
 {
- "crate": {
-  "metatiles": [
-   801
-  ],
-  "solid": true,
-  "cols": 1
+ "data/tilesets/secondary/cave_frlg": {
+  "crate": {
+   "metatiles": [
+    801
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "crate_yell": {
+   "metatiles": [
+    802
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fossil_crate": {
+   "metatiles": [
+    803
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "minecart": {
+   "metatiles": [
+    804
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rails_h": {
+   "metatiles": [
+    805
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "rails_v": {
+   "metatiles": [
+    806
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "beam": {
+   "metatiles": [
+    807
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rubble": {
+   "metatiles": [
+    808
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent": {
+   "metatiles": [
+    809,
+    810
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "barrel": {
+   "metatiles": [
+    811
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fire_barrel": {
+   "metatiles": [
+    812
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "lantern": {
+   "metatiles": [
+    813
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "stage": {
+   "metatiles": [
+    814
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "stage_edge": {
+   "metatiles": [
+    815
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "speaker": {
+   "metatiles": [
+    816,
+    817
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "mic": {
+   "metatiles": [
+    818
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "merch": {
+   "metatiles": [
+    819,
+    820
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo": {
+   "metatiles": [
+    821,
+    822,
+    823,
+    824
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "crate_rocket": {
+   "metatiles": [
+    825
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent_rocket": {
+   "metatiles": [
+    826,
+    827
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo_rocket": {
+   "metatiles": [
+    828,
+    829,
+    830,
+    831
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "barrel_rocket": {
+   "metatiles": [
+    832
+   ],
+   "solid": true,
+   "cols": 1
+  }
  },
- "crate_yell": {
-  "metatiles": [
-   802
-  ],
-  "solid": true,
-  "cols": 1
+ "data/tilesets/secondary/rock_tunnel_frlg": {
+  "crate": {
+   "metatiles": [
+    792
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "minecart": {
+   "metatiles": [
+    793
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rails_h": {
+   "metatiles": [
+    794
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "rails_v": {
+   "metatiles": [
+    795
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "beam": {
+   "metatiles": [
+    796
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rubble": {
+   "metatiles": [
+    797
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fire_barrel": {
+   "metatiles": [
+    798
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "lantern": {
+   "metatiles": [
+    799
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "crate_skull": {
+   "metatiles": [
+    800
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent_skull": {
+   "metatiles": [
+    801,
+    802
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo_skull": {
+   "metatiles": [
+    803,
+    804,
+    805,
+    806
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "barrel_skull": {
+   "metatiles": [
+    807
+   ],
+   "solid": true,
+   "cols": 1
+  }
  },
- "fossil_crate": {
-  "metatiles": [
-   803
-  ],
-  "solid": true,
-  "cols": 1
+ "data/tilesets/secondary/cerulean_cave_frlg": {
+  "crate": {
+   "metatiles": [
+    774
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "minecart": {
+   "metatiles": [
+    775
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rails_h": {
+   "metatiles": [
+    776
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "rails_v": {
+   "metatiles": [
+    777
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "beam": {
+   "metatiles": [
+    778
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rubble": {
+   "metatiles": [
+    779
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fire_barrel": {
+   "metatiles": [
+    780
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "lantern": {
+   "metatiles": [
+    781
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "crate_skull": {
+   "metatiles": [
+    782
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent_skull": {
+   "metatiles": [
+    783,
+    784
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo_skull": {
+   "metatiles": [
+    785,
+    786,
+    787,
+    788
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "barrel_skull": {
+   "metatiles": [
+    789
+   ],
+   "solid": true,
+   "cols": 1
+  }
  },
- "minecart": {
-  "metatiles": [
-   804
-  ],
-  "solid": true,
-  "cols": 1
+ "data/tilesets/secondary/digletts_cave_frlg": {
+  "crate": {
+   "metatiles": [
+    797
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "minecart": {
+   "metatiles": [
+    798
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rails_h": {
+   "metatiles": [
+    799
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "rails_v": {
+   "metatiles": [
+    800
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "beam": {
+   "metatiles": [
+    801
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rubble": {
+   "metatiles": [
+    802
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fire_barrel": {
+   "metatiles": [
+    803
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "lantern": {
+   "metatiles": [
+    804
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "crate_rocket": {
+   "metatiles": [
+    805
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent_rocket": {
+   "metatiles": [
+    806,
+    807
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo_rocket": {
+   "metatiles": [
+    808,
+    809,
+    810,
+    811
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "barrel_rocket": {
+   "metatiles": [
+    812
+   ],
+   "solid": true,
+   "cols": 1
+  }
  },
- "rails_h": {
-  "metatiles": [
-   805
-  ],
-  "solid": false,
-  "cols": 1
- },
- "rails_v": {
-  "metatiles": [
-   806
-  ],
-  "solid": false,
-  "cols": 1
- },
- "beam": {
-  "metatiles": [
-   807
-  ],
-  "solid": true,
-  "cols": 1
- },
- "rubble": {
-  "metatiles": [
-   808
-  ],
-  "solid": true,
-  "cols": 1
- },
- "tent": {
-  "metatiles": [
-   809,
-   810
-  ],
-  "solid": true,
-  "cols": 2
- },
- "barrel": {
-  "metatiles": [
-   811
-  ],
-  "solid": true,
-  "cols": 1
- },
- "fire_barrel": {
-  "metatiles": [
-   812
-  ],
-  "solid": true,
-  "cols": 1
- },
- "lantern": {
-  "metatiles": [
-   813
-  ],
-  "solid": true,
-  "cols": 1
- },
- "stage": {
-  "metatiles": [
-   814
-  ],
-  "solid": false,
-  "cols": 1
- },
- "stage_edge": {
-  "metatiles": [
-   815
-  ],
-  "solid": false,
-  "cols": 1
- },
- "speaker": {
-  "metatiles": [
-   816,
-   817
-  ],
-  "solid": true,
-  "cols": 1
- },
- "mic": {
-  "metatiles": [
-   818
-  ],
-  "solid": true,
-  "cols": 1
- },
- "merch": {
-  "metatiles": [
-   819,
-   820
-  ],
-  "solid": true,
-  "cols": 2
- },
- "logo": {
-  "metatiles": [
-   821,
-   822,
-   823,
-   824
-  ],
-  "solid": false,
-  "cols": 2
+ "data/tilesets/secondary/seafoam_islands_frlg": {
+  "crate": {
+   "metatiles": [
+    888
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "minecart": {
+   "metatiles": [
+    889
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rails_h": {
+   "metatiles": [
+    890
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "rails_v": {
+   "metatiles": [
+    891
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "beam": {
+   "metatiles": [
+    892
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rubble": {
+   "metatiles": [
+    893
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fire_barrel": {
+   "metatiles": [
+    894
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "lantern": {
+   "metatiles": [
+    895
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "crate_plasma": {
+   "metatiles": [
+    896
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent_plasma": {
+   "metatiles": [
+    897,
+    898
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo_plasma": {
+   "metatiles": [
+    899,
+    900,
+    901,
+    902
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "barrel_plasma": {
+   "metatiles": [
+    903
+   ],
+   "solid": true,
+   "cols": 1
+  }
  }
 }
