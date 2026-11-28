@@ -24,7 +24,7 @@ Das Spiel beginnt nicht bei Prof. Eich, sondern bei Giovanni: Er hält die Intro
 1. Intro: Stadtszene mit einer Gang-Reihe statt Gengar gegen Nidorino, Logo „WARGUN PRODUKTION“ mit W-Wappen, eigene Titelmusik durch das ganze Intro.
 2. Titelbildschirm: apokalyptische Stadt mit Gangster-Silhouetten, © 2027 WARGUN, kein Glurak-Ruf mehr.
 3. Giovannis Rede: Charakter-Baukasten, danach Wahl des Schwierigkeitsgrads.
-4. Start in Giovannis Arena in Vertania City statt im Zimmer in Alabastia.
+4. Start in Giovannis Arena in ROCKET CITY (Vertania) statt im Zimmer in PALLET SLUMS (Alabastia).
 5. Starterwahl: Giovanni bietet drei zufällige Pokémon mit Namen und Typen an; das gewählte kann immer vier Attacken.
 6. Rivale Silver ersetzt Blau. Er nimmt ein eigenes Zufalls-Pokémon mit Typvorteil, das in allen Rivalenkämpfen mitwächst; nach dem ersten Kampf gibt er dir VMs und 30 Sonderbonbons.
 
@@ -82,20 +82,20 @@ Die acht Arenen gehören den Schurken-Teams der Generationen 2–8, jede in den 
 
 | # | Arena | Bande und Boss | Rätsel | Rang nach dem Sieg | Cap danach |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Marmoria | Team Yell: Nezz, mit Rüpelin Marla | Moshpit mit Dreh-Pfeilen | PROSPECT | 27 |
-| 2 | Azuria | Team Skull: Bromley | Skatepark mit Rampen | RUNNER | 32 |
-| 3 | Orania | Neo-Rocket: Archer | Lager mit Kisten-Schaltern und Pfeil-Raum | SOLDIER | 38 |
-| 4 | Prismania | Team Aqua und Magma: Adrian und Marc im Doppelkampf, mit Kalle | Strömung und Lava | ENFORCER | 44 |
-| 5 | Fuchsania | Neo-Team-Plasma: G-Cis | Eisburg mit Rutsch-Rätsel | HITMAN | 49 |
-| 6 | Saffronia | Team Flare: Flordelis | Laufsteg mit Förderbändern und Teleportern | CAPO | 54 |
-| 7 | Zinnober | Team Galaktik: Zyrus | Warp-Labor statt Quiz | UNDERBOSS | 58 |
-| 8 | Vertania | Team Rocket: Giovanni | Rocket-Versteck als Dreh-Pfeil-Labyrinth | KINGPIN | 66 |
+| 1 | YELL TOWN | Team Yell: Nezz, mit Rüpelin Marla | Moshpit mit Dreh-Pfeilen | PROSPECT | 27 |
+| 2 | SKULL HARBOR | Team Skull: Bromley | Skatepark mit Rampen | RUNNER | 32 |
+| 3 | NEO PORT | Neo-Rocket: Archer | Lager mit Kisten-Schaltern und Pfeil-Raum | SOLDIER | 38 |
+| 4 | CLASH CITY | Team Aqua und Magma: Adrian und Marc im Doppelkampf, mit Kalle | Strömung und Lava | ENFORCER | 44 |
+| 5 | PLASMA CITY | Neo-Team-Plasma: G-Cis | Eisburg mit Rutsch-Rätsel | HITMAN | 49 |
+| 6 | FLARE CITY | Team Flare: Flordelis | Laufsteg mit Förderbändern und Teleportern | CAPO | 54 |
+| 7 | GALAXY ISLE | Team Galaktik: Zyrus | Warp-Labor statt Quiz | UNDERBOSS | 58 |
+| 8 | ROCKET CITY | Team Rocket: Giovanni | Rocket-Versteck als Dreh-Pfeil-Labyrinth | KINGPIN | 66 |
 
 Die Rätsel erzeugt `tools/apocalypse/gyms.py`; ein Löser prüft, dass jede Arena lösbar ist, kein Pfeil im Kreis führt und besiegte Trainer den Weg nicht versperren. In Arenen behalten Trainer ihre geprüfte Sichtweite.
 
-**Belohnungen** – die Arenaleiter geben neben ihrer TM die Kampf-Gimmicks in der Reihenfolge der Generationen: Orden 2 (Azuria) den **Mega-Ring**, Orden 4 (Prismania) den **Z-Kraftring** mit Normium, Feurium, Aquium, Voltium und Florium Z, Orden 6 (Saffronia) den **Tera-Orb**. Der Tera-Orb bleibt immer geladen. Wer den Orden schon hat, bekommt das Item beim nächsten Ansprechen des Leiters.
+**Belohnungen** – die Arenaleiter geben neben ihrer TM die Kampf-Gimmicks in der Reihenfolge der Generationen: Orden 2 (SKULL HARBOR) den **Mega-Ring**, Orden 4 (CLASH CITY) den **Z-Kraftring** mit Normium, Feurium, Aquium, Voltium und Florium Z, Orden 6 (FLARE CITY) den **Tera-Orb**. Der Tera-Orb bleibt immer geladen. Wer den Orden schon hat, bekommt das Item beim nächsten Ansprechen des Leiters.
 
-**Silver in Alabastia** – fordert nach jedem neuen Orden zur Revanche und gibt danach die VMs, die zu den Orden passen.
+**Silver in PALLET SLUMS** – fordert nach jedem neuen Orden zur Revanche und gibt danach die VMs, die zu den Orden passen.
 
 **Top Vier** – jeder Raum ist ein Doppelkampf gegen ein Heldenpaar mit Pokémon seiner Heimatregion; das Partner-Pokémon kommt zuletzt, auf Boss bringt jeder ein Legendäres mit.
 
@@ -127,27 +127,54 @@ Ganz Kanto sieht verwüstet aus. Alle Werkzeuge liegen in `tools/apocalypse/` un
 | Musik | eigene Titelmusik (G-Funk in d-Moll, 88 BPM), läuft vom Intro bis zum Titelbildschirm | tools/music/gang\_title.py |
 | Musik II | 15 neue Stücke: Kampfmusik (wild, Trainer, Arena, Champion), Routen und Städte | tools/music/gang\_music.py |
 | Arena-Musik | eigenes Stück pro Arena: Yell Punkrock, Skull Boom-Bap, Neo-Rocket Marsch, Aqua/Magma Tribal, Plasma Kathedrale, Flare Electro-Disco, Galaktik Weltraum-Synth, Giovanni Mafia-Noir | tools/music/gang\_gym\_music.py |
-| Häuser | eigene Grundrisse und Banden-Deko für alle Stadthäuser, Alabastia als Verstecke von Silvers Crew, Museum Marmoria mit Fossil-Schwarzmarkt | town\_rooms.py |
+| Häuser | eigene Grundrisse und Banden-Deko für alle Stadthäuser, PALLET SLUMS als Verstecke von Silvers Crew, Museum in YELL TOWN mit Fossil-Schwarzmarkt | town\_rooms.py |
 | Texte | fast alle NPC-, Trainer-, Arena- und Liga-Texte im Banden-Stil, inklusive Sevii-Inseln; Hinweise wie Passwörter bleiben | route\_texts.py, route\_texts\_rest.py |
 
 Doppelte Grafik-Tiles der Original-Tilesets werden zusammengelegt; so passen bis zu 6 Bodenarten und rund 60 Deko-Teile in jede Stadt. Feste Objekte werden nur gesetzt, wenn alle Wege verbunden bleiben.
 
+## Ortsnamen
+
+Städte und Höhlen tragen die Namen der Bande, die dort herrscht. Ortsschilder, Karte und alle Texte nutzen die neuen Namen. Der Vertania-Wald bleibt VIRIDIAN FOREST, Hoenns Siegesstraße in Smaragd bleibt unverändert.
+
+| Original | Neuer Name | Bande |
+| --- | --- | --- |
+| Alabastia | PALLET SLUMS | Silvers Crew |
+| Vertania City | ROCKET CITY | Team Rocket |
+| Marmoria City | YELL TOWN | Team Yell |
+| Azuria City | SKULL HARBOR | Team Skull |
+| Orania City | NEO PORT | Neo-Rocket |
+| Lavandia | GRAVE TOWN | – |
+| Prismania City | CLASH CITY | Team Aqua und Magma |
+| Fuchsania City | PLASMA CITY | Neo-Team-Plasma |
+| Saffronia City | FLARE CITY | Team Flare |
+| Zinnoberinsel | GALAXY ISLE | Team Galaktik |
+| Mondberg (Mt. Moon) | YELL MINE | Team Yell |
+| Felstunnel | SKULL TUNNEL | Team Skull |
+| Azuria-Höhle | SKULL DEN | Team Skull |
+| Digdas Höhle | SMUGGLER TUNNEL | Team Rocket |
+| Siegesstraße | ROCKET ROAD | Team Rocket |
+| Seeschauminseln | PLASMA ISLES | Team Plasma |
+| Tunnelpfad | FLARE PASSAGE | Team Flare |
+| Glutberg (Mt. Ember) | EMBER DIG | Rocket-Reste |
+| Punktloch | SAPPHIRE PIT | Rocket-Reste |
+| Eisfallhöhle | POACHER CAVE | Rocket-Reste |
+
 ## Höhlen als Banden-Verstecke
 
-Jede Höhle gehört einer Bande und zeigt das mit eigenen Teilen: Kisten mit Bandenzeichen, Zelte und Fässer in Bandenfarben, Boden-Logo, dazu Feuerfässer, Lampen, Loren, Schienen und Stützbalken. Mt. Moon ist von Hand gestaltet, alle anderen Höhlen bestückt ein Werkzeug automatisch und prüft nach jedem Teil, dass Leitern, Wege, Personen und Items erreichbar bleiben.
+Jede Höhle gehört einer Bande und zeigt das mit eigenen Teilen: Kisten mit Bandenzeichen, Zelte und Fässer in Bandenfarben, Boden-Logo, dazu Feuerfässer, Lampen, Loren, Schienen und Stützbalken. Die YELL MINE ist von Hand gestaltet, alle anderen Höhlen bestückt ein Werkzeug automatisch und prüft nach jedem Teil, dass Leitern, Wege, Personen und Items erreichbar bleiben.
 
 | Höhle | Bande | Gestaltung |
 | --- | --- | --- |
-| Mt. Moon 1F | Team Yell | neuer Grundriss aus 15 Säulen/Felsrücken, Vorposten mit Barrikade, Zeltlager, Graffiti |
-| Mt. Moon B1F | Team Yell | vier neu geformte Gänge als Mondstein-Mine mit Schienen, Loren, Stützbalken |
-| Mt. Moon B2F | Team Yell | Untergrund-Clubhaus: Bühne mit Boxen und Mikro, Moshpit-Logo, Merch-Stand, Fossil-Lager |
-| Felstunnel, Azuria-Höhle | Team Skull | Lager, Totenkopf-Graffiti, Kistenstapel |
-| Digdas Höhle, Siegesstraße | Team Rocket | Schmuggel-Lager mit Rocket-Kisten und R-Logo |
-| Seeschauminseln | Team Plasma | Lager mit blauem Schild-Logo |
-| Tunnelpfad | Team Flare | Lager mit Flammen-Logo |
-| Mt. Ember, Punktloch, Eisfallhöhle, Wechselhöhle, Verlorene Höhle (Eingang) | Rocket-Reste | Lager und Kistenstapel |
+| YELL MINE 1F (Mt. Moon) | Team Yell | neuer Grundriss aus 15 Säulen/Felsrücken, Vorposten mit Barrikade, Zeltlager, Graffiti |
+| YELL MINE B1F | Team Yell | vier neu geformte Gänge als Mondstein-Mine mit Schienen, Loren, Stützbalken |
+| YELL MINE B2F | Team Yell | Untergrund-Clubhaus: Bühne mit Boxen und Mikro, Moshpit-Logo, Merch-Stand, Fossil-Lager |
+| SKULL TUNNEL (Felstunnel), SKULL DEN (Azuria-Höhle) | Team Skull | Lager, Totenkopf-Graffiti, Kistenstapel |
+| SMUGGLER TUNNEL (Digdas Höhle), ROCKET ROAD (Siegesstraße) | Team Rocket | Schmuggel-Lager mit Rocket-Kisten und R-Logo |
+| PLASMA ISLES (Seeschauminseln) | Team Plasma | Lager mit blauem Schild-Logo |
+| FLARE PASSAGE (Tunnelpfad) | Team Flare | Lager mit Flammen-Logo |
+| EMBER DIG (Mt. Ember), SAPPHIRE PIT (Punktloch), POACHER CAVE (Eisfallhöhle), Wechselhöhle, Verlorene Höhle (Eingang) | Rocket-Reste | Lager und Kistenstapel |
 
-Werkzeuge: `tools/apocalypse/mtmoon.py`, `cave_deco.py` (Teile und Paletten), `cave_gangs.py` (Platzierung). Mt. Ember und das Punktloch haben keine freie Palette und nutzen die passendste vorhandene, dort gibt es keine Logos. Leer bleiben Karten ohne passende Bodenfläche, etwa die Räume der Verlorenen Höhle.
+Werkzeuge: `tools/apocalypse/mtmoon.py`, `cave_deco.py` (Teile und Paletten), `cave_gangs.py` (Platzierung). EMBER DIG und SAPPHIRE PIT haben keine freie Palette und nutzen die passendste vorhandene, dort gibt es keine Logos. Leer bleiben Karten ohne passende Bodenfläche, etwa die Räume der Verlorenen Höhle.
 
 ## Komfort und Tempo
 
@@ -164,7 +191,7 @@ Werkzeuge: `tools/apocalypse/mtmoon.py`, `cave_deco.py` (Teile und Paletten), `c
 - **Bots auf den Routen:** Heil-Bot und Shop-Bot auf 46 Routen, Wäldern und Inseln; der Shop-Bot hat je einen Ball, ein Heil-, ein Entwicklungs- und ein Kampf-Item im Angebot.
 - **Preise:** realistische Item-Preise für alle Märkte und Bots.
 
-## Casino Prismania
+## Casino CLASH CITY
 
 Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stein. Münzen kosten am Automaten 5 ¥ pro Stück (100 für 500 ¥, 1.000 für 5.000 ¥).
 
@@ -200,7 +227,7 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 ## Offene Planung
 
 - [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen
-- [ ] In engen Tilesets (Lavandia, Saffronia, Prismania, Indigo Plateau) fehlen Bus, Lager, umgekippte Autos und Schrotthaufen
+- [ ] In engen Tilesets (GRAVE TOWN, FLARE CITY, CLASH CITY, Indigo Plateau) fehlen Bus, Lager, umgekippte Autos und Schrotthaufen
 - [ ] Route 17, 19, 20 und 21 Süd haben keine Deko, Route 19 und 20 keine zusätzlichen Beutetaschen, Route 17 (Radweg) keine Bots
 - [ ] Im Intro prüfen, ob noch ein Pokémon-Ruf zu hören ist
 - [ ] Künstler mehrerer Schurken-Sprites in CREDITS\_GANGSTER\_OUTBREAK.md nachtragen

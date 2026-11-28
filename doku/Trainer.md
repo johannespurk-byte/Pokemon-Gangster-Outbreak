@@ -22,16 +22,16 @@ Die Bosse haben feste Teams; die Level sind die Grundwerte, auf Recruit kommen +
 
 | # | Arena | Boss | Team (Level) |
 | --- | --- | --- | --- |
-| 1 | Marmoria | Nezz | Zigzachs (Galar) 19, Zurrokex 19, Iscalar 20, Geradaks (Galar) 21 |
-| 1 | Marmoria | Rüpelin Marla (Team Yell) | Kleptifux 10, Felilou 11 |
-| 2 | Azuria | Bromley | Webarak 24, Gehweiher 24, Araqua 25, Reißlaus 27 |
-| 3 | Orania | Archer | Zubat 29, Smogon 30, Hunduster 31, Golbat 32 |
-| 4 | Prismania | Adrian (Doppelkampf) | Kanivanha 36, Magnayen 37, Tohaido 38 |
-| 4 | Prismania | Marc (Doppelkampf) | Camaub 36, Magnayen 37, Camerupt 38 |
-| 5 | Fuchsania | G-Cis | Echnatoll 39, Bisofank 39, Branawarz 40, Caesurio 41, Ohmrabe 42, Trikephalo 44 |
-| 6 | Saffronia | Flordelis | Wie-Shu 44, Kramshef 45, Pyroleo 46, Garados 49 |
-| 7 | Zinnober | Zyrus | Hundemon 49, Iksbat 50, Kramshef 51, Garados 52, Snibunna 54 |
-| 8 | Vertania | Giovanni | Rihorn 53, Digdri 50, Nidoqueen 52, Nidoking 53, Rihorn 58 |
+| 1 | YELL TOWN | Nezz | Zigzachs (Galar) 19, Zurrokex 19, Iscalar 20, Geradaks (Galar) 21 |
+| 1 | YELL TOWN | Rüpelin Marla (Team Yell) | Kleptifux 10, Felilou 11 |
+| 2 | SKULL HARBOR | Bromley | Webarak 24, Gehweiher 24, Araqua 25, Reißlaus 27 |
+| 3 | NEO PORT | Archer | Zubat 29, Smogon 30, Hunduster 31, Golbat 32 |
+| 4 | CLASH CITY | Adrian (Doppelkampf) | Kanivanha 36, Magnayen 37, Tohaido 38 |
+| 4 | CLASH CITY | Marc (Doppelkampf) | Camaub 36, Magnayen 37, Camerupt 38 |
+| 5 | PLASMA CITY | G-Cis | Echnatoll 39, Bisofank 39, Branawarz 40, Caesurio 41, Ohmrabe 42, Trikephalo 44 |
+| 6 | FLARE CITY | Flordelis | Wie-Shu 44, Kramshef 45, Pyroleo 46, Garados 49 |
+| 7 | GALAXY ISLE | Zyrus | Hundemon 49, Iksbat 50, Kramshef 51, Garados 52, Snibunna 54 |
+| 8 | ROCKET CITY | Giovanni | Rihorn 53, Digdri 50, Nidoqueen 52, Nidoking 53, Rihorn 58 |
 
 Der Level-Cap nach jedem Sieg entspricht dem Ass-Pokémon des nächsten Bosses: 21, 27, 32, 38, 44, 49, 54, 58, danach 66 für Top Vier und Champion (siehe Änderungen & Planung).
 

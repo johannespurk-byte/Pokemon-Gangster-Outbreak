@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pokemon Gangster Outbreak: neuesten Stand von GitHub holen, Feuerrot-ROM bauen
-# und auf den Windows-Desktop kopieren.  Aufruf in WSL:  ./update_und_bauen.sh
+# und mit der Doku auf den Windows-Desktop kopieren.  Aufruf in WSL:  ./update_und_bauen.sh
 set -e
 cd "$(dirname "$0")"
 
@@ -23,3 +23,8 @@ DESKTOP=$(wslpath "$WIN_DESKTOP")
 
 cp pokefirered.gba "$DESKTOP/Pokemon Gangster Outbreak.gba"
 echo ">> Fertig: $WIN_DESKTOP\\Pokemon Gangster Outbreak.gba"
+
+# die Doku-Kopien (Aenderungen & Planung, Trainer) in einen eigenen Ordner auf dem Desktop
+mkdir -p "$DESKTOP/Pokemon Gangster Outbreak Doku"
+cp doku/*.md "$DESKTOP/Pokemon Gangster Outbreak Doku/"
+echo ">> Doku: $WIN_DESKTOP\\Pokemon Gangster Outbreak Doku"
