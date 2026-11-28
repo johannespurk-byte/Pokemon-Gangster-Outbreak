@@ -163,7 +163,8 @@
    ],
    "solid": true,
    "cols": 1
-  }
+  },
+  "_ground": 641
  },
  "data/tilesets/secondary/rock_tunnel_frlg": {
   "crate": {
@@ -285,7 +286,8 @@
    ],
    "solid": true,
    "cols": 1
-  }
+  },
+  "_ground": 641
  },
  "data/tilesets/secondary/cerulean_cave_frlg": {
   "crate": {
@@ -375,7 +377,8 @@
    ],
    "solid": true,
    "cols": 1
-  }
+  },
+  "_ground": 641
  },
  "data/tilesets/secondary/digletts_cave_frlg": {
   "crate": {
@@ -465,7 +468,8 @@
    ],
    "solid": true,
    "cols": 1
-  }
+  },
+  "_ground": 641
  },
  "data/tilesets/secondary/seafoam_islands_frlg": {
   "crate": {
@@ -587,7 +591,8 @@
    ],
    "solid": true,
    "cols": 1
-  }
+  },
+  "_ground": 641
  },
  "data/tilesets/secondary/mt_ember_frlg": {
   "crate": {
@@ -678,6 +683,7 @@
    "solid": true,
    "cols": 1
   },
+  "_ground": 641,
   "_palette_fallback": true
  },
  "data/tilesets/secondary/navel_rock_frlg": {
@@ -769,6 +775,98 @@
    "solid": true,
    "cols": 1
   },
+  "_ground": 641,
   "_palette_fallback": true
+ },
+ "data/tilesets/secondary/underground_path_frlg": {
+  "crate": {
+   "metatiles": [
+    712
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "minecart": {
+   "metatiles": [
+    713
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rails_h": {
+   "metatiles": [
+    714
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "rails_v": {
+   "metatiles": [
+    715
+   ],
+   "solid": false,
+   "cols": 1
+  },
+  "beam": {
+   "metatiles": [
+    716
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "rubble": {
+   "metatiles": [
+    717
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "fire_barrel": {
+   "metatiles": [
+    718
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "lantern": {
+   "metatiles": [
+    719
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "crate_flare": {
+   "metatiles": [
+    720
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "tent_flare": {
+   "metatiles": [
+    721,
+    722
+   ],
+   "solid": true,
+   "cols": 2
+  },
+  "logo_flare": {
+   "metatiles": [
+    723,
+    724,
+    725,
+    726
+   ],
+   "solid": false,
+   "cols": 2
+  },
+  "barrel_flare": {
+   "metatiles": [
+    727
+   ],
+   "solid": true,
+   "cols": 1
+  },
+  "_ground": 649
  }
 }

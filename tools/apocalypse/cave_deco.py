@@ -72,7 +72,9 @@ TILESETS = {
     # no free palette: the props are drawn with the closest existing palette (slot None)
     'data/tilesets/secondary/mt_ember_frlg': ('79cb2c2a', ['rocket'], None),
     'data/tilesets/secondary/navel_rock_frlg': ('79cb2c2a', ['rocket'], None),
+    'data/tilesets/secondary/underground_path_frlg': ('aa7cd7f7', ['flare'], 9),
 }
+GROUNDS = {'data/tilesets/secondary/underground_path_frlg': 0x289}   # floor the props stand on (default 0x281)
 # tiles that tileset animations overwrite at runtime: never merged or reused (secondary tile numbers)
 ANIM_TILES = {'data/tilesets/secondary/mt_ember_frlg': range(256, 264)}
 
@@ -424,8 +426,9 @@ def build(tileset, ref, gangs, slot, ids_out, preview):
                 tile_data.append(pixels)
         return NUM_TILES_IN_PRIMARY + lookup[pixels]
 
-    ground = struct.unpack_from('<4H', metatiles, (GROUND - NUM_METATILES_IN_PRIMARY) * 16)
-    ground_attr = struct.unpack_from('<I', attrs, (GROUND - NUM_METATILES_IN_PRIMARY) * 4)[0]
+    gmid = GROUNDS.get(tileset, GROUND)
+    ground = struct.unpack_from('<4H', metatiles, (gmid - NUM_METATILES_IN_PRIMARY) * 16)
+    ground_attr = struct.unpack_from('<I', attrs, (gmid - NUM_METATILES_IN_PRIMARY) * 4)[0]
     ids = {}
     props = props_for(tileset, gangs)
     for name, c, solid in props:
@@ -455,6 +458,7 @@ def build(tileset, ref, gangs, slot, ids_out, preview):
     if pal is not None:
         with open(os.path.join(ROOT, tileset, 'palettes', '%02d.pal' % slot), 'w', newline='\r\n') as f:
             f.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+    ids['_ground'] = gmid
     if cmap != list(range(16)):
         ids['_palette_fallback'] = True   # borrowed palette: small details (logos) get lost
     ids_out[tileset] = ids

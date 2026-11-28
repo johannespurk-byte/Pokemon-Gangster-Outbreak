@@ -43,6 +43,8 @@ MAPS = {   # map: gang
     'SixIsland_AlteringCave': 'rocket',
     'SixIsland_DottedHole_1F': 'rocket', 'SixIsland_DottedHole_B1F': 'rocket', 'SixIsland_DottedHole_B2F': 'rocket',
     'SixIsland_DottedHole_B3F': 'rocket', 'SixIsland_DottedHole_B4F': 'rocket',
+    # the UNDERGROUND PATH under SAFFRON belongs to TEAM FLARE
+    'UndergroundPath_NorthSouthTunnel': 'flare', 'UndergroundPath_EastWestTunnel': 'flare',
 }
 # the LOST CAVE rooms (a ghost maze) get only a few traces of the ROCKETS
 for _i in range(1, 15):
@@ -118,8 +120,10 @@ def decorate(mapname, gang):
         r = reach_all(g)
         return all(near(r, p) for p in must_reach)
 
+    ground = ids.get('_ground', FLOOR & 0x3FF)
+
     def is_floor(v):
-        return (v & 0x3FF) == (FLOOR & 0x3FF) and not solid(v)
+        return (v & 0x3FF) == ground and not solid(v)
 
     def cells_of(scene, x, y):
         out = []
