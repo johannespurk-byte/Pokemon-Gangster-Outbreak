@@ -227,7 +227,7 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 
 ## Offene Planung
 
-- [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen
+- [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen – Werkzeug fertig: tools/make_patch.py erzeugt die .bps-Datei aus der eigenen FeuerRot-ROM (USA 1.0), update_und_bauen.sh legt sie mit auf den Desktop; fehlt nur noch das Hochladen
 - [ ] In engen Tilesets (GRAVE TOWN, FLARE CITY, CLASH CITY, Indigo Plateau) fehlen Bus, Lager, umgekippte Autos und Schrotthaufen
 - [x] Strände von Route 19, 20 und 21 mit Wrack-Teilen, Route 19 und 20 mit zusätzlichen Beutetaschen (beach\_deco.py). Route 17 bleibt mit Absicht ohne Deko und Bots: Auf dem Gefälle des Radwegs würden Bodenteile das Rollen stoppen, und die Tore auf Route 16 und 18 haben Bots.
 - [ ] Im Intro prüfen, ob noch ein Pokémon-Ruf zu hören ist

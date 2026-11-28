@@ -66,3 +66,7 @@ tools/aif2pcm/aif2pcm
 *.smolTM
 __pycache__
 .map_version
+
+# Gangster Outbreak: eigene Original-ROM und erzeugte Patches nie einchecken
+baserom_firered.gba
+*.bps
