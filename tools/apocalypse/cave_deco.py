@@ -65,11 +65,16 @@ GANG_RGB = {
 # tileset -> base ref (original files), gangs (first one uses palette 10/11, a second one 12/2), free palette slot
 TILESETS = {
     'data/tilesets/secondary/cave_frlg': ('b6c4da2c', ['yell', 'rocket'], 7),
-    'data/tilesets/secondary/rock_tunnel_frlg': ('79cb2c2a', ['skull'], 7),
+    'data/tilesets/secondary/rock_tunnel_frlg': ('79cb2c2a', ['skull', 'rocket'], 7),
     'data/tilesets/secondary/cerulean_cave_frlg': ('79cb2c2a', ['skull'], 7),
     'data/tilesets/secondary/digletts_cave_frlg': ('79cb2c2a', ['rocket'], 7),
-    'data/tilesets/secondary/seafoam_islands_frlg': ('79cb2c2a', ['plasma'], 7),
+    'data/tilesets/secondary/seafoam_islands_frlg': ('79cb2c2a', ['plasma', 'rocket'], 7),
+    # no free palette: the props are drawn with the closest existing palette (slot None)
+    'data/tilesets/secondary/mt_ember_frlg': ('79cb2c2a', ['rocket'], None),
+    'data/tilesets/secondary/navel_rock_frlg': ('79cb2c2a', ['rocket'], None),
 }
+# tiles that tileset animations overwrite at runtime: never merged or reused (secondary tile numbers)
+ANIM_TILES = {'data/tilesets/secondary/mt_ember_frlg': range(256, 264)}
 
 
 # ------------------------------------------------------------------ props
@@ -373,12 +378,50 @@ def build(tileset, ref, gangs, slot, ids_out, preview):
                        for y in range(8) for x in range(8)) for t in range(n_tiles)]
     while len(tile_data) > 1 and not any(tile_data[-1]) and not any(tile_data[-2]):
         tile_data.pop()
+    # duplicate tiles of the original tileset: point the metatiles at the first copy and reuse the slots
+    protected = set(ANIM_TILES.get(tileset, ()))
+    first, remap, free = {}, {}, []
+    for i, t in enumerate(tile_data):
+        if i in protected:
+            continue
+        if t in first:
+            remap[i] = first[t]
+            free.append(i)
+        else:
+            first[t] = i
+    for k in range(0, len(metatiles), 2):
+        e = struct.unpack_from('<H', metatiles, k)[0]
+        t = (e & 0x3FF) - NUM_TILES_IN_PRIMARY
+        if t in remap:
+            struct.pack_into('<H', metatiles, k, (e & ~0x3FF) | (remap[t] + NUM_TILES_IN_PRIMARY))
     lookup = {}
 
+    if slot is None:   # pick the existing palette that fits the props best and remap the colours onto it
+        def read_pal(path):
+            return [tuple(int(v) for v in l.split()) for l in open(os.path.join(ROOT, path)).read().split('\n')[3:19]]
+        cands = [(n, read_pal('%s/palettes/%02d.pal' % (tileset, n))) for n in range(7, 13)] + \
+                [(n, read_pal('data/tilesets/primary/general_frlg/palettes/%02d.pal' % n)) for n in range(0, 7)]
+
+        def nearest(cpal, rgb):
+            return min(range(1, 16), key=lambda i: sum((a - b) ** 2 for a, b in zip(cpal[i], rgb)))
+
+        def err(cpal):
+            return sum(min(sum((a - b) ** 2 for a, b in zip(cpal[i], rgb)) for i in range(1, 16)) for rgb in pal[1:])
+        slot, cpal = min(cands, key=lambda c: err(c[1]))
+        cmap = [0] + [nearest(cpal, rgb) for rgb in pal[1:]]
+        pal = None
+    else:
+        cmap = list(range(16))
+
     def tile_id(pixels):
+        pixels = tuple(cmap[v] for v in pixels)
         if pixels not in lookup:
-            lookup[pixels] = len(tile_data)
-            tile_data.append(pixels)
+            if free:
+                lookup[pixels] = free.pop(0)
+                tile_data[lookup[pixels]] = pixels
+            else:
+                lookup[pixels] = len(tile_data)
+                tile_data.append(pixels)
         return NUM_TILES_IN_PRIMARY + lookup[pixels]
 
     ground = struct.unpack_from('<4H', metatiles, (GROUND - NUM_METATILES_IN_PRIMARY) * 16)
@@ -409,12 +452,16 @@ def build(tileset, ref, gangs, slot, ids_out, preview):
     out.save(os.path.join(ROOT, tileset, 'tiles.png'), bits=4)
     open(os.path.join(ROOT, tileset, 'metatiles.bin'), 'wb').write(metatiles)
     open(os.path.join(ROOT, tileset, 'metatile_attributes.bin'), 'wb').write(attrs)
-    with open(os.path.join(ROOT, tileset, 'palettes', '%02d.pal' % slot), 'w', newline='\r\n') as f:
-        f.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+    if pal is not None:
+        with open(os.path.join(ROOT, tileset, 'palettes', '%02d.pal' % slot), 'w', newline='\r\n') as f:
+            f.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+    if cmap != list(range(16)):
+        ids['_palette_fallback'] = True   # borrowed palette: small details (logos) get lost
     ids_out[tileset] = ids
-    print('%s: %d/%d tiles, %d/%d metatiles, %d props' % (os.path.basename(tileset), len(tile_data), MAX_TILES,
-                                                           len(metatiles) // 16, MAX_METATILES, len(props)))
-    if preview is not None:
+    print('%s: %d/%d tiles (%d duplicates merged), %d/%d metatiles, %d props, palette %d' % (
+        os.path.basename(tileset), len(tile_data) - len(free), MAX_TILES, len(remap), len(metatiles) // 16,
+        MAX_METATILES, len(props), slot))
+    if preview is not None and pal is not None:
         preview.append((props, pal))
 
 

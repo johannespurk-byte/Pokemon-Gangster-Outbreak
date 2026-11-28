@@ -33,7 +33,20 @@ MAPS = {   # map: gang
     'SeafoamIslands_1F': 'plasma', 'SeafoamIslands_B1F': 'plasma', 'SeafoamIslands_B2F': 'plasma',
     'SeafoamIslands_B3F': 'plasma', 'SeafoamIslands_B4F': 'plasma',
     'VictoryRoad_1F': 'rocket', 'VictoryRoad_2F': 'rocket', 'VictoryRoad_3F': 'rocket',
+    # SEVII ISLANDS: the TEAM ROCKET remnants hide out in the caves
+    'ThreeIsland_DunsparceTunnel': 'rocket', 'FiveIsland_LostCave_Entrance': 'rocket',
+    'FourIsland_IcefallCave_Entrance': 'rocket', 'FourIsland_IcefallCave_1F': 'rocket',
+    'FourIsland_IcefallCave_B1F': 'rocket', 'FourIsland_IcefallCave_Back': 'rocket',
+    'MtEmber_RubyPath_1F': 'rocket', 'MtEmber_RubyPath_B1F': 'rocket', 'MtEmber_RubyPath_B2F': 'rocket',
+    'MtEmber_RubyPath_B3F': 'rocket', 'MtEmber_RubyPath_B4F': 'rocket', 'MtEmber_RubyPath_B5F': 'rocket',
+    'MtEmber_SummitPath_1F': 'rocket', 'MtEmber_SummitPath_2F': 'rocket', 'MtEmber_SummitPath_3F': 'rocket',
+    'SixIsland_AlteringCave': 'rocket',
+    'SixIsland_DottedHole_1F': 'rocket', 'SixIsland_DottedHole_B1F': 'rocket', 'SixIsland_DottedHole_B2F': 'rocket',
+    'SixIsland_DottedHole_B3F': 'rocket', 'SixIsland_DottedHole_B4F': 'rocket',
 }
+# the LOST CAVE rooms (a ghost maze) get only a few traces of the ROCKETS
+for _i in range(1, 15):
+    MAPS['FiveIsland_LostCave_Room%d' % _i] = 'rocket'
 
 
 def scenes(g):
@@ -132,7 +145,12 @@ def decorate(mapname, gang):
     rng = random.Random(mapname)
     sc = scenes(gang)
     placed, centers = [], []
-    for name in ORDER[:target]:
+    order = ORDER + ['light', 'stash', 'light']
+    if ids.get('_palette_fallback'):
+        order = [n for n in order if n != 'logo']
+    for name in order:
+        if len(placed) >= target:
+            break
         cands = [(x, y) for y in range(1, h - 1) for x in range(1, w - 1) if is_floor(grid[y][x])]
         rng.shuffle(cands)
         for (x, y) in cands:
