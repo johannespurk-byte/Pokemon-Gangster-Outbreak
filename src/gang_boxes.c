@@ -1,6 +1,6 @@
 // Gangster Outbreak: the PC boxes are sorted by region. A Pokémon sent to the PC (caught with a full party, swapped
 // out after a catch, a gift, a stolen trainer Pokémon) or deposited from the party goes to the box of its region;
-// when those are full it goes to MIXED, then to any free box. Regional forms count for the region of their dex number.
+// when those are full it goes to MIXED, then to any free box. Regional forms go to the region of their form.
 #include "global.h"
 #include "gang_boxes.h"
 #include "pokedex.h"
@@ -68,6 +68,14 @@ static const struct RegionBoxes *RegionOf(u16 species)
 {
     u32 dexNum = SpeciesToNationalPokedexNum(species);
     u32 i;
+
+    // regional forms go to the region of the form (Alolan Marowak to ALOLA, Galarian Mr. Mime to GALAR, ...)
+    if (gSpeciesInfo[species].isAlolanForm)
+        return &sRegions[6];
+    if (gSpeciesInfo[species].isGalarianForm || gSpeciesInfo[species].isHisuianForm)
+        return &sRegions[7];
+    if (gSpeciesInfo[species].isPaldeanForm)
+        return &sRegions[8];
 
     for (i = 0; i < ARRAY_COUNT(sRegions); i++)
     {
