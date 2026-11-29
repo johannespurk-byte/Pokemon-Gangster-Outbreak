@@ -1,6 +1,6 @@
 # Pokémon Gangster Outbreak – Änderungen & Planung
 
-Nov 28, 2026 · @Johannes Purk
+Nov 29, 2026 · @Johannes Purk
 
 ## Überblick
 
@@ -14,6 +14,7 @@ Pokémon Gangster Outbreak ist ein ROM-Hack auf Basis von pokeemerald-expansion 
 | ROM-Datei | Pokemon Gangster Outbreak.gba (aus pokefirered.gba) |
 | Interner Titel | GANGSTER OUT |
 | Auf dem PC | `./update_und_bauen.sh` holt den Stand und legt die ROM auf den Desktop |
+| Download | Beta über den Google-Drive-Link auf der Seite Wargun Romhacks; der Patch folgt mit der originalen FeuerRot-ROM (tools/make\_patch.py) |
 
 Docs und Commit-Nachrichten sind Deutsch.
 
