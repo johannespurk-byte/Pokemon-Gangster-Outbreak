@@ -7,16 +7,8 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "string_util.h"
-#include "event_data.h"
-#include "constants/flags.h"
 
 #define BOX_MIXED (TOTAL_BOXES_COUNT - 1)
-// set after the one-time sorting of an older save (free flags in FireRed/LeafGreen and in Emerald)
-#if IS_FRLG
-#define FLAG_GANG_BOXES_SORTED FLAG_0x150
-#else
-#define FLAG_GANG_BOXES_SORTED FLAG_UNUSED_0x020
-#endif
 
 static const u8 sText_Box[] = _("BOX"); // the default box names are "BOX1" .. "BOX14"
 
@@ -136,16 +128,14 @@ void GangBoxes_SetNames(bool32 onlyDefaultNames)
     }
 }
 
-// once per save file (on the first visit to the PC): move every Pokémon that is not in a box of its region there,
-// as far as those boxes have room; the rest stays where it is (or goes to MIXED if it has room). Works in place.
-void GangBoxes_SortOnce(void)
+// when the PC is opened and closed: move every Pokémon that is not in a box of its region there (also the ones
+// placed or swapped into a box by hand), as far as those boxes have room; the rest stays where it is (or goes to
+// MIXED if it has room). Works in place.
+void GangBoxes_Sort(void)
 {
     u32 box, pos, pass;
     bool32 moved;
 
-    if (FlagGet(FLAG_GANG_BOXES_SORTED))
-        return;
-    FlagSet(FLAG_GANG_BOXES_SORTED);
     for (pass = 0; pass < 4; pass++) // moving a Pokémon out of a box can free room for another one
     {
         moved = FALSE;

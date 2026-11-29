@@ -2081,7 +2081,7 @@ static void Task_InitPokeStorage(u8 taskId)
     {
     case 0:
         GangBoxes_SetNames(TRUE); // Gangster Outbreak: older saves get the region names too
-        GangBoxes_SortOnce(); // ... and their Pokémon sorted into the region boxes once
+        GangBoxes_Sort(); // ... and every Pokémon goes to the box of its region
         SetVBlankCallback(NULL);
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         ResetForPokeStorage();
@@ -3800,6 +3800,7 @@ static void Task_ChangeScreen(u8 taskId)
     {
     case SCREEN_CHANGE_EXIT_BOX:
     default:
+        GangBoxes_Sort(); // Gangster Outbreak: Pokémon placed or swapped by hand go to their region box
         if (sStorage->boxOption == OPTION_SELECT_MON)
             SetMainCallback2(CB2_ReturnToFieldContinueScript);
         else
