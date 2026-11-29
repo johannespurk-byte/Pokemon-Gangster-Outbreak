@@ -53,10 +53,15 @@ MtMoon_B2F_EventScript_MiguelGoPickFossil::
 MtMoon_B2F_EventScript_DomeFossil::
 	lock
 	faceplayer
+	@ Gangster Outbreak: which fossils lie here is random per save file (src/gang_fossils.c)
+	special GangFossils_MtMoonPair
+	bufferitemname STR_VAR_1, VAR_0x8004
 	msgbox MtMoon_B2F_Text_YouWantDomeFossil, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtMoon_B2F_EventScript_DontTakeFossil
 	removeobject LOCALID_DOME_FOSSIL
-	giveitem_msg MtMoon_B2F_Text_ObtainedDomeFossil, ITEM_DOME_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	special GangFossils_MtMoonPair
+	bufferitemname STR_VAR_1, VAR_0x8004
+	giveitem_msg MtMoon_B2F_Text_ObtainedDomeFossil, VAR_0x8004, 1, MUS_RG_OBTAIN_KEY_ITEM
 	closemessage
 	delay 10
 	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToHelixFossil
@@ -83,10 +88,14 @@ MtMoon_B2F_Movement_MiguelToHelixFossil::
 MtMoon_B2F_EventScript_HelixFossil::
 	lock
 	faceplayer
+	special GangFossils_MtMoonPair
+	bufferitemname STR_VAR_1, VAR_0x8005
 	msgbox MtMoon_B2F_Text_YouWantHelixFossil, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtMoon_B2F_EventScript_DontTakeFossil
 	removeobject LOCALID_HELIX_FOSSIL
-	giveitem_msg MtMoon_B2F_Text_ObtainedHelixFossil, ITEM_HELIX_FOSSIL, 1, MUS_RG_OBTAIN_KEY_ITEM
+	special GangFossils_MtMoonPair
+	bufferitemname STR_VAR_1, VAR_0x8005
+	giveitem_msg MtMoon_B2F_Text_ObtainedHelixFossil, VAR_0x8005, 1, MUS_RG_OBTAIN_KEY_ITEM
 	closemessage
 	delay 10
 	applymovement LOCALID_MIGUEL, MtMoon_B2F_Movement_MiguelToDomeFossil
@@ -204,14 +213,14 @@ MtMoon_B2F_Text_Grunt4PostBattle::
 	.string "star. Is that true?$"
 
 MtMoon_B2F_Text_YouWantDomeFossil::
-	.string "Do you want the DOME FOSSIL?$"
+	.string "Do you want the {STR_VAR_1}?$"
 
 MtMoon_B2F_Text_YouWantHelixFossil::
-	.string "Do you want the HELIX FOSSIL?$"
+	.string "Do you want the {STR_VAR_1}?$"
 
 MtMoon_B2F_Text_ObtainedHelixFossil::
-	.string "Obtained the HELIX FOSSIL!$"
+	.string "Obtained the {STR_VAR_1}!$"
 
 MtMoon_B2F_Text_ObtainedDomeFossil::
-	.string "Obtained the DOME FOSSIL!$"
+	.string "Obtained the {STR_VAR_1}!$"
 

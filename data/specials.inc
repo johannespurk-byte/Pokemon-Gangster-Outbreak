@@ -644,3 +644,6 @@ gSpecials::
 	def_special GangLoot_Take
 	def_special GangItems_Recharge
 	def_special GangItems_CountBadges
+	def_special GangFossils_MtMoonPair
+	def_special GangFossils_Info
+	def_special GangFossils_CountInBag
