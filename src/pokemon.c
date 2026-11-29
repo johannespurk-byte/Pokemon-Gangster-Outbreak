@@ -40,6 +40,7 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "gang_boxes.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -2989,34 +2990,24 @@ u8 CopyMonToPC(struct Pokemon *mon)
 {
     s32 boxNo, boxPos;
 
+    u8 box, pos;
+
     SetPCBoxToSendMon(VarGet(VAR_PC_BOX_TO_SEND_MON));
+    GangBoxes_SetNames(TRUE);
 
-    boxNo = StorageGetCurrentBox();
-
-    do
-    {
-        for (boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
-        {
-            struct BoxPokemon *checkingMon = GetBoxedMonPtr(boxNo, boxPos);
-            if (GetBoxMonData(checkingMon, MON_DATA_SPECIES) == SPECIES_NONE)
-            {
-                MonRestorePP(mon);
-                CopyMon(checkingMon, &mon->box, sizeof(mon->box));
-                gSpecialVar_MonBoxId = boxNo;
-                gSpecialVar_MonBoxPos = boxPos;
-                if (GetPCBoxToSendMon() != boxNo)
-                    FlagClear(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
-                VarSet(VAR_PC_BOX_TO_SEND_MON, boxNo);
-                return MON_GIVEN_TO_PC;
-            }
-        }
-
-        boxNo++;
-        if (boxNo == TOTAL_BOXES_COUNT)
-            boxNo = 0;
-    } while (boxNo != StorageGetCurrentBox());
-
-    return MON_CANT_GIVE;
+    // Gangster Outbreak: into the box of the Pokémon's region (src/gang_boxes.c)
+    if (!GangBoxes_FindSlot(GetMonData(mon, MON_DATA_SPECIES), &box, &pos))
+        return MON_CANT_GIVE;
+    boxNo = box;
+    boxPos = pos;
+    MonRestorePP(mon);
+    CopyMon(GetBoxedMonPtr(boxNo, boxPos), &mon->box, sizeof(mon->box));
+    gSpecialVar_MonBoxId = boxNo;
+    gSpecialVar_MonBoxPos = boxPos;
+    if (GetPCBoxToSendMon() != boxNo)
+        FlagClear(FLAG_SHOWN_BOX_WAS_FULL_MESSAGE);
+    VarSet(VAR_PC_BOX_TO_SEND_MON, boxNo);
+    return MON_GIVEN_TO_PC;
 }
 
 u8 CalculatePartyCount(enum BattleTrainer trainer)

@@ -28,6 +28,7 @@
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
 #include "pokemon_storage_system.h"
+#include "gang_boxes.h"
 #include "script.h"
 #include "sound.h"
 #include "string_util.h"
@@ -1724,11 +1725,7 @@ void ResetPokemonStorageSystem(void)
         for (boxPosition = 0; boxPosition < IN_BOX_COUNT; boxPosition++)
             ZeroBoxMonAt(boxId, boxPosition);
     }
-    for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
-    {
-        u8 *dest = StringCopy(GetBoxNamePtr(boxId), gText_Box);
-        ConvertIntToDecimalStringN(dest, boxId + 1, STR_CONV_MODE_LEFT_ALIGN, 2);
-    }
+    GangBoxes_SetNames(FALSE); // Gangster Outbreak: boxes named after the regions
 
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
         SetBoxWallpaper(boxId, boxId % (MAX_DEFAULT_WALLPAPER + 1));
@@ -2083,6 +2080,7 @@ static void Task_InitPokeStorage(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
+        GangBoxes_SetNames(TRUE); // Gangster Outbreak: older saves get the region names too
         SetVBlankCallback(NULL);
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         ResetForPokeStorage();
@@ -2872,6 +2870,19 @@ static void Task_DepositMenu(u8 taskId)
     switch (sStorage->state)
     {
     case 0:
+    {
+        // Gangster Outbreak: deposit straight into the box of the Pokémon's region
+        u8 regionBox, regionPos;
+        u16 species = sIsMonBeingMoved ? GetMonData(&sStorage->movingMon, MON_DATA_SPECIES)
+                                       : GetMonData(&gParties[B_TRAINER_PLAYER][sCursorPosition], MON_DATA_SPECIES);
+
+        if (GangBoxes_FindSlot(species, &regionBox, &regionPos) && TryStorePartyMonInBox(regionBox))
+        {
+            sDepositBoxId = regionBox;
+            sStorage->state = 2;
+            break;
+        }
+    }
         PrintMessage(MSG_DEPOSIT_IN_WHICH_BOX);
         LoadChooseBoxMenuGfx(&sStorage->chooseBoxMenu, GFXTAG_CHOOSE_BOX_MENU, PALTAG_MISC_1, 3, FALSE);
         CreateChooseBoxMenuSprites(sDepositBoxId);
