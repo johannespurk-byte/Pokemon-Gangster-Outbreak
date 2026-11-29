@@ -128,7 +128,7 @@ Ganz Kanto sieht verwüstet aus. Alle Werkzeuge liegen in `tools/apocalypse/` un
 | Musik | eigene Titelmusik (G-Funk in d-Moll, 88 BPM), läuft vom Intro bis zum Titelbildschirm | tools/music/gang\_title.py |
 | Musik II | 15 neue Stücke: Kampfmusik (wild, Trainer, Arena, Champion), Routen und Städte | tools/music/gang\_music.py |
 | Arena-Musik | eigenes Stück pro Arena: Yell Punkrock, Skull Boom-Bap, Neo-Rocket Marsch, Aqua/Magma Tribal, Plasma Kathedrale, Flare Electro-Disco, Galaktik Weltraum-Synth, Giovanni Mafia-Noir | tools/music/gang\_gym\_music.py |
-| Häuser | eigene Grundrisse und Banden-Deko für alle Stadthäuser, PALLET SLUMS als Verstecke von Silvers Crew, Museum in YELL TOWN mit Fossil-Schwarzmarkt | town\_rooms.py |
+| Häuser | eigene Grundrisse und Banden-Deko für alle Stadthäuser, PALLET SLUMS als Verstecke von Silvers Crew, Museum in YELL TOWN mit Fossil-Schwarzmarkt (alle elf Fossilien aus Gen 1–6, 5.000–8.000 ¥) | town\_rooms.py |
 | Strände | Fässer, Reifen, Müll, Schutt, Sandsäcke, Wracks und Giftpfützen auf dem Sand von Route 19, 20 und 21; drei Beutetaschen auf Route 19 und 20 | beach\_deco.py |
 | Enge Städte | Bus, umgekippte Autos, Lager, Schrotthaufen und Masten in GRAVE TOWN, FLARE CITY, CLASH CITY und am Indigo Plateau; Platz durch Tiles ungenutzter Metatiles | tight\_deco.py |
 | Texte | fast alle NPC-, Trainer-, Arena- und Liga-Texte im Banden-Stil, inklusive Sevii-Inseln; Hinweise wie Passwörter bleiben | route\_texts.py, route\_texts\_rest.py |

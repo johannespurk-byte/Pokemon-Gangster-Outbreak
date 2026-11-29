@@ -268,7 +268,7 @@ PewterCity_Museum_1F_Text_KabutopsFossil::
 	.string "KABUTOPS Fossil\n"
 	.string "A plaster copy. Cracked.$"
 
-@ Gangster Outbreak: the fossil black market (fossils can be revived at the CINNABAR ISLAND lab)
+@ Gangster Outbreak: the fossil black market, all eleven fossils from Gen 1-6 (revived at the GALAXY ISLE lab)
 PewterCity_Museum_1F_EventScript_FossilDealer::
 	lock
 	faceplayer
@@ -284,6 +284,14 @@ PewterCity_Museum_1F_FossilDealerItems:
 	.2byte ITEM_HELIX_FOSSIL
 	.2byte ITEM_DOME_FOSSIL
 	.2byte ITEM_OLD_AMBER
+	.2byte ITEM_ROOT_FOSSIL
+	.2byte ITEM_CLAW_FOSSIL
+	.2byte ITEM_SKULL_FOSSIL
+	.2byte ITEM_ARMOR_FOSSIL
+	.2byte ITEM_COVER_FOSSIL
+	.2byte ITEM_PLUME_FOSSIL
+	.2byte ITEM_JAW_FOSSIL
+	.2byte ITEM_SAIL_FOSSIL
 	pokemartlistend
 
 PewterCity_Museum_1F_Text_FossilDealer::

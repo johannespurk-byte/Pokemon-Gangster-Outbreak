@@ -236,6 +236,14 @@ u32 GangItems_GetPrice(enum Item itemId)
     case ITEM_HELIX_FOSSIL: return 5000;
     case ITEM_DOME_FOSSIL: return 5000;
     case ITEM_OLD_AMBER: return 8000;
+    case ITEM_ROOT_FOSSIL: return 5000;
+    case ITEM_CLAW_FOSSIL: return 5000;
+    case ITEM_SKULL_FOSSIL: return 6000;
+    case ITEM_ARMOR_FOSSIL: return 6000;
+    case ITEM_COVER_FOSSIL: return 6000;
+    case ITEM_PLUME_FOSSIL: return 6000;
+    case ITEM_JAW_FOSSIL: return 7000;
+    case ITEM_SAIL_FOSSIL: return 7000;
     case ITEM_POKE_BALL: return 200;
     case ITEM_GREAT_BALL: return 600;
     case ITEM_ULTRA_BALL: return 1200;
