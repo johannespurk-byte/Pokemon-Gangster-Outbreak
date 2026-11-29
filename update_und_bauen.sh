@@ -36,7 +36,7 @@ else
     echo ">> Kein Patch: keine originale FeuerRot-ROM gefunden (siehe Kommentar im Skript)"
 fi
 
-# die Doku-Kopien (Aenderungen & Planung, Trainer) in einen eigenen Ordner auf dem Desktop
+# die Doku (Aenderungen & Planung, Trainer) als PDF in einen eigenen Ordner auf dem Desktop
 mkdir -p "$DESKTOP/Pokemon Gangster Outbreak Doku"
-cp doku/*.md doku/*.pdf "$DESKTOP/Pokemon Gangster Outbreak Doku/"
+cp doku/*.pdf "$DESKTOP/Pokemon Gangster Outbreak Doku/"
 echo ">> Doku: $WIN_DESKTOP\\Pokemon Gangster Outbreak Doku"
