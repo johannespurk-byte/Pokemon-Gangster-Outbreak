@@ -96,6 +96,7 @@ EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
 
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
 EWRAM_DATA static u8 sSaveDialogTimer = 0;
+EWRAM_DATA static u8 sSaveFileSlotBefore = 0; // Gangster Outbreak: slot to go back to when saving to the other file is cancelled
 EWRAM_DATA static bool8 sSavingComplete = FALSE;
 EWRAM_DATA static u8 sSaveInfoWindowId = 0;
 
@@ -129,6 +130,11 @@ static u8 SaveConfirmSaveCallback(void);
 static u8 SaveYesNoCallback(void);
 static u8 SaveConfirmInputCallback(void);
 static u8 SaveFileExistsCallback(void);
+static u8 SaveChooseFileCallback(void);
+static u8 SaveChooseFileMenuCallback(void);
+static u8 SaveChooseFileInputCallback(void);
+static u8 SaveToCurrentFile(void);
+static void RestoreSaveFileSlot(void);
 static u8 SaveConfirmOverwriteDefaultNoCallback(void);
 static u8 SaveConfirmOverwriteCallback(void);
 static u8 SaveOverwriteInputCallback(void);
@@ -1072,25 +1078,9 @@ static u8 SaveConfirmInputCallback(void)
     switch (Menu_ProcessInputNoWrapClearOnChoose())
     {
     case 0: // Yes
-        switch (gSaveFileStatus)
-        {
-        case SAVE_STATUS_EMPTY:
-        case SAVE_STATUS_CORRUPT:
-            if (gDifferentSaveFile == FALSE && !SKIP_SAVE_CONFIRMATION)
-            {
-                sSaveDialogCallback = SaveFileExistsCallback;
-                return SAVE_IN_PROGRESS;
-            }
-
-            sSaveDialogCallback = SaveSavingMessageCallback;
-            return SAVE_IN_PROGRESS;
-        default:
-            if (SKIP_SAVE_CONFIRMATION)
-                sSaveDialogCallback = SaveSavingMessageCallback;
-            else
-                sSaveDialogCallback = SaveFileExistsCallback;
-            return SAVE_IN_PROGRESS;
-        }
+        // Gangster Outbreak: first choose the file (SAVE A or SAVE B)
+        sSaveDialogCallback = SaveChooseFileCallback;
+        return SAVE_IN_PROGRESS;
     case MENU_B_PRESSED:
     case 1: // No
         HideSaveInfoWindow();
@@ -1099,6 +1089,81 @@ static u8 SaveConfirmInputCallback(void)
     }
 
     return SAVE_IN_PROGRESS;
+}
+
+// Gangster Outbreak: two save files, the player picks one each time he saves
+static const u8 sText_SaveWhichFile[] = _("Save to which file?");
+static const u8 sText_SaveFileChoices[] = _("SAVE A\nSAVE B");
+static const u8 sText_OtherFileOverwriteA[] = _("SAVE A already holds a game.\nOverwrite it?");
+static const u8 sText_OtherFileOverwriteB[] = _("SAVE B already holds a game.\nOverwrite it?");
+
+static u8 SaveChooseFileCallback(void)
+{
+    sSaveFileSlotBefore = gSaveFileSlot;
+    ShowSaveMessage(sText_SaveWhichFile, SaveChooseFileMenuCallback);
+    return SAVE_IN_PROGRESS;
+}
+
+static u8 SaveChooseFileMenuCallback(void)
+{
+    CreateTwoChoiceMenu(sText_SaveFileChoices, 6, gSaveFileSlot);
+    sSaveDialogCallback = SaveChooseFileInputCallback;
+    return SAVE_IN_PROGRESS;
+}
+
+static u8 SaveChooseFileInputCallback(void)
+{
+    s8 choice = Menu_ProcessInputNoWrapClearOnChoose();
+
+    switch (choice)
+    {
+    case MENU_NOTHING_CHOSEN:
+        return SAVE_IN_PROGRESS;
+    case MENU_B_PRESSED:
+        HideSaveInfoWindow();
+        HideSaveMessageWindow();
+        return SAVE_CANCELED;
+    }
+    if (choice == gSaveFileSlot)
+        return SaveToCurrentFile();
+
+    // the other file: it belongs to no game of this session, so only ask if something is stored there
+    gSaveFileSlot = choice;
+    gDifferentSaveFile = FALSE;
+    if (SaveFile_GetSlotStatus(choice) == SAVE_STATUS_OK)
+        ShowSaveMessage(choice == 0 ? sText_OtherFileOverwriteA : sText_OtherFileOverwriteB, SaveConfirmOverwriteDefaultNoCallback);
+    else
+        sSaveDialogCallback = SaveSavingMessageCallback;
+    return SAVE_IN_PROGRESS;
+}
+
+// the original checks for the file this game was loaded from
+static u8 SaveToCurrentFile(void)
+{
+    switch (gSaveFileStatus)
+    {
+    case SAVE_STATUS_EMPTY:
+    case SAVE_STATUS_CORRUPT:
+        if (gDifferentSaveFile == FALSE && !SKIP_SAVE_CONFIRMATION)
+        {
+            sSaveDialogCallback = SaveFileExistsCallback;
+            return SAVE_IN_PROGRESS;
+        }
+
+        sSaveDialogCallback = SaveSavingMessageCallback;
+        return SAVE_IN_PROGRESS;
+    default:
+        if (SKIP_SAVE_CONFIRMATION)
+            sSaveDialogCallback = SaveSavingMessageCallback;
+        else
+            sSaveDialogCallback = SaveFileExistsCallback;
+        return SAVE_IN_PROGRESS;
+    }
+}
+
+static void RestoreSaveFileSlot(void)
+{
+    gSaveFileSlot = sSaveFileSlotBefore;
 }
 
 // A different save file exists
@@ -1139,6 +1204,7 @@ static u8 SaveOverwriteInputCallback(void)
         return SAVE_IN_PROGRESS;
     case MENU_B_PRESSED:
     case 1: // No
+        RestoreSaveFileSlot();
         HideSaveInfoWindow();
         HideSaveMessageWindow();
         return SAVE_CANCELED;

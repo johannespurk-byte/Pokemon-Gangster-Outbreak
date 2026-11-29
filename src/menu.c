@@ -1384,6 +1384,19 @@ void CreateYesNoMenu(const struct WindowTemplate *window, u16 baseTileNum, u8 pa
     InitMenuInUpperLeftCornerNormal(sYesNoWindowId, 2, initialCursorPos);
 }
 
+// Gangster Outbreak: a two-line choice in the place of the yes/no menu (e.g. SAVE A / SAVE B), read like a yes/no menu
+void CreateTwoChoiceMenu(const u8 *text, u8 width, u8 initialCursorPos)
+{
+    struct WindowTemplate window = sYesNo_WindowTemplates;
+
+    window.width = width;
+    window.tilemapLeft = sYesNo_WindowTemplates.tilemapLeft + sYesNo_WindowTemplates.width - width;
+    sYesNoWindowId = AddWindow(&window);
+    DrawStdFrameWithCustomTileAndPalette(sYesNoWindowId, TRUE, STD_WINDOW_BASE_TILE_NUM, STD_WINDOW_PALETTE_NUM);
+    AddTextPrinterParameterized(sYesNoWindowId, FONT_NORMAL, text, 8, 1, TEXT_SKIP_DRAW, NULL);
+    InitMenuInUpperLeftCornerNormal(sYesNoWindowId, 2, initialCursorPos);
+}
+
 void PrintMenuGridTable(u8 windowId, u8 optionWidth, u8 columns, u8 rows, const struct MenuAction *menuActions)
 {
     u32 i, j;

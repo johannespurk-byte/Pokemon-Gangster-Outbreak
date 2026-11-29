@@ -87,6 +87,7 @@ extern u16 gLastKnownGoodSector;
 extern u32 gDamagedSaveSectors;
 extern u32 gSaveCounter;
 extern u8 gSaveFileSlot;
+u8 SaveFile_GetSlotStatus(u8 slot);
 extern struct SaveSector *gFastSaveSector;
 extern u16 gIncrementalSectorId;
 extern u16 gSaveFileStatus;

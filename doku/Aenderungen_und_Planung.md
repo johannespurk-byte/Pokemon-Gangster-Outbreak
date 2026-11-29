@@ -168,7 +168,7 @@ Jede Höhle gehört einer Bande und zeigt das mit eigenen Teilen: Kisten mit Ban
 | --- | --- | --- |
 | YELL MINE 1F (Mt. Moon) | Team Yell | neuer Grundriss aus 15 Säulen/Felsrücken, Vorposten mit Barrikade, Zeltlager, Graffiti |
 | YELL MINE B1F | Team Yell | vier neu geformte Gänge als Mondstein-Mine mit Schienen, Loren, Stützbalken |
-| YELL MINE B2F | Team Yell | Untergrund-Clubhaus: Bühne mit Boxen und Mikro, Moshpit-Logo, Merch-Stand, Fossil-Lager |
+| YELL MINE B2F | Team Yell | Untergrund-Clubhaus: Bühne mit Boxen und Mikro, Moshpit-Logo, Merch-Stand, Fossil-Lager mit zwei zufälligen Fossilien pro Spielstand (aus elf Arten von Helix bis Segel-Fossil); das Labor auf GALAXY ISLE belebt alle elf |
 | SKULL TUNNEL (Felstunnel), SKULL DEN (Azuria-Höhle) | Team Skull | Lager, Totenkopf-Graffiti, Kistenstapel |
 | SMUGGLER TUNNEL (Digdas Höhle), ROCKET ROAD (Siegesstraße) | Team Rocket | Schmuggel-Lager mit Rocket-Kisten und R-Logo |
 | PLASMA ISLES (Seeschauminseln) | Team Plasma | Lager mit blauem Schild-Logo |
@@ -188,7 +188,7 @@ Werkzeuge: `tools/apocalypse/mtmoon.py`, `cave_deco.py` (Teile und Paletten), `c
 - **VMs ohne Erlernen:** Orden plus VM im Beutel reichen, dann setzt das erste Pokémon die Feldattacke ein; Fliegen und Blitz stehen bei jedem Pokémon im Team-Menü.
 - **BOX im Team-Menü:** öffnet den PC direkt aus dem Pokémon-Menü.
 - **Gehorsam:** alle Pokémon gehorchen immer, auch geklaute; die Level-Caps halten das Spiel fair.
-- **Zwei Spielstände:** SAVE A und SAVE B, im Hauptmenü mit Links/Rechts umschalten.
+- **Zwei Spielstände:** SAVE A und SAVE B, im Hauptmenü mit Links/Rechts umschalten. Beim Speichern wählst du jedes Mal, in welches Fach; liegt im anderen schon ein Spiel, fragt das Spiel vor dem Überschreiben nach.
 - **Bots auf den Routen:** Heil-Bot und Shop-Bot auf 46 Routen, Wäldern und Inseln; der Shop-Bot hat je einen Ball, ein Heil-, ein Entwicklungs- und ein Kampf-Item im Angebot.
 - **Preise:** realistische Item-Preise für alle Märkte und Bots.
 

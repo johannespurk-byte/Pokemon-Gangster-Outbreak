@@ -584,6 +584,18 @@ void SaveFile_SelectNewestSlot(void)
         gSaveFileSlot = 1;
 }
 
+// Gangster Outbreak: SAVE_STATUS_OK / _EMPTY / _CORRUPT of save file 0 (SAVE A) or 1 (SAVE B)
+u8 SaveFile_GetSlotStatus(u8 slot)
+{
+    u32 counter;
+
+    if (gFlashMemoryPresent != TRUE)
+        return SAVE_STATUS_ERROR;
+    gReadWriteSector = &gSaveDataBuffer;
+    UpdateSaveAddresses();
+    return GetSaveSlotStatus(slot, gRamSaveSectorLocations, &counter);
+}
+
 static u8 TryLoadSaveSector(u8 sectorId, u8 *data, u16 size)
 {
     u16 i;
