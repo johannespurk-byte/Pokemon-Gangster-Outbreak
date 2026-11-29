@@ -2081,6 +2081,7 @@ static void Task_InitPokeStorage(u8 taskId)
     {
     case 0:
         GangBoxes_SetNames(TRUE); // Gangster Outbreak: older saves get the region names too
+        GangBoxes_SortOnce(); // ... and their Pokémon sorted into the region boxes once
         SetVBlankCallback(NULL);
         SetGpuReg(REG_OFFSET_DISPCNT, 0);
         ResetForPokeStorage();

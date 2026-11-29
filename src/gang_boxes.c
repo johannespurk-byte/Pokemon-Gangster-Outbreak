@@ -7,8 +7,16 @@
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "string_util.h"
+#include "event_data.h"
+#include "constants/flags.h"
 
 #define BOX_MIXED (TOTAL_BOXES_COUNT - 1)
+// set after the one-time sorting of an older save (free flags in FireRed/LeafGreen and in Emerald)
+#if IS_FRLG
+#define FLAG_GANG_BOXES_SORTED FLAG_0x150
+#else
+#define FLAG_GANG_BOXES_SORTED FLAG_UNUSED_0x020
+#endif
 
 static const u8 sText_Box[] = _("BOX"); // the default box names are "BOX1" .. "BOX14"
 
@@ -64,23 +72,39 @@ static bool32 TryBox(u32 box, u8 *boxOut, u8 *posOut)
     return TRUE;
 }
 
-bool32 GangBoxes_FindSlot(u16 species, u8 *boxOut, u8 *posOut)
+static const struct RegionBoxes *RegionOf(u16 species)
 {
     u32 dexNum = SpeciesToNationalPokedexNum(species);
-    u32 i, box;
+    u32 i;
 
     for (i = 0; i < ARRAY_COUNT(sRegions); i++)
     {
         if (dexNum != 0 && dexNum <= sRegions[i].lastDexNum)
-        {
-            for (box = sRegions[i].firstBox; box < sRegions[i].firstBox + sRegions[i].numBoxes; box++)
-            {
-                if (TryBox(box, boxOut, posOut))
-                    return TRUE;
-            }
-            break;
-        }
+            return &sRegions[i];
     }
+    return NULL;
+}
+
+static bool32 TryRegionBoxes(const struct RegionBoxes *region, u8 *boxOut, u8 *posOut)
+{
+    u32 box;
+
+    if (region == NULL)
+        return FALSE;
+    for (box = region->firstBox; box < region->firstBox + region->numBoxes; box++)
+    {
+        if (TryBox(box, boxOut, posOut))
+            return TRUE;
+    }
+    return FALSE;
+}
+
+bool32 GangBoxes_FindSlot(u16 species, u8 *boxOut, u8 *posOut)
+{
+    u32 box;
+
+    if (TryRegionBoxes(RegionOf(species), boxOut, posOut))
+        return TRUE;
     if (TryBox(BOX_MIXED, boxOut, posOut))
         return TRUE;
     for (box = 0; box < TOTAL_BOXES_COUNT; box++)
@@ -109,5 +133,47 @@ void GangBoxes_SetNames(bool32 onlyDefaultNames)
                 continue;
         }
         StringCopy(name, sBoxNames[box]);
+    }
+}
+
+// once per save file (on the first visit to the PC): move every Pokémon that is not in a box of its region there,
+// as far as those boxes have room; the rest stays where it is (or goes to MIXED if it has room). Works in place.
+void GangBoxes_SortOnce(void)
+{
+    u32 box, pos, pass;
+    bool32 moved;
+
+    if (FlagGet(FLAG_GANG_BOXES_SORTED))
+        return;
+    FlagSet(FLAG_GANG_BOXES_SORTED);
+    for (pass = 0; pass < 4; pass++) // moving a Pokémon out of a box can free room for another one
+    {
+        moved = FALSE;
+        for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+        {
+            for (pos = 0; pos < IN_BOX_COUNT; pos++)
+            {
+                struct BoxPokemon *mon = GetBoxedMonPtr(box, pos);
+                u16 species = GetBoxMonData(mon, MON_DATA_SPECIES);
+                const struct RegionBoxes *region;
+                u8 newBox, newPos;
+
+                if (species == SPECIES_NONE)
+                    continue;
+                region = RegionOf(species);
+                if (region != NULL && box >= region->firstBox && box < region->firstBox + region->numBoxes)
+                    continue; // already home
+                if (!TryRegionBoxes(region, &newBox, &newPos))
+                {
+                    if (box == BOX_MIXED || !TryBox(BOX_MIXED, &newBox, &newPos))
+                        continue;
+                }
+                CopyMon(GetBoxedMonPtr(newBox, newPos), mon, sizeof(*mon));
+                ZeroBoxMonAt(box, pos);
+                moved = TRUE;
+            }
+        }
+        if (!moved)
+            break;
     }
 }
