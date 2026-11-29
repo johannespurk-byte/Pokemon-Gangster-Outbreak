@@ -1,0 +1,156 @@
+{
+ "base_ref": "58c95b6631",
+ "ids": {
+  "lavender_town_frlg": {
+   "bus": {
+    "metatiles": [
+     982,
+     983,
+     984
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 9
+   },
+   "car_flipped": {
+    "metatiles": [
+     985,
+     986
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "camp": {
+    "metatiles": [
+     987,
+     988
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "scrap_heap_a": {
+    "metatiles": [
+     989,
+     990,
+     991,
+     992
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   }
+  },
+  "saffron_city_frlg": {
+   "bus": {
+    "metatiles": [
+     969,
+     970,
+     971
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 745
+   },
+   "car_flipped": {
+    "metatiles": [
+     972,
+     973
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 745
+   },
+   "camp": {
+    "metatiles": [
+     974,
+     975
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 745
+   },
+   "scrap_heap_a": {
+    "metatiles": [
+     976,
+     977,
+     978,
+     979
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 745
+   }
+  },
+  "celadon_city_frlg": {
+   "bus": {
+    "metatiles": [
+     1021,
+     1022,
+     1023
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 366
+   },
+   "car_flipped": {
+    "metatiles": [
+     842,
+     860
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 366
+   },
+   "camp": {
+    "metatiles": [
+     867,
+     869
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "pole_fallen": {
+    "metatiles": [
+     873,
+     875
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 366
+   }
+  },
+  "indigo_plateau_frlg": {
+   "bus": {
+    "metatiles": [
+     956,
+     957,
+     958
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 9
+   },
+   "car_flipped": {
+    "metatiles": [
+     959,
+     960
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "camp": {
+    "metatiles": [
+     961,
+     962
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   }
+  }
+ }
+}
