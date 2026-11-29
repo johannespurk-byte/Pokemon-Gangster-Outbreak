@@ -1,0 +1,698 @@
+{
+ "base_ref": "87de2445dc",
+ "ids": {
+  "sevii_islands_123_frlg": {
+   "barrel@9": {
+    "metatiles": [
+     925
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "barrel@277": {
+    "metatiles": [
+     926
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "fire_barrel@9": {
+    "metatiles": [
+     927
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "fire_barrel@277": {
+    "metatiles": [
+     928
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "tires@9": {
+    "metatiles": [
+     929
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "tires@277": {
+    "metatiles": [
+     930
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "trash_bags@9": {
+    "metatiles": [
+     931
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "trash_bags@277": {
+    "metatiles": [
+     932
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "rubble_a@9": {
+    "metatiles": [
+     933
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "rubble_a@277": {
+    "metatiles": [
+     934
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "rubble_b@9": {
+    "metatiles": [
+     935
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "rubble_b@277": {
+    "metatiles": [
+     936
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "sandbags@9": {
+    "metatiles": [
+     937
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "sandbags@277": {
+    "metatiles": [
+     938
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "car_flipped@9": {
+    "metatiles": [
+     939,
+     940
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "car_flipped@277": {
+    "metatiles": [
+     941,
+     942
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "camp@9": {
+    "metatiles": [
+     943,
+     944
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "camp@277": {
+    "metatiles": [
+     945,
+     946
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "scrap_heap_a@9": {
+    "metatiles": [
+     947,
+     948,
+     949,
+     950
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "scrap_heap_a@277": {
+    "metatiles": [
+     951,
+     952,
+     953,
+     954
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "dead_tree@9": {
+    "metatiles": [
+     955,
+     956
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "bus@9": {
+    "metatiles": [
+     957,
+     958,
+     959
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 9
+   },
+   "burnt_patch@9": {
+    "metatiles": [
+     960
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   },
+   "burnt_patch@277": {
+    "metatiles": [
+     961
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 277
+   },
+   "toxic_puddle@9": {
+    "metatiles": [
+     962
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   },
+   "toxic_puddle@277": {
+    "metatiles": [
+     963
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 277
+   },
+   "weeds@9": {
+    "metatiles": [
+     964
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   }
+  },
+  "sevii_islands_45_frlg": {
+   "barrel@9": {
+    "metatiles": [
+     792
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "barrel@277": {
+    "metatiles": [
+     793
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "fire_barrel@9": {
+    "metatiles": [
+     794
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "fire_barrel@277": {
+    "metatiles": [
+     795
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "tires@9": {
+    "metatiles": [
+     796
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "tires@277": {
+    "metatiles": [
+     797
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "trash_bags@9": {
+    "metatiles": [
+     798
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "trash_bags@277": {
+    "metatiles": [
+     799
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "rubble_a@9": {
+    "metatiles": [
+     800
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "rubble_a@277": {
+    "metatiles": [
+     801
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "rubble_b@9": {
+    "metatiles": [
+     802
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "rubble_b@277": {
+    "metatiles": [
+     803
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "sandbags@9": {
+    "metatiles": [
+     804
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "sandbags@277": {
+    "metatiles": [
+     805
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "car_flipped@9": {
+    "metatiles": [
+     806,
+     807
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "car_flipped@277": {
+    "metatiles": [
+     808,
+     809
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "camp@9": {
+    "metatiles": [
+     810,
+     811
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "camp@277": {
+    "metatiles": [
+     812,
+     813
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "scrap_heap_a@9": {
+    "metatiles": [
+     814,
+     815,
+     816,
+     817
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "scrap_heap_a@277": {
+    "metatiles": [
+     818,
+     819,
+     820,
+     821
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "dead_tree@9": {
+    "metatiles": [
+     822,
+     823
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "bus@9": {
+    "metatiles": [
+     824,
+     825,
+     826
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 9
+   },
+   "burnt_patch@9": {
+    "metatiles": [
+     827
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   },
+   "burnt_patch@277": {
+    "metatiles": [
+     828
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 277
+   },
+   "toxic_puddle@9": {
+    "metatiles": [
+     829
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   },
+   "toxic_puddle@277": {
+    "metatiles": [
+     830
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 277
+   },
+   "weeds@9": {
+    "metatiles": [
+     831
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   }
+  },
+  "sevii_islands_67_frlg": {
+   "barrel@9": {
+    "metatiles": [
+     880
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "barrel@277": {
+    "metatiles": [
+     881
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "fire_barrel@9": {
+    "metatiles": [
+     882
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "fire_barrel@277": {
+    "metatiles": [
+     883
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "tires@9": {
+    "metatiles": [
+     884
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "tires@277": {
+    "metatiles": [
+     885
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "trash_bags@9": {
+    "metatiles": [
+     886
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "trash_bags@277": {
+    "metatiles": [
+     887
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "rubble_a@9": {
+    "metatiles": [
+     888
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "rubble_a@277": {
+    "metatiles": [
+     889
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "rubble_b@9": {
+    "metatiles": [
+     890
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "rubble_b@277": {
+    "metatiles": [
+     891
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "sandbags@9": {
+    "metatiles": [
+     892
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "sandbags@277": {
+    "metatiles": [
+     893
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 277
+   },
+   "car_flipped@9": {
+    "metatiles": [
+     894,
+     895
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "car_flipped@277": {
+    "metatiles": [
+     896,
+     897
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "camp@9": {
+    "metatiles": [
+     898,
+     899
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "camp@277": {
+    "metatiles": [
+     900,
+     901
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "scrap_heap_a@9": {
+    "metatiles": [
+     902,
+     903,
+     904,
+     905
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 9
+   },
+   "scrap_heap_a@277": {
+    "metatiles": [
+     906,
+     907,
+     908,
+     909
+    ],
+    "cols": 2,
+    "solid": true,
+    "ground": 277
+   },
+   "dead_tree@9": {
+    "metatiles": [
+     910,
+     911
+    ],
+    "cols": 1,
+    "solid": true,
+    "ground": 9
+   },
+   "bus@9": {
+    "metatiles": [
+     912,
+     913,
+     914
+    ],
+    "cols": 3,
+    "solid": true,
+    "ground": 9
+   },
+   "burnt_patch@9": {
+    "metatiles": [
+     915
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   },
+   "burnt_patch@277": {
+    "metatiles": [
+     916
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 277
+   },
+   "toxic_puddle@9": {
+    "metatiles": [
+     917
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   },
+   "toxic_puddle@277": {
+    "metatiles": [
+     918
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 277
+   },
+   "weeds@9": {
+    "metatiles": [
+     919
+    ],
+    "cols": 1,
+    "solid": false,
+    "ground": 9
+   }
+  }
+ }
+}
