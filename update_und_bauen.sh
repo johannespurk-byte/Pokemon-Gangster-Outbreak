@@ -38,5 +38,5 @@ fi
 
 # die Doku-Kopien (Aenderungen & Planung, Trainer) in einen eigenen Ordner auf dem Desktop
 mkdir -p "$DESKTOP/Pokemon Gangster Outbreak Doku"
-cp doku/*.md "$DESKTOP/Pokemon Gangster Outbreak Doku/"
+cp doku/*.md doku/*.pdf "$DESKTOP/Pokemon Gangster Outbreak Doku/"
 echo ">> Doku: $WIN_DESKTOP\\Pokemon Gangster Outbreak Doku"
