@@ -563,7 +563,7 @@ static bool32 IsCeladonDeptStore(const struct MapHeader *mapHeader)
 u8 *GetPopUpMapName(u8 *dest, const struct MapHeader *mapHeader)
 {
     if (IsCeladonDeptStore(mapHeader))
-        StringCopy(dest, COMPOUND_STRING("CLASH CITY DEPT."));
+        StringCopy(dest, COMPOUND_STRING("CLASH DEPT.")); // short enough for "CLASH DEPT. ROOFTOP" in the popup
     else
         GetMapName(dest, mapHeader->regionMapSectionId, 0);
     if (mapHeader->floorNumber == 0)
