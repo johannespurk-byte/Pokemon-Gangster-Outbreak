@@ -9,8 +9,25 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 X_ITEMS = 'X_ATTACK X_DEFENSE X_SPEED X_SP_ATK X_SP_DEF X_ACCURACY DIRE_HIT GUARD_SPEC'
-STONES = 'FIRE_STONE WATER_STONE THUNDER_STONE LEAF_STONE MOON_STONE SUN_STONE SHINY_STONE DUSK_STONE DAWN_STONE ICE_STONE'
-EVO_ITEMS = 'LINKING_CORD METAL_COAT KINGS_ROCK UPGRADE DUBIOUS_DISC DRAGON_SCALE PROTECTOR ELECTIRIZER MAGMARIZER REAPER_CLOTH'
+# evolution items, a few more with every rank; KINGPIN sells all of them
+EVO = [
+    '',                                                                         # RECRUIT
+    'FIRE_STONE WATER_STONE THUNDER_STONE LEAF_STONE MOON_STONE',               # PROSPECT
+    'SUN_STONE OVAL_STONE LINKING_CORD KINGS_ROCK METAL_COAT',                  # RUNNER
+    'SHINY_STONE DUSK_STONE DAWN_STONE ICE_STONE UPGRADE DRAGON_SCALE DEEP_SEA_TOOTH DEEP_SEA_SCALE',  # SOLDIER
+    'DUBIOUS_DISC PROTECTOR ELECTIRIZER MAGMARIZER REAPER_CLOTH RAZOR_CLAW RAZOR_FANG PRISM_SCALE',    # ENFORCER
+    'SACHET WHIPPED_DREAM SWEET_APPLE TART_APPLE CRACKED_POT CHIPPED_POT STRAWBERRY_SWEET LOVE_SWEET '
+    'BERRY_SWEET CLOVER_SWEET FLOWER_SWEET STAR_SWEET RIBBON_SWEET',            # HITMAN
+    'GALARICA_CUFF GALARICA_WREATH BLACK_AUGURITE PEAT_BLOCK AUSPICIOUS_ARMOR MALICIOUS_ARMOR',        # CAPO
+    'SYRUPY_APPLE METAL_ALLOY UNREMARKABLE_TEACUP MASTERPIECE_TEACUP',          # UNDERBOSS
+    'SCROLL_OF_DARKNESS SCROLL_OF_WATERS',                                      # KINGPIN
+]
+
+
+def evo_items(rank):
+    return ' '.join(x for x in EVO[:rank + 1] if x)
+
+
 HELD_1 = 'LEFTOVERS EXPERT_BELT ROCKY_HELMET'
 HELD_2 = HELD_1 + ' LIFE_ORB FOCUS_SASH ASSAULT_VEST EVIOLITE'
 VITAMINS = 'HP_UP PROTEIN IRON CALCIUM ZINC CARBOS'
@@ -22,18 +39,18 @@ RANKS = [
     ('PROSPECT', 'POKE_BALL GREAT_BALL POTION SUPER_POTION ' + STATUS + ' REPEL X_ATTACK X_DEFENSE'),
     ('RUNNER', 'POKE_BALL GREAT_BALL NET_BALL NEST_BALL SUPER_POTION FULL_HEAL REVIVE SUPER_REPEL ' + X_ITEMS),
     ('SOLDIER', 'GREAT_BALL ULTRA_BALL NET_BALL NEST_BALL DUSK_BALL QUICK_BALL SUPER_POTION HYPER_POTION FULL_HEAL '
-                'REVIVE SUPER_REPEL ' + X_ITEMS + ' FIRE_STONE WATER_STONE THUNDER_STONE LEAF_STONE MOON_STONE'),
+                'REVIVE SUPER_REPEL ' + X_ITEMS),
     ('ENFORCER', 'GREAT_BALL ULTRA_BALL NET_BALL NEST_BALL DUSK_BALL QUICK_BALL TIMER_BALL REPEAT_BALL HYPER_POTION '
-                 'FULL_HEAL REVIVE ETHER MAX_REPEL ' + X_ITEMS + ' ' + STONES + ' ' + EVO_ITEMS),
+                 'FULL_HEAL REVIVE ETHER MAX_REPEL ' + X_ITEMS),
     ('HITMAN', 'ULTRA_BALL QUICK_BALL DUSK_BALL TIMER_BALL REPEAT_BALL NET_BALL HYPER_POTION MAX_POTION FULL_HEAL '
-               'REVIVE ETHER ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + STONES + ' ' + EVO_ITEMS + ' ' + HELD_1),
+               'REVIVE ETHER ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + HELD_1),
     ('CAPO', 'ULTRA_BALL QUICK_BALL DUSK_BALL TIMER_BALL REPEAT_BALL LUXURY_BALL MAX_POTION FULL_RESTORE FULL_HEAL '
-             'REVIVE MAX_REVIVE MAX_ETHER ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + STONES + ' ' + EVO_ITEMS + ' ' + HELD_2),
+             'REVIVE MAX_REVIVE MAX_ETHER ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + HELD_2),
     ('UNDERBOSS', 'ULTRA_BALL QUICK_BALL DUSK_BALL TIMER_BALL REPEAT_BALL LUXURY_BALL MAX_POTION FULL_RESTORE '
-                  'FULL_HEAL MAX_REVIVE MAX_ETHER MAX_ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + STONES + ' ' + EVO_ITEMS + ' '
+                  'FULL_HEAL MAX_REVIVE MAX_ETHER MAX_ELIXIR MAX_REPEL ' + X_ITEMS + ' '
                   + HELD_2 + ' CHOICE_BAND CHOICE_SPECS CHOICE_SCARF ' + VITAMINS + ' PP_UP'),
     ('KINGPIN', 'ULTRA_BALL QUICK_BALL DUSK_BALL TIMER_BALL REPEAT_BALL LUXURY_BALL FULL_RESTORE MAX_POTION '
-                'FULL_HEAL MAX_REVIVE MAX_ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + STONES + ' ' + EVO_ITEMS + ' ' + HELD_2
+                'FULL_HEAL MAX_REVIVE MAX_ELIXIR MAX_REPEL ' + X_ITEMS + ' ' + HELD_2
                 + ' CHOICE_BAND CHOICE_SPECS CHOICE_SCARF ' + VITAMINS + ' PP_UP PP_MAX RARE_CANDY ABILITY_CAPSULE BOTTLE_CAP'),
 ]
 
@@ -47,7 +64,7 @@ def main():
         out.append('\tgoto_if_eq VAR_RESULT, %d, EventScript_GangMart%d' % (n, n))
     out += ['\tgoto EventScript_GangMart%d' % (len(RANKS) - 1), '']
     for n, (rank, stock) in enumerate(RANKS):
-        names = stock.split()
+        names = (stock + ' ' + evo_items(n)).split()
         assert len(names) == len(set(names)), '%s: duplicate items' % rank
         for name in names:
             assert 'ITEM_' + name in items, 'unknown item ' + name
@@ -56,7 +73,7 @@ def main():
         out += ['\t.2byte ITEM_%s' % name for name in names]
         out += ['\tpokemartlistend', '']
     open(os.path.join(ROOT, 'data/scripts/gang_mart.inc'), 'w').write('\n'.join(out))
-    print('\n'.join('%-10s %2d items' % (r, len(s.split())) for r, s in RANKS))
+    print('\n'.join('%-10s %2d items' % (r, len((s + ' ' + evo_items(n)).split())) for n, (r, s) in enumerate(RANKS)))
 
 
 if __name__ == '__main__':
