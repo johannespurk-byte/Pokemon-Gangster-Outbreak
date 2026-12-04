@@ -255,6 +255,7 @@ void NewGameInitData(void)
     {
         NewGamePlus_RestoreAfterReset(newGamePlusBackup);
         NewGamePlus_UpdateOriginalTrainerNames();
+        NewGamePlus_ResetLevels();
     }
 }
 

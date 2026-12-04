@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gang_difficulty.h"
+#include "caps.h"
 #include "load_save.h"
 #include "malloc.h"
 #include "pokemon.h"
@@ -293,6 +294,50 @@ void NewGamePlus_UpdateOriginalTrainerNames(void)
         {
             if (GetBoxMonDataAt(box, pos, MON_DATA_SANITY_HAS_SPECIES) && GetBoxMonDataAt(box, pos, MON_DATA_OT_ID) == trainerId)
                 SetBoxMonDataAt(box, pos, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+        }
+    }
+}
+
+// NEW GAME+ starts every kept Pokémon (party and boxes) at the first level cap of the chosen difficulty:
+// 30 on RECRUIT, 60 on PETTY CROOK, 90 on ELITE GANGSTER, 100 above. Moves, IVs, EVs and nature stay.
+static u32 NewGamePlus_ExpForCap(u32 species, u32 level)
+{
+    return gExperienceTables[gSpeciesInfo[species].growthRate][level];
+}
+
+void NewGamePlus_ResetLevels(void)
+{
+    u32 level = GetCurrentLevelCap(); // the badge flags are cleared, so this is the cap before the first gym
+    u32 i, box, pos, exp;
+
+    if (level > MAX_LEVEL)
+        level = MAX_LEVEL;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 species = GetMonData(mon, MON_DATA_SPECIES);
+
+        if (species == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+            continue;
+        exp = NewGamePlus_ExpForCap(species, level);
+        SetMonData(mon, MON_DATA_EXP, &exp);
+        CalculateMonStats(mon);
+        exp = GetMonData(mon, MON_DATA_MAX_HP);
+        SetMonData(mon, MON_DATA_HP, &exp);
+    }
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            struct BoxPokemon *boxMon = GetBoxedMonPtr(box, pos);
+            u32 species = GetBoxMonData(boxMon, MON_DATA_SPECIES);
+
+            if (species == SPECIES_NONE || GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+                continue;
+            exp = NewGamePlus_ExpForCap(species, level);
+            SetBoxMonData(boxMon, MON_DATA_EXP, &exp);
+            exp = 0;
+            SetBoxMonData(boxMon, MON_DATA_HP_LOST, &exp); // full HP at the new level
         }
     }
 }

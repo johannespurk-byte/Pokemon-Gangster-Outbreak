@@ -67,7 +67,7 @@ Der Level-Bonus gilt nicht im allerersten Kampf gegen Silver.
 
 **Level-Scaling** – normale Trainer heben ihr stärkstes Pokémon auf 2 Level unter deinem stärksten, Silver auf 1 Level darüber, höchstens bis zum Cap. Wilde Pokémon liegen 3 bis 6 Level unter deinem stärksten.
 
-**NEW GAME+** – nach der Ruhmeshalle startest du neu und behältst Team, Boxen, Pokédex, Geld und Items (Basis-Items fallen weg, damit die Story wieder auslöst). Du wählst denselben oder einen höheren Schwierigkeitsgrad.
+**NEW GAME+** – nach der Ruhmeshalle startest du neu und behältst Team, Boxen, Pokédex, Geld und Items (Basis-Items fallen weg, damit die Story wieder auslöst). Du wählst denselben oder einen höheren Schwierigkeitsgrad. Alle behaltenen Pokémon (Team und Boxen) starten auf dem ersten Level-Cap der gewählten Stufe (Recruit 30, Petty Crook 60, Elite Gangster 90, darüber 100) mit vollen KP; Attacken, DVs, EVs und Wesen bleiben.
 
 **Nuzlocke** – nur auf Boss wählbar (im Menü mit Links/Rechts). Pro Gebiet ist nur die erste wilde Begegnung fangbar, Shinys immer. Besiegte Pokémon sind tot: keine Beleber, und Center, PC, Poké Vial und Heil-Bots heilen sie nicht mehr, auch nicht in der Box.
 

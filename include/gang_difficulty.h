@@ -34,5 +34,6 @@ void NewGamePlus_OnHallOfFame(void);
 void *NewGamePlus_BackupBeforeReset(void);
 void NewGamePlus_RestoreAfterReset(void *backup);
 void NewGamePlus_UpdateOriginalTrainerNames(void);
+void NewGamePlus_ResetLevels(void);
 
 #endif // GUARD_GANG_DIFFICULTY_H
