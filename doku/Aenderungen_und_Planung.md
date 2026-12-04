@@ -56,11 +56,14 @@ Vier Schwierigkeitsgrade, gewählt nach dem Baukasten, verändern alle gegnerisc
 
 Der Level-Bonus gilt nicht im allerersten Kampf gegen Silver.
 
-**Level-Cap** – die Grenze ist das Level des Ass-Pokémons des nächsten Arena-Bosses; darüber gibt es keine Erfahrung mehr, Sonderbonbons wirken nur bis zur Grenze.
+**Level-Cap** – die Grenze hängt von den Orden und vom Schwierigkeitsgrad ab: Recruit beginnt mit 30 vor der ersten Arena, jede höhere Stufe liegt 30 Level darüber, höchstens 100. Darüber gibt es keine Erfahrung mehr, Sonderbonbons wirken nur bis zur Grenze.
 
 | Orden | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Champion |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Cap | 21 | 27 | 32 | 38 | 44 | 49 | 54 | 58 | 66 | 100 |
+| Recruit | 30 | 36 | 41 | 47 | 53 | 58 | 63 | 67 | 75 | 100 |
+| Petty Crook | 60 | 66 | 71 | 77 | 83 | 88 | 93 | 97 | 100 | 100 |
+| Elite Gangster | 90 | 96 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Boss | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
 
 **Level-Scaling** – normale Trainer heben ihr stärkstes Pokémon auf 2 Level unter deinem stärksten, Silver auf 1 Level darüber, höchstens bis zum Cap. Wilde Pokémon liegen 3 bis 6 Level unter deinem stärksten.
 
@@ -81,16 +84,16 @@ Jeder Spielstand bekommt einen eigenen Zufallsschlüssel: Dieselbe Route und der
 
 Die acht Arenen gehören den Schurken-Teams der Generationen 2–8, jede in den Farben ihrer Bande, mit eigenem Rätsel und eigenem Kampfhintergrund. Statt Orden gibt es Gang-Ränge.
 
-| # | Arena | Bande und Boss | Rätsel | Rang nach dem Sieg | Cap danach |
+| # | Arena | Bande und Boss | Rätsel | Rang nach dem Sieg | Cap danach (Recruit) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | YELL TOWN | Team Yell: Nezz, mit Rüpelin Marla | Moshpit mit Dreh-Pfeilen | PROSPECT | 27 |
-| 2 | SKULL HARBOR | Team Skull: Bromley | Skatepark mit Rampen | RUNNER | 32 |
-| 3 | NEO PORT | Neo-Rocket: Archer | Lager mit Kisten-Schaltern und Pfeil-Raum | SOLDIER | 38 |
-| 4 | CLASH CITY | Team Aqua und Magma: Adrian und Marc im Doppelkampf, mit Kalle | Strömung und Lava | ENFORCER | 44 |
-| 5 | PLASMA CITY | Neo-Team-Plasma: G-Cis | Eisburg mit Rutsch-Rätsel | HITMAN | 49 |
-| 6 | FLARE CITY | Team Flare: Flordelis | Laufsteg mit Förderbändern und Teleportern | CAPO | 54 |
-| 7 | GALAXY ISLE | Team Galaktik: Zyrus | Warp-Labor statt Quiz | UNDERBOSS | 58 |
-| 8 | ROCKET CITY | Team Rocket: Giovanni | Rocket-Versteck als Dreh-Pfeil-Labyrinth | KINGPIN | 66 |
+| 1 | YELL TOWN | Team Yell: Nezz, mit Rüpelin Marla | Moshpit mit Dreh-Pfeilen | PROSPECT | 36 |
+| 2 | SKULL HARBOR | Team Skull: Bromley | Skatepark mit Rampen | RUNNER | 41 |
+| 3 | NEO PORT | Neo-Rocket: Archer | Lager mit Kisten-Schaltern und Pfeil-Raum | SOLDIER | 47 |
+| 4 | CLASH CITY | Team Aqua und Magma: Adrian und Marc im Doppelkampf, mit Kalle | Strömung und Lava | ENFORCER | 53 |
+| 5 | PLASMA CITY | Neo-Team-Plasma: G-Cis | Eisburg mit Rutsch-Rätsel | HITMAN | 58 |
+| 6 | FLARE CITY | Team Flare: Flordelis | Laufsteg mit Förderbändern und Teleportern | CAPO | 63 |
+| 7 | GALAXY ISLE | Team Galaktik: Zyrus | Warp-Labor statt Quiz | UNDERBOSS | 67 |
+| 8 | ROCKET CITY | Team Rocket: Giovanni | Rocket-Versteck als Dreh-Pfeil-Labyrinth | KINGPIN | 75 |
 
 Die Rätsel erzeugt `tools/apocalypse/gyms.py`; ein Löser prüft, dass jede Arena lösbar ist, kein Pfeil im Kreis führt und besiegte Trainer den Weg nicht versperren. In Arenen behalten Trainer ihre geprüfte Sichtweite.
 

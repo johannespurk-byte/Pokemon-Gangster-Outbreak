@@ -33,7 +33,7 @@ Die Bosse haben feste Teams; die Level sind die Grundwerte, auf Recruit kommen +
 | 7 | GALAXY ISLE | Zyrus | Hundemon 49, Iksbat 50, Kramshef 51, Garados 52, Snibunna 54 |
 | 8 | ROCKET CITY | Giovanni | Rihorn 53, Digdri 50, Nidoqueen 52, Nidoking 53, Rihorn 58 |
 
-Der Level-Cap nach jedem Sieg entspricht dem Ass-Pokémon des nächsten Bosses: 21, 27, 32, 38, 44, 49, 54, 58, danach 66 für Top Vier und Champion (siehe Änderungen & Planung).
+Der Level-Cap hängt von Orden und Schwierigkeitsgrad ab: auf Recruit 30, 36, 41, 47, 53, 58, 63, 67, danach 75 für Top Vier und Champion; jede höhere Stufe liegt 30 Level darüber, höchstens 100 (siehe Änderungen & Planung).
 
 ## Top Vier und Champion
 

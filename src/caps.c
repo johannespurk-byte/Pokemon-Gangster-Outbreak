@@ -1,4 +1,5 @@
 #include "global.h"
+#include "gang_difficulty.h"
 #include "battle.h"
 #include "event_data.h"
 #include "caps.h"
@@ -31,7 +32,12 @@ u32 GetCurrentLevelCap(void)
         for (i = 0; i < ARRAY_COUNT(sLevelCapFlagMap); i++)
         {
             if (!FlagGet(sLevelCapFlagMap[i][0]))
-                return sLevelCapFlagMap[i][1];
+            {
+                // Gangster Outbreak: the cap grows with the difficulty. RECRUIT starts at 30 before the first gym
+                // (+9 on every boss level), each higher difficulty adds 30 more; never above MAX_LEVEL.
+                u32 cap = sLevelCapFlagMap[i][1] + 9 + 30 * GangDifficulty_Get();
+                return cap > MAX_LEVEL ? MAX_LEVEL : cap;
+            }
         }
     }
     else if (B_LEVEL_CAP_TYPE == LEVEL_CAP_VARIABLE)
