@@ -221,6 +221,7 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 
 | Datum | Fehler | Lösung |
 | --- | --- | --- |
+| 04.12.2026 | Absturz „Out of sprite slots“ im Doppelkampf gegen Adrian und Marc (Arena CLASH CITY) | Funken der sich öffnenden Pokébälle belegten fast alle 64 Sprite-Plätze; Partikel lassen jetzt 16 Plätze für Bälle, Lebensbalken und Schatten frei |
 | 01.12.2026 | Dach des Kaufhauses in CLASH CITY löste einen Neustart aus | Puffer für den Ortsnamen im Popup war zu klein für „CLASH CITY DEPT. ROOFTOP“; Puffer vergrößert, Name auf „CLASH DEPT.“ gekürzt |
 | 24.11.2026 | Oberwelt ruckelte (rund 10 statt 60 Bilder pro Sekunde) | Spielerfigur wird nur noch bei geändertem Aussehen neu gebaut |
 | 23.11.2026 | Geklaute Trainer-Pokémon wurden zu Bad Eggs, Heilen stürzte ab | Klauen korrigiert, alte Bad Eggs werden beim Laden und Heilen repariert |
