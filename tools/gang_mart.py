@@ -24,8 +24,22 @@ EVO = [
 ]
 
 
+# mega stones (the MEGA RING comes with badge 2), a few more with every rank; the legendary ones stay in the casino
+MEGA = [
+    '',                                                                         # RECRUIT
+    '',                                                                         # PROSPECT
+    'VENUSAURITE CHARIZARDITE_X CHARIZARDITE_Y BLASTOISINITE PIDGEOTITE',       # RUNNER
+    'BEEDRILLITE ALAKAZITE GENGARITE GYARADOSITE AERODACTYLITE',                # SOLDIER
+    'KANGASKHANITE PINSIRITE SLOWBRONITE AMPHAROSITE SCIZORITE',                # ENFORCER
+    'HERACRONITE TYRANITARITE STEELIXITE HOUNDOOMINITE SCEPTILITE BLAZIKENITE SWAMPERTITE',  # HITMAN
+    'GARDEVOIRITE MAWILITE AGGRONITE MANECTITE SALAMENCITE METAGROSSITE',       # CAPO
+    'GARCHOMPITE LUCARIONITE LOPUNNITE ABOMASITE GALLADITE',                    # UNDERBOSS
+    'CLEFABLITE DRAGONINITE GRENINJITE EXCADRITE RAICHUNITE_X RAICHUNITE_Y',    # KINGPIN
+]
+
+
 def evo_items(rank):
-    return ' '.join(x for x in EVO[:rank + 1] if x)
+    return ' '.join(x for x in EVO[:rank + 1] + MEGA[:rank + 1] if x)
 
 
 HELD_1 = 'LEFTOVERS EXPERT_BELT ROCKY_HELMET'
