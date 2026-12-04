@@ -1,6 +1,6 @@
 # Pokémon Gangster Outbreak – Änderungen & Planung
 
-Nov 29, 2026 · @Johannes Purk
+Dec 4, 2026 · @Johannes Purk
 
 ## Überblick
 
