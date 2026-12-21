@@ -212,6 +212,7 @@ ThreeIsland_EventScript_BattleBikersScene::
 	applymovement LOCALID_THREE_ISLAND_BIKER1, ThreeIsland_Movement_BikerSpeak
 	waitmovement 0
 	msgbox ThreeIsland_Text_Biker1PostBattle
+	call ThreeIsland_EventScript_GangBreather
 	closemessage
 	applymovement LOCALID_THREE_ISLAND_BIKER2, ThreeIsland_Movement_BikerApproach
 	waitmovement 0
@@ -222,6 +223,7 @@ ThreeIsland_EventScript_BattleBikersScene::
 	applymovement LOCALID_THREE_ISLAND_BIKER2, ThreeIsland_Movement_BikerSpeak
 	waitmovement 0
 	msgbox ThreeIsland_Text_Biker2PostBattle
+	call ThreeIsland_EventScript_GangBreather
 	closemessage
 	applymovement LOCALID_THREE_ISLAND_BIKER3, ThreeIsland_Movement_BikerApproach
 	waitmovement 0
@@ -235,6 +237,7 @@ ThreeIsland_EventScript_BattleBikersScene::
 	applymovement LOCALID_THREE_ISLAND_BIKER5, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox ThreeIsland_Text_Biker3PostBattle
+	call ThreeIsland_EventScript_GangBreather
 	closemessage
 	delay 45
 	call_if_eq VAR_TEMP_1, 0, ThreeIsland_EventScript_PaxtonApproachLeft
@@ -260,6 +263,15 @@ ThreeIsland_EventScript_BattleBikersScene::
 	setvar VAR_MAP_SCENE_THREE_ISLAND, 4
 	releaseall
 	end
+
+@ Gangster Outbreak: the bikers fight one after another, so the player's team is healed between the fights
+ThreeIsland_EventScript_GangBreather::
+	message ThreeIsland_Text_GangBreather
+	waitmessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	return
 
 ThreeIsland_EventScript_PaxtonApproachLeft::
 	applymovement LOCALID_THREE_ISLAND_BIKER3, Common_Movement_WalkInPlaceFasterDown
@@ -547,3 +559,6 @@ ThreeIsland_Text_WhenDodouEvolvesGoingToPlayGame::
 ThreeIsland_Text_Doduo::
 	.string "DODUO: Gigiih!$"
 
+ThreeIsland_Text_GangBreather::
+	.string "The bikers rev their engines…\n"
+	.string "Your POKéMON catch their breath.$"
