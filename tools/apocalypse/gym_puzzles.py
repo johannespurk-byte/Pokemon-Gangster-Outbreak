@@ -405,7 +405,7 @@ GYM_PUZZLES = {
             "K.........KKK....#...K.K...K.K",
             "K..##....4KKK...1....K.......K",
             "K..........#........5K3.....cK",
-            "K..........#.........K.......K",
+            "K..........#.........K...K...K",  # (25, 23) keeps the exit arrow tile
             "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK",
         ],
         door=(25, 22), leader_front=(5, 5),
