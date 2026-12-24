@@ -6,7 +6,9 @@ map, so every run gives the same result):
   camp   tent + fire barrel            stash  crate, gang crate, gang barrel
   logo   2x2 floor graffiti            light  lantern            mine  minecart + rubble
 Never on ladders, people, items or triggers (and not right next to them). After every prop the map is checked:
-the warps must stay connected exactly as before, and every person / item must still be reachable.
+the warps must stay connected exactly as before, every person / item must still be reachable, no floor may be
+cut off (not even a dead end), and no walk between two warps / people / boulders may get more than 2 steps longer
+(so a prop never blocks a corridor, e.g. a boulder's way in VICTORY ROAD).
 
 MT. MOON has its own hand-made layout (mtmoon.py). Starts from the original map.bin (ORIG_REF), so it can be
 run any number of times. Run cave_deco.py first.
@@ -18,6 +20,7 @@ import random
 import struct
 import subprocess
 import sys
+from collections import deque
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mtmoon import reachable, solid, FLOOR, ROCK  # noqa: E402
@@ -113,12 +116,54 @@ def decorate(mapname, gang):
     before = partition(grid)
     r0 = reach_all(grid)
     must_reach = [p for p in spots if near(r0, p)]
+    # every warp and every person (boulders too) is a waypoint: the walk between two of them may not get longer
+    waypoints = warps + [p for p in must_reach if p not in warps]
 
-    def ok(g):
+    def dists(g, cells):
+        """steps from every waypoint to every tile (the waypoint itself may stand on a solid tile)"""
+        out = []
+        for s in waypoints:
+            d = {s: 0}
+            q = deque([s])
+            while q:
+                x, y = q.popleft()
+                e1 = g[y][x] >> 12
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in d and (nx, ny) in cells \
+                            and not solid(g[ny][nx]):
+                        e2 = g[ny][nx] >> 12
+                        if e1 == e2 or e1 in (0, 15) or e2 in (0, 15):
+                            d[(nx, ny)] = d[(x, y)] + 1
+                            q.append((nx, ny))
+            out.append(d)
+        return out
+
+    def path_len(d, p):
+        return min((d[q] for q in ((p[0] + a, p[1] + b) for a, b in ((0, 0), (0, 1), (0, -1), (1, 0), (-1, 0)))
+                    if q in d), default=None)
+
+    def detours(g):
+        ds = dists(g, r0)
+        return [[path_len(d, p) for p in waypoints] for d in ds]
+
+    d0 = detours(grid)
+    taken = set()   # tiles of the scenes placed so far
+
+    def ok(g, cells):
         if partition(g) != before:
             return False
         r = reach_all(g)
-        return all(near(r, p) for p in must_reach)
+        if not all(near(r, p) for p in must_reach):
+            return False
+        # no floor tile may be cut off (dead ends included), apart from the scene's own tiles
+        if any(t not in r for t in r0 - cells - taken):
+            return False
+        # no corridor blocked: the walk between two waypoints grows by at most 2 steps
+        for row0, row1 in zip(d0, detours(g)):
+            for a, b in zip(row0, row1):
+                if a is not None and (b is None or b > a + 2):
+                    return False
+        return True
 
     ground = ids.get('_ground', FLOOR & 0x3FF)
 
@@ -166,7 +211,9 @@ def decorate(mapname, gang):
             old = [(cx, cy, grid[cy][cx]) for cx, cy, _, _ in cells]
             for cx, cy, mid, is_solid in cells:
                 grid[cy][cx] = mid | (ROCK if is_solid else (grid[cy][cx] & 0xF000))
-            if ok(grid):
+            here = {(cx, cy) for cx, cy, _, _ in cells}
+            if ok(grid, here):
+                taken |= here
                 placed.append(name)
                 centers.append((x, y))
                 break
