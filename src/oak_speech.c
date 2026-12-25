@@ -778,6 +778,12 @@ static void Task_NewGameScene(u8 taskId)
         CopyBgTilemapBufferToVram(1);
         break;
     case 7:
+        if (gNewGamePlusPending) // Gangster Outbreak: NEW GAME+ skips the controls guide and the PIKACHU pages
+        {
+            gPaletteFade.bufferTransferDisabled = FALSE;
+            BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
+            break;
+        }
         HofPCTopBar_AddWindow(0, 30, 0, 13, 0x1C4);
         FillBgTilemapBufferRect_Palette0(1, 0xD00F, 0,  0, 30, 2);
         FillBgTilemapBufferRect_Palette0(1, 0xD002, 0,  2, 30, 1);
@@ -788,11 +794,19 @@ static void Task_NewGameScene(u8 taskId)
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
         break;
     case 10:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        if (!gNewGamePlusPending)
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         ShowBg(0);
         ShowBg(1);
         SetVBlankCallback(VBlankCB_NewGameScene);
+        if (gNewGamePlusPending)
+        {
+            gTasks[taskId].tTimer = 0;
+            gTasks[taskId].func = Task_OakSpeech_Init;
+            gMain.state = 0;
+            return;
+        }
         PlayBGM(MUS_RG_NEW_GAME_INSTRUCT);
         gTasks[taskId].func = Task_ControlsGuide_HandleInput;
         gMain.state = 0;
