@@ -276,6 +276,12 @@ static u32 GetPlayerScalingLevel(void)
     return min(level, GetCurrentLevelCap());
 }
 
+static bool32 IsOaksLabRival(u16 trainerNum)
+{
+    return trainerNum == TRAINER_RIVAL_OAKS_LAB_SQUIRTLE || trainerNum == TRAINER_RIVAL_OAKS_LAB_BULBASAUR
+        || trainerNum == TRAINER_RIVAL_OAKS_LAB_CHARMANDER;
+}
+
 static void SetMonLevel(struct Pokemon *mon, u32 level)
 {
     u32 exp = gExperienceTables[gSpeciesInfo[GetMonData(mon, MON_DATA_SPECIES)].growthRate][level];
@@ -647,13 +653,40 @@ u32 GangRandom_GetLeagueFullRestores(u16 trainerNum)
     return sLeagueFullRestores[GetLeagueDifficulty()];
 }
 
+// NEW GAME+: the first battle in Giovanni's gym is Silver with his Champion team, with his partner
+// one level above the player's strongest Pokémon (the difficulty's level bonus comes on top, battle_setup.c)
+static bool32 BuildNewGamePlusRivalParty(struct Pokemon *party, u16 trainerNum)
+{
+    u32 i, ace = 0, target;
+
+    if (!IsOaksLabRival(trainerNum) || !NewGamePlus_IsUnlocked()
+     || !BuildLeagueParty(party, TRAINER_CHAMPION_FIRST_SQUIRTLE))
+        return FALSE;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE)
+            ace = max(ace, GetMonData(&party[i], MON_DATA_LEVEL));
+    }
+    target = min(GetPlayerScalingLevel() + 1, MAX_LEVEL);
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        s32 level;
+        if (GetMonData(&party[i], MON_DATA_SPECIES) == SPECIES_NONE)
+            continue;
+        level = (s32)GetMonData(&party[i], MON_DATA_LEVEL) - (s32)ace + (s32)target;
+        SetMonLevel(&party[i], level < 1 ? 1 : level);
+    }
+    return TRUE;
+}
+
 void GangRandom_RandomizeTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 i, trainerClass;
 
     if (TESTING || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED)))
         return;
-    if (GangRandom_IsBossTrainer(trainerNum) || BuildLeagueParty(party, trainerNum))
+    if (GangRandom_IsBossTrainer(trainerNum) || BuildLeagueParty(party, trainerNum)
+     || BuildNewGamePlusRivalParty(party, trainerNum))
         return;
     trainerClass = GetTrainerClassFromId(trainerNum);
     if (trainerNum != TRAINER_RIVAL_OAKS_LAB_SQUIRTLE && trainerNum != TRAINER_RIVAL_OAKS_LAB_BULBASAUR

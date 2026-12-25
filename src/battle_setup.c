@@ -2237,7 +2237,7 @@ static void ApplyGangDifficultyToParty(struct Pokemon *party, u16 trainerNum)
     bonus = GangDifficulty_GetLevelBonus();
     if (trainerNum == TRAINER_RIVAL_OAKS_LAB_SQUIRTLE || trainerNum == TRAINER_RIVAL_OAKS_LAB_BULBASAUR
      || trainerNum == TRAINER_RIVAL_OAKS_LAB_CHARMANDER)
-        bonus = 0;
+        bonus = NewGamePlus_IsUnlocked() ? bonus : 0; // NEW GAME+: Silver brings his Champion team
     for (i = 0; i < PARTY_SIZE; i++)
     {
         enum Species species = GetMonData(&party[i], MON_DATA_SPECIES);
