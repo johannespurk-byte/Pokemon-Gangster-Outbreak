@@ -1129,6 +1129,84 @@ static void Task_OakSpeech_Init(u8 taskId)
     }
 }
 
+// Gangster Outbreak: Giovanni's speech fits the difficulty. Before the difficulty menu only NEW GAME+ is known,
+// after it the chosen difficulty.
+static const u8 *const sGiovanniReaction[GANG_DIFFICULTY_COUNT] =
+{
+    [GANG_DIFFICULTY_RECRUIT]        = COMPOUND_STRING("RECRUIT. Fine. Every boss\nstarted out as small fry.\p"),
+    [GANG_DIFFICULTY_PETTY_CROOK]    = COMPOUND_STRING("PETTY CROOK. You know how the\nstreets work. Good.\p"),
+    [GANG_DIFFICULTY_ELITE_GANGSTER] = COMPOUND_STRING("ELITE GANGSTER… Bold.\nThe gangs won't go easy on you.\p"),
+    [GANG_DIFFICULTY_BOSS]           = COMPOUND_STRING("BOSS?! Fwahaha!\nNobody survived that path yet.\p"),
+};
+
+static const u8 *const sGiovanniRivalWarning[GANG_DIFFICULTY_COUNT] =
+{
+    [GANG_DIFFICULTY_RECRUIT]        = COMPOUND_STRING("He is hot-headed, but he is\nstill learning. Like you.\p"),
+    [GANG_DIFFICULTY_PETTY_CROOK]    = COMPOUND_STRING("He wants my place more than\nanything.\p"),
+    [GANG_DIFFICULTY_ELITE_GANGSTER] = COMPOUND_STRING("He trains day and night.\nDo not underestimate him.\p"),
+    [GANG_DIFFICULTY_BOSS]           = COMPOUND_STRING("He is ruthless.\nJust like his father.\p"),
+};
+
+static const u8 *const sGiovanniSendOff[GANG_DIFFICULTY_COUNT] =
+{
+    [GANG_DIFFICULTY_RECRUIT]        = COMPOUND_STRING("{PLAYER}!\pRise from the ashes of\nTEAM ROCKET!\pLearn fast. The streets teach\nthe hard way. Go!$"),
+    [GANG_DIFFICULTY_PETTY_CROOK]    = COMPOUND_STRING("{PLAYER}!\pRise from the ashes of\nTEAM ROCKET!\pYour legend in the underworld is\nabout to begin. Go!$"),
+    [GANG_DIFFICULTY_ELITE_GANGSTER] = COMPOUND_STRING("{PLAYER}!\pRise from the ashes of\nTEAM ROCKET!\pThe gangs are waiting for you.\nShow them no mercy. Go!$"),
+    [GANG_DIFFICULTY_BOSS]           = COMPOUND_STRING("{PLAYER}!\pRise from the ashes of\nTEAM ROCKET!\pKANTO will fear your name…\nor bury you. Go!$"),
+};
+
+static enum GangDifficulty GiovanniSpeech_GetDifficulty(void)
+{
+    enum GangDifficulty difficulty = GangDifficulty_Get();
+    return difficulty < GANG_DIFFICULTY_COUNT ? difficulty : GANG_DIFFICULTY_BOSS;
+}
+
+static const u8 *GiovanniSpeech_Welcome(void)
+{
+    if (!gNewGamePlusPending)
+        return gOakSpeech_Text_WelcomeToTheWorld;
+    return COMPOUND_STRING("…So. You have returned.\p"
+                           "You made it to the top once.\n"
+                           "Now prove it was no luck.\p"
+                           "My name is GIOVANNI. But you\n"
+                           "know that by now.\p"
+                           "Once, the whole world trembled at\n"
+                           "the name of TEAM ROCKET.\p$");
+}
+
+static const u8 *GiovanniSpeech_AboutYourself(void)
+{
+    if (!gNewGamePlusPending)
+        return gOakSpeech_Text_TellMeALittleAboutYourself;
+    return COMPOUND_STRING("I have been watching you.\p"
+                           "Your crew is still with you.\n"
+                           "But the streets have changed.\p"
+                           "Show me again who you are.\p$");
+}
+
+// the reaction to the chosen difficulty comes right before the question for the name
+static const u8 *GiovanniSpeech_AskName(void)
+{
+    u8 *str = StringCopy(gStringVar1, sGiovanniReaction[GiovanniSpeech_GetDifficulty()]);
+    if (GangNuzlocke_IsEnabled())
+        str = StringCopy(str, COMPOUND_STRING("And no second chances.\nI like that.\p"));
+    if (gNewGamePlusPending)
+        str = StringCopy(str, COMPOUND_STRING("Harder than last time. Good.\nWeakness is for the others.\p"));
+    StringCopy(str, gOakSpeech_Text_YourNameWhatIsIt);
+    return gStringVar1;
+}
+
+static const u8 *GiovanniSpeech_RivalIntro(void)
+{
+    u8 *str = StringCopy(gStringVar1, COMPOUND_STRING("This is my son.\p"
+                                                      "He believes TEAM ROCKET's legacy\n"
+                                                      "belongs to him alone.\p"
+                                                      "He will be your rival.\p"));
+    str = StringCopy(str, sGiovanniRivalWarning[GiovanniSpeech_GetDifficulty()]);
+    StringCopy(str, COMPOUND_STRING("Tell me… what name does he go by?$"));
+    return gStringVar1;
+}
+
 static inline void OakSpeechPrintMessage(const u8 *str, u8 speed, bool32 isStringVar4)
 {
     DrawDialogueFrame(WIN_INTRO_TEXTBOX, FALSE);
@@ -1155,7 +1233,7 @@ static void Task_OakSpeech_WelcomeToTheWorld(u8 taskId)
         }
         else
         {
-            OakSpeechPrintMessage(gOakSpeech_Text_WelcomeToTheWorld, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(GiovanniSpeech_Welcome(), sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_ThisWorld;
         }
     }
@@ -1254,7 +1332,7 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8 taskId)
         }
         else
         {
-            OakSpeechPrintMessage(gOakSpeech_Text_TellMeALittleAboutYourself, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(GiovanniSpeech_AboutYourself(), sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_FadeOutOak;
         }
     }
@@ -1729,7 +1807,7 @@ static void Task_OakSpeech_YourNameWhatIsIt(u8 taskId)
         else
         {
             tTrainerPicPosX = 0;
-            OakSpeechPrintMessage(gOakSpeech_Text_YourNameWhatIsIt, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(GiovanniSpeech_AskName(), sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_FadeOutForPlayerNamingScreen;
         }
     }
@@ -1927,7 +2005,7 @@ static void Task_OakSpeech_AskRivalsName(u8 taskId)
 
     if (tTrainerPicFadeState != 0)
     {
-        OakSpeechPrintMessage(gOakSpeech_Text_WhatWasHisName, sOakSpeechResources->textSpeed, FALSE);
+        OakSpeechPrintMessage(GiovanniSpeech_RivalIntro(), sOakSpeechResources->textSpeed, FALSE);
         sOakSpeechResources->hasPlayerBeenNamed = TRUE;
         gTasks[taskId].func = Task_OakSpeech_MoveRivalDisplayNameOptions;
     }
@@ -1963,7 +2041,7 @@ static void Task_OakSpeech_LetsGo(u8 taskId)
 {
     if (gTasks[taskId].tTrainerPicFadeState != 0)
     {
-        StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_LetsGo);
+        StringExpandPlaceholders(gStringVar4, sGiovanniSendOff[GiovanniSpeech_GetDifficulty()]);
         OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed, TRUE);
         gTasks[taskId].tTimer = 30;
         gTasks[taskId].func = Task_OakSpeech_FadeOutBGM;

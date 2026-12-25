@@ -199,6 +199,7 @@ Werkzeuge: `tools/apocalypse/mtmoon.py`, `cave_deco.py` (Teile und Paletten), `c
 - **Top Vier immer offen:** nach der Ruhmeshalle sperrt die Wache den Eingang nicht mehr („Lorelei ist nicht da“); Revanche sofort möglich.
 - **Ende des Spiels:** Absturz der Ruhmeshalle behoben; Abspann mit eigenen Credits (WARGUN, RHH, pret, Sprite-Künstler, danach gekürzt die wichtigsten Game-Freak-Mitarbeiter), eigener Spielerfigur und Silver statt Red/Blau, ohne Glurak/Bisaflor/Turtok/Pikachu-Szenen; danach direkt das Hauptmenü mit NEW GAME+ ausgewählt.
 - **NEW GAME+: Silver mit Champion-Team:** im ersten Kampf in Giovannis Arena tritt Silver mit seinem Champion-Team an, sein Partner ein Level über deinem stärksten Pokémon (plus Schwierigkeits-Bonus).
+- **Giovannis Rede passt sich an:** nach der Wahl reagiert er auf die Stufe (und auf Nuzlocke), warnt passend vor Silver und verabschiedet dich je nach Stufe anders; bei NEW GAME+ begrüßt er dich als Rückkehrer.
 - **Gehorsam:** alle Pokémon gehorchen immer, auch geklaute; die Level-Caps halten das Spiel fair.
 - **Zwei Spielstände:** SAVE A und SAVE B, im Hauptmenü mit Links/Rechts umschalten. Beim Speichern wählst du jedes Mal, in welches Fach; liegt im anderen schon ein Spiel, fragt das Spiel vor dem Überschreiben nach.
 - **Bots auf den Routen:** Heil-Bot und Shop-Bot auf 46 Routen, Wäldern und Inseln; der Shop-Bot hat je einen Ball, ein Heil-, ein Entwicklungs- und ein Kampf-Item im Angebot.
