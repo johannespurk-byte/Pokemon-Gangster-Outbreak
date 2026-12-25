@@ -5,6 +5,7 @@ FourIsland_Frlg_MapScripts::
 
 FourIsland_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_FOUR_ISLAND
+	call FourIsland_IcefallCave_Back_EventScript_SkipLoreleiScene
 	call_if_eq VAR_MAP_SCENE_FOUR_ISLAND, 0, FourIsland_EventScript_ShowRival
 	call FourIsland_EventScript_TrySetDayCareManPos
 	end

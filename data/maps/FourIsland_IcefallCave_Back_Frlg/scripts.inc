@@ -3,8 +3,20 @@ FourIsland_IcefallCave_Back_Frlg_MapScripts::
 	.byte 0
 
 FourIsland_IcefallCave_Back_OnTransition::
+	call FourIsland_IcefallCave_Back_EventScript_SkipLoreleiScene
 	call_if_eq VAR_MAP_SCENE_ICEFALL_CAVE_BACK, 1, FourIsland_IcefallCave_Back_EventScript_HideLorelei
 	end
+
+@ Gangster Outbreak: no LORELEI / poacher scene in the cave. Its outcome is set right away
+@ (called from FOUR ISLAND, here and RUIN VALLEY, so it also works for older saves).
+FourIsland_IcefallCave_Back_EventScript_SkipLoreleiScene::
+	goto_if_eq VAR_MAP_SCENE_ICEFALL_CAVE_BACK, 1, Common_EventScript_NopReturn
+	setflag FLAG_HIDE_ICEFALL_CAVE_ROCKETS
+	setflag FLAG_HIDE_ICEFALL_CAVE_LORELEI
+	setflag FLAG_HIDE_RUIN_VALLEY_SCIENTIST
+	clearflag FLAG_HIDE_LORELEI_IN_HER_HOUSE
+	setvar VAR_MAP_SCENE_ICEFALL_CAVE_BACK, 1
+	return
 
 FourIsland_IcefallCave_Back_EventScript_HideLorelei::
 	setflag FLAG_HIDE_ICEFALL_CAVE_LORELEI

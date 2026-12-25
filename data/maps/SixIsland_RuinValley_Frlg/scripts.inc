@@ -1,6 +1,11 @@
 SixIsland_RuinValley_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, SixIsland_RuinValley_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, SixIsland_RuinValley_OnTransition
 	.byte 0
+
+SixIsland_RuinValley_OnTransition::
+	call FourIsland_IcefallCave_Back_EventScript_SkipLoreleiScene
+	end
 
 SixIsland_RuinValley_OnLoad::
 	call_if_set FLAG_USED_CUT_ON_RUIN_VALLEY_BRAILLE, SixIsland_RuinValley_EventScript_OpenDottedHoleDoor
