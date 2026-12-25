@@ -1,6 +1,6 @@
 # Pokémon Gangster Outbreak: Trainer
 
-Nov 28, 2026 · @Johannes Purk
+Dec 25, 2026 · @Johannes Purk
 
 ## Regeln
 
@@ -10,7 +10,7 @@ Arena-Bosse kämpfen mit festen Teams, alle anderen Trainer mit Zufallsteams, di
 | --- | --- | --- | --- | --- |
 | Arten | zufällig, zum Level entwickelt | fest | zufällig, sein Partner fest pro Spielstand | Heimatregion, Partner-Pokémon fest |
 | Level | stärkstes 2 unter deinem stärksten, höchstens Cap | fest | stärkstes 1 über deinem stärksten, höchstens Cap | Basis 62–65, Revanche 71–74 |
-| Level-Bonus | +2 / +4 / +6 / +8 | +2 / +4 / +6 / +8 | +2 / +4 / +6 / +8 (nicht im ersten Kampf) | +2 / +4 / +6 / +8 |
+| Level-Bonus | +2 / +4 / +6 / +8 | +2 / +4 / +6 / +8 | +2 / +4 / +6 / +8 (nicht im ersten Kampf, außer bei NEW GAME+) | +2 / +4 / +6 / +8 |
 | Attacken | vier, Slots aufgefüllt | vier, Slots aufgefüllt | vier, Slots aufgefüllt | beste pro Typ |
 | Mindestgröße | 3 Pokémon | fest | 3 Pokémon | 3 bis 6 pro Held |
 

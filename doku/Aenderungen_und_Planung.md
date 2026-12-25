@@ -1,6 +1,6 @@
 # Pokémon Gangster Outbreak – Änderungen & Planung
 
-Dec 4, 2026 · @Johannes Purk
+Dec 25, 2026 · @Johannes Purk
 
 ## Überblick
 
@@ -14,7 +14,7 @@ Pokémon Gangster Outbreak ist ein ROM-Hack auf Basis von pokeemerald-expansion 
 | ROM-Datei | Pokemon Gangster Outbreak.gba (aus pokefirered.gba) |
 | Interner Titel | GANGSTER OUT |
 | Auf dem PC | `./update_und_bauen.sh` holt den Stand und legt die ROM auf den Desktop |
-| Download | Beta über den Google-Drive-Link auf der Seite Wargun Romhacks; der Patch folgt mit der originalen FeuerRot-ROM (tools/make\_patch.py) |
+| Download | Beta über den Google-Drive-Link auf der Seite Wargun Romhacks; Patch (.bps) erzeugt `./update_und_bauen.sh` mit der originalen FeuerRot-ROM (tools/make\_patch.py) |
 
 Docs und Commit-Nachrichten sind Deutsch.
 
@@ -24,10 +24,10 @@ Das Spiel beginnt nicht bei Prof. Eich, sondern bei Giovanni: Er hält die Intro
 
 1. Intro: Stadtszene mit einer Gang-Reihe statt Gengar gegen Nidorino, Logo „WARGUN PRODUKTION“ mit W-Wappen, eigene Titelmusik durch das ganze Intro.
 2. Titelbildschirm: apokalyptische Stadt mit Gangster-Silhouetten, © 2027 WARGUN, kein Glurak-Ruf mehr.
-3. Giovannis Rede: Charakter-Baukasten, danach Wahl des Schwierigkeitsgrads.
+3. Giovannis Rede: Charakter-Baukasten, danach Wahl des Schwierigkeitsgrads; danach reagiert er auf die gewählte Stufe. Bei NEW GAME+ fallen die Steuerungs- und Pikachu-Seiten weg.
 4. Start in Giovannis Arena in ROCKET CITY (Vertania) statt im Zimmer in PALLET SLUMS (Alabastia).
 5. Starterwahl: Giovanni bietet drei zufällige Pokémon mit Namen und Typen an; das gewählte kann immer vier Attacken.
-6. Rivale Silver ersetzt Blau. Er nimmt ein eigenes Zufalls-Pokémon mit Typvorteil, das in allen Rivalenkämpfen mitwächst; nach dem ersten Kampf gibt er dir VMs und 30 Sonderbonbons.
+6. Rivale Silver ersetzt Blau. Er nimmt ein eigenes Zufalls-Pokémon mit Typvorteil, das in allen Rivalenkämpfen mitwächst; nach dem ersten Kampf gibt er dir VMs und 30 Sonderbonbons. Bei NEW GAME+ kommt er schon zum ersten Kampf mit seinem Champion-Team.
 
 ## Charakter-Baukasten
 
@@ -54,7 +54,7 @@ Vier Schwierigkeitsgrade, gewählt nach dem Baukasten, verändern alle gegnerisc
 | Elite Gangster | beste Fähigkeit, perfekte DVs, volle EVs; schaltet den Pokémon-Editor frei | +6 | 5 / 6 |
 | Boss | wie Elite Gangster plus passendes Trage-Item | +8 | 6 / 6 |
 
-Der Level-Bonus gilt nicht im allerersten Kampf gegen Silver.
+Der Level-Bonus gilt nicht im allerersten Kampf gegen Silver (außer bei NEW GAME+).
 
 **Level-Cap** – die Grenze hängt von den Orden und vom Schwierigkeitsgrad ab: Recruit beginnt mit 30 vor der ersten Arena, jede höhere Stufe liegt 30 Level darüber, höchstens 100. Darüber gibt es keine Erfahrung mehr, Sonderbonbons wirken nur bis zur Grenze.
 
@@ -231,6 +231,7 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 
 | Datum | Fehler | Lösung |
 | --- | --- | --- |
+| 25.12.2026 | Absturz „Out of sprite slots“ in der Ruhmeshalle, Abspann stürzte bei den Pokémon-Szenen und „THE END“ ab | Ball-Animation bricht bei leerem Team ab; Abspann neu ohne die abstürzenden Szenen, danach Hauptmenü statt Neustart |
 | 24.12.2026 | Zelt und Brennfass versperrten in der Siegesstraße 1F den Gang unter der Treppe | Höhlen-Deko darf keinen Bereich mehr abschneiden und keinen Weg um mehr als 2 Schritte verlängern; 8 Höhlen neu dekoriert |
 | 04.12.2026 | Absturz „Out of sprite slots“ im Doppelkampf gegen Adrian und Marc (Arena CLASH CITY) | Funken der sich öffnenden Pokébälle belegten fast alle 64 Sprite-Plätze; Partikel lassen jetzt 16 Plätze für Bälle, Lebensbalken und Schatten frei |
 | 01.12.2026 | Dach des Kaufhauses in CLASH CITY löste einen Neustart aus | Puffer für den Ortsnamen im Popup war zu klein für „CLASH CITY DEPT. ROOFTOP“; Puffer vergrößert, Name auf „CLASH DEPT.“ gekürzt |
@@ -243,7 +244,7 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 
 ## Offene Planung
 
-- [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen – Werkzeug fertig: tools/make_patch.py erzeugt die .bps-Datei aus der eigenen FeuerRot-ROM (USA 1.0), update_und_bauen.sh legt sie mit auf den Desktop; fehlt nur noch das Hochladen
+- [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen – Werkzeug fertig: tools/make\_patch.py erzeugt die .bps-Datei aus der eigenen FeuerRot-ROM (USA 1.0), update\_und\_bauen.sh legt sie mit auf den Desktop; fehlt nur noch das Hochladen
 - [x] In engen Tilesets (GRAVE TOWN, FLARE CITY, CLASH CITY, Indigo Plateau) fehlen Bus, Lager, umgekippte Autos und Schrotthaufen – erledigt mit tight\_deco.py: Bus, Autos, Lager, Schrott und Masten in GRAVE TOWN, FLARE CITY, CLASH CITY und am Indigo Plateau (ungenutzte Tiles freigemacht). Krater und zweiter Schrotthaufen passen nicht mehr hinein, in FLARE CITY ist kein Platz für den Bus
 - [x] Strände von Route 19, 20 und 21 mit Wrack-Teilen, Route 19 und 20 mit zusätzlichen Beutetaschen (beach\_deco.py). Route 17 bleibt mit Absicht ohne Deko und Bots: Auf dem Gefälle des Radwegs würden Bodenteile das Rollen stoppen, und die Tore auf Route 16 und 18 haben Bots.
 - [x] Im Intro prüfen, ob noch ein Pokémon-Ruf zu hören ist – erledigt: der letzte Ruf kam vom Porygon im RHH-Intro („Powered by“) und ist entfernt; GF-Logo, Gang-Stadt und Titelbildschirm haben keinen Ruf
