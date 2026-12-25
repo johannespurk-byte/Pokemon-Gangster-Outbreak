@@ -91,6 +91,9 @@ static const union AnimCmd sSpriteAnim_Bag_Berries[] =
 static const union AnimCmd *const sBagSpriteAnimTable[] =
 {
     [POCKET_ITEMS]      = sSpriteAnim_Bag_Items,
+    [POCKET_EVO_ITEMS]  = sSpriteAnim_Bag_Items,
+    [POCKET_MEGA_STONES] = sSpriteAnim_Bag_Items,
+    [POCKET_Z_CRYSTALS] = sSpriteAnim_Bag_Items,
     [POCKET_POKE_BALLS] = sSpriteAnim_Bag_Pokeballs,
     [POCKET_TM_HM]      = sSpriteAnim_Bag_TMsHMs,
     [POCKET_BERRIES]    = sSpriteAnim_Bag_Berries,

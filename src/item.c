@@ -40,6 +40,8 @@ static enum Item SanitizeBagItemId(enum Item itemId);
 
 EWRAM_DATA struct BagPocket gBagPockets[POCKETS_COUNT] = {0};
 
+STATIC_ASSERT(sizeof(struct GangBag) <= sizeof(((struct SaveBlock1 *)0)->secretBases), GangBagFitsIntoSecretBases);
+
 #include "data/pokemon/item_effects.h"
 #include "data/items.h"
 
@@ -97,6 +99,9 @@ struct ItemSlot NONNULL BagPocket_GetSlotData(struct BagPocket *pocket, u32 pock
     switch (pocket->id)
     {
     case POCKET_ITEMS:
+    case POCKET_EVO_ITEMS:
+    case POCKET_MEGA_STONES:
+    case POCKET_Z_CRYSTALS:
     case POCKET_KEY_ITEMS:
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
@@ -120,6 +125,9 @@ void NONNULL BagPocket_SetSlotData(struct BagPocket *pocket, u32 pocketPos, stru
     switch (pocket->id)
     {
     case POCKET_ITEMS:
+    case POCKET_EVO_ITEMS:
+    case POCKET_MEGA_STONES:
+    case POCKET_Z_CRYSTALS:
     case POCKET_KEY_ITEMS:
     case POCKET_POKE_BALLS:
     case POCKET_TM_HM:
@@ -148,6 +156,18 @@ void SetBagItemsPointers(void)
     gBagPockets[POCKET_ITEMS].itemSlots = gSaveBlock1Ptr->bag.items;
     gBagPockets[POCKET_ITEMS].capacity = BAG_ITEMS_COUNT;
     gBagPockets[POCKET_ITEMS].id = POCKET_ITEMS;
+
+    gBagPockets[POCKET_EVO_ITEMS].itemSlots = gSaveBlock1Ptr->gangBag.evoItems;
+    gBagPockets[POCKET_EVO_ITEMS].capacity = BAG_EVO_ITEMS_COUNT;
+    gBagPockets[POCKET_EVO_ITEMS].id = POCKET_EVO_ITEMS;
+
+    gBagPockets[POCKET_MEGA_STONES].itemSlots = gSaveBlock1Ptr->gangBag.megaStones;
+    gBagPockets[POCKET_MEGA_STONES].capacity = BAG_MEGA_STONES_COUNT;
+    gBagPockets[POCKET_MEGA_STONES].id = POCKET_MEGA_STONES;
+
+    gBagPockets[POCKET_Z_CRYSTALS].itemSlots = gSaveBlock1Ptr->gangBag.zCrystals;
+    gBagPockets[POCKET_Z_CRYSTALS].capacity = BAG_Z_CRYSTALS_COUNT;
+    gBagPockets[POCKET_Z_CRYSTALS].id = POCKET_Z_CRYSTALS;
 
     gBagPockets[POCKET_KEY_ITEMS].itemSlots = gSaveBlock1Ptr->bag.keyItems;
     gBagPockets[POCKET_KEY_ITEMS].capacity = BAG_KEYITEMS_COUNT;
@@ -881,9 +901,80 @@ u8 GetItemConsumability(enum Item itemId)
     return !gItemsInfo[SanitizeItemId(itemId)].notConsumed;
 }
 
+// Gangster Outbreak: the items that go into the EVO ITEMS pocket besides the evolution stones
+static bool32 IsGangEvoItem(enum Item itemId)
+{
+    switch (itemId)
+    {
+    case ITEM_OVAL_STONE:
+    case ITEM_KINGS_ROCK:
+    case ITEM_METAL_COAT:
+    case ITEM_UPGRADE:
+    case ITEM_DRAGON_SCALE:
+    case ITEM_DEEP_SEA_TOOTH:
+    case ITEM_DEEP_SEA_SCALE:
+    case ITEM_DUBIOUS_DISC:
+    case ITEM_PROTECTOR:
+    case ITEM_ELECTIRIZER:
+    case ITEM_MAGMARIZER:
+    case ITEM_REAPER_CLOTH:
+    case ITEM_RAZOR_CLAW:
+    case ITEM_RAZOR_FANG:
+    case ITEM_PRISM_SCALE:
+    case ITEM_SACHET:
+    case ITEM_WHIPPED_DREAM:
+    case ITEM_SCROLL_OF_DARKNESS:
+    case ITEM_SCROLL_OF_WATERS:
+        return TRUE;
+    default:
+        return gItemsInfo[itemId].fieldUseFunc == ItemUseOutOfBattle_EvolutionStone;
+    }
+}
+
 enum Pocket GetItemPocket(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].pocket;
+    itemId = SanitizeItemId(itemId);
+    enum Pocket pocket = gItemsInfo[itemId].pocket;
+
+    // Gangster Outbreak: mega stones, Z-crystals and evolution items get pockets of their own
+    // (FRLG only: Emerald needs this save space for its secret bases)
+    if (IS_FRLG && pocket == POCKET_ITEMS)
+    {
+        if (gItemsInfo[itemId].holdEffect == HOLD_EFFECT_MEGA_STONE)
+            return POCKET_MEGA_STONES;
+        if (gItemsInfo[itemId].holdEffect == HOLD_EFFECT_Z_CRYSTAL)
+            return POCKET_Z_CRYSTALS;
+        if (IsGangEvoItem(itemId))
+            return POCKET_EVO_ITEMS;
+    }
+    return pocket;
+}
+
+// Gangster Outbreak: sets up the extra pockets once per save (also for saves from before they existed:
+// their space held the unused secret bases) and moves the matching items out of the ITEMS pocket
+void GangBag_Init(void)
+{
+    struct BagPocket *items = &gBagPockets[POCKET_ITEMS];
+    u32 i;
+
+    if (!IS_FRLG)
+        return;
+    if (gSaveBlock1Ptr->gangBag.magic != GANG_BAG_MAGIC)
+    {
+        CpuFill16(0, &gSaveBlock1Ptr->gangBag, sizeof(gSaveBlock1Ptr->gangBag));
+        gSaveBlock1Ptr->gangBag.magic = GANG_BAG_MAGIC;
+    }
+    for (i = 0; i < items->capacity; i++)
+    {
+        struct ItemSlot slot = BagPocket_GetSlotData(items, i);
+        enum Pocket pocket = GetItemPocket(slot.itemId);
+
+        if (slot.itemId == ITEM_NONE || pocket == POCKET_ITEMS)
+            continue;
+        if (BagPocket_AddItem(&gBagPockets[pocket], slot.itemId, slot.quantity))
+            BagPocket_SetSlotData(items, i, (struct ItemSlot) {ITEM_NONE, 0});
+    }
+    CompactItemsInBagPocket(POCKET_ITEMS);
 }
 
 enum ItemType GetItemType(enum Item itemId)

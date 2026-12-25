@@ -225,6 +225,9 @@ enum
 #define STDSTRING_VOLCANO_BADGE    36
 #define STDSTRING_EARTH_BADGE      37
 #define STDSTRING_COINS            38
+#define STDSTRING_EVO_ITEMS        39 // Gangster Outbreak
+#define STDSTRING_MEGA_STONES      40
+#define STDSTRING_Z_CRYSTALS       41
 
 // Dynamic Multichoice Callbacks
 

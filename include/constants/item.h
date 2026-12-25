@@ -4,6 +4,9 @@
 enum Pocket
 {
     POCKET_ITEMS,
+    POCKET_EVO_ITEMS,    // Gangster Outbreak: evolution stones and trade/held evolution items
+    POCKET_MEGA_STONES,  // Gangster Outbreak
+    POCKET_Z_CRYSTALS,   // Gangster Outbreak
     POCKET_POKE_BALLS,
     POCKET_TM_HM,
     POCKET_BERRIES,

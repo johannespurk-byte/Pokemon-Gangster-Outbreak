@@ -2126,6 +2126,7 @@ void CB2_ContinueSavedGame(void)
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
     GangLoot_RepairBadEggs(); // Gangster Outbreak: fix Pokémon older versions broke when taking them from trainers
+    GangBag_Init();           // Gangster Outbreak: extra bag pockets (older saves get them here)
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();

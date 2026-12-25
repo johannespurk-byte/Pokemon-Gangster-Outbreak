@@ -236,6 +236,7 @@ struct NewGamePlusBackup
     u16 registeredItem;
     struct ItemSlot pcItems[PC_ITEMS_COUNT];
     struct Bag bag;
+    struct GangBag gangBag;
     u8 dexSeen[NUM_DEX_FLAG_BYTES];
     u8 dexCaught[NUM_DEX_FLAG_BYTES];
 };
@@ -250,6 +251,7 @@ void *NewGamePlus_BackupBeforeReset(void)
     backup->registeredItem = gSaveBlock1Ptr->registeredItem;
     memcpy(backup->pcItems, gSaveBlock1Ptr->pcItems, sizeof(backup->pcItems));
     memcpy(&backup->bag, &gSaveBlock1Ptr->bag, sizeof(backup->bag));
+    memcpy(&backup->gangBag, &gSaveBlock1Ptr->gangBag, sizeof(backup->gangBag));
     memcpy(backup->dexSeen, gSaveBlock1Ptr->dexSeen, sizeof(backup->dexSeen));
     memcpy(backup->dexCaught, gSaveBlock1Ptr->dexCaught, sizeof(backup->dexCaught));
     return backup;
@@ -265,6 +267,7 @@ void NewGamePlus_RestoreAfterReset(void *data)
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     memcpy(gSaveBlock1Ptr->pcItems, backup->pcItems, sizeof(backup->pcItems));
     memcpy(&gSaveBlock1Ptr->bag, &backup->bag, sizeof(backup->bag));
+    memcpy(&gSaveBlock1Ptr->gangBag, &backup->gangBag, sizeof(backup->gangBag));
     // key items would let the player skip or break story events
     memset(gSaveBlock1Ptr->bag.keyItems, 0, sizeof(gSaveBlock1Ptr->bag.keyItems));
     memcpy(gSaveBlock1Ptr->dexSeen, backup->dexSeen, sizeof(backup->dexSeen));

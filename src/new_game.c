@@ -217,6 +217,9 @@ void NewGameInitData(void)
     DeactivateAllRoamers();
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
+    if (IS_FRLG)
+        CpuFill16(0, &gSaveBlock1Ptr->gangBag, sizeof(gSaveBlock1Ptr->gangBag));
+    GangBag_Init();
     NewGameInitPCItems();
     ClearPokeblocks();
     ClearDecorationInventories();

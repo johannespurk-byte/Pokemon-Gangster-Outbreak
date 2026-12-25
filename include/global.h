@@ -1107,6 +1107,16 @@ struct Bag
     struct ItemSlot berries[BAG_BERRIES_COUNT];
 };
 
+// Gangster Outbreak: the extra bag pockets (shares its space with the Emerald-only secret bases)
+#define GANG_BAG_MAGIC 0x47424147 // "GBAG": set once the pockets are initialised
+struct GangBag
+{
+    u32 magic;
+    struct ItemSlot evoItems[BAG_EVO_ITEMS_COUNT];
+    struct ItemSlot megaStones[BAG_MEGA_STONES_COUNT];
+    struct ItemSlot zCrystals[BAG_Z_CRYSTALS_COUNT];
+};
+
 struct SaveBlock1
 {
     /*0x00*/ struct Coords16 pos;
@@ -1149,7 +1159,10 @@ struct SaveBlock1
     /*0x139C*/ u16 vars[VARS_COUNT];
     /*0x159C*/ u32 gameStats[NUM_GAME_STATS];
     /*0x169C*/ struct BerryTree berryTrees[BERRY_TREES_COUNT];
-    /*0x1A9C*/ struct SecretBase secretBases[SECRET_BASES_COUNT];
+    /*0x1A9C*/ union {
+                   struct SecretBase secretBases[SECRET_BASES_COUNT];
+                   struct GangBag gangBag; // Gangster Outbreak (FRLG has no secret bases)
+               };
     /*0x271C*/ u8 playerRoomDecorations[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2728*/ u8 playerRoomDecorationPositions[DECOR_MAX_PLAYERS_HOUSE];
     /*0x2734*/ u8 decorationDesks[10];
