@@ -9,7 +9,9 @@
 #include "main.h"
 #include "malloc.h"
 #include "menu.h"
+#include "main_menu.h"
 #include "overworld.h"
+#include "pokemon.h"
 #include "palette.h"
 #include "sound.h"
 #include "strings.h"
@@ -119,6 +121,7 @@ enum CreditsString
     CREDITS_STRING_SPECIAL_THANKS_5,
     CREDITS_STRING_BRAILLE_CODE_CHECK_4,
     CREDITS_STRING_GRAPHIC_DESIGNER,
+    CREDITS_STRING_THE_END,
     CREDITS_STRING_END
 };
 
@@ -346,8 +349,8 @@ static const struct WindowTemplate sWindowTemplates_Pikachu[] = {
 
 
 
-ALIGNED(4) const u8 gString_PokemonFireRed_Staff[] = _("Pokémon FireRed Version\nStaff");
-ALIGNED(4) const u8 gString_PokemonLeafGreen_Staff[] = _("Pokémon LeafGreen Version\nStaff");
+ALIGNED(4) const u8 gString_PokemonFireRed_Staff[] = _("POKéMON GANGSTER OUTBREAK\nStaff");
+ALIGNED(4) const u8 gString_PokemonLeafGreen_Staff[] = _("POKéMON GANGSTER OUTBREAK\nStaff");
 ALIGNED(4) const u8 gCreditsString_Director[] = _("\n\nDirector\n\n\n\n");
 ALIGNED(4) const u8 gCreditsString_Junichi_Masuda[] = _("\n\n\nJunichi Masuda\n\n\n");
 ALIGNED(4) const u8 gCreditsString_Art_Director_Battle_Director[] = _("\nArt Director\n\nBattle Director\n\n\n");
@@ -433,6 +436,33 @@ ALIGNED(4) const u8 gCreditsString_The_Royal_New_Zealand_Foundation_of_the_Blind
 ALIGNED(4) const u8 gCreditsString_Graphic_Designer[] = _("\n\nGraphic Designer\n\n\n\n");
 ALIGNED(4) const u8 gCreditsString_Akira_Kinashi[] = _("\n\n\nAkira Kinashi\n\n\n");
 
+// Gangster Outbreak credits (see CREDITS_GANGSTER_OUTBREAK.md)
+static const u8 sGangCredits_CreatedBy[] = _("\n\nCreated by\n\n\n\n");
+static const u8 sGangCredits_Wargun[] = _("\n\n\nWARGUN\n\n\n");
+static const u8 sGangCredits_StoryMaps[] = _("\nStory & Map Design\n\nScripts & Graphics\n\n\n");
+static const u8 sGangCredits_Wargun2[] = _("\n\nWARGUN\n\nWARGUN\n\n");
+static const u8 sGangCredits_BaseEngine[] = _("\nBase Engine\n\n\n\n\n");
+static const u8 sGangCredits_Rhh[] = _("\n\npokeemerald-expansion\nROM Hacking Hideout\n\n\n");
+static const u8 sGangCredits_Decomp[] = _("\nDecompilation\n\n\n\n\n");
+static const u8 sGangCredits_Pret[] = _("\n\npret\npokefirered / pokeemerald\n\n\n");
+static const u8 sGangCredits_PlayerSprites[] = _("\nPlayer Sprites\n\n\n\n\n");
+static const u8 sGangCredits_PlayerArtists[] = _("\n\nPokémon Showdown\npokeemerald-rogue\n(Pokabbie)\n\n");
+static const u8 sGangCredits_VillainSprites[] = _("\nVillain Sprites\n\n\n\n\n");
+static const u8 sGangCredits_VillainArtists[] = _("\n\nRHcks\nand unknown artists\n\n\n");
+static const u8 sGangCredits_StatEditor[] = _("\nStat Editor\n\n\n\n\n");
+static const u8 sGangCredits_StatEditorNames[] = _("\n\nPCG06\nArchie\n\n\n");
+static const u8 sGangCredits_StatEditorGfx[] = _("\nStat Editor Graphics\n\n\n\n\n");
+static const u8 sGangCredits_StatEditorGfxNames[] = _("\n\nBlack Fragrant\nMontblanc\nZatsu\n\n");
+static const u8 sGangCredits_BasedOn[] = _("\nBased on\n\n\n\n\n");
+#if defined(FIRERED)
+static const u8 sGangCredits_Original[] = _("\n\nPOKéMON FIRERED\nby GAME FREAK\n\n\n");
+#else
+static const u8 sGangCredits_Original[] = _("\n\nPOKéMON LEAFGREEN\nby GAME FREAK\n\n\n");
+#endif
+static const u8 sGangCredits_ThanksTitle[] = _("\n\nSpecial Thanks\n\n\n\n");
+static const u8 sGangCredits_TheEnd[] = _("\n\n\n{CLEAR_TO 96}THE END\n\n\n");
+static const u8 sGangCredits_ThanksPlayer[] = _("\n\n\nYou, for playing!\n\n\n");
+
 static const u16 sCreditsMonCircle_Pal[] = INCGFX_U16("graphics/credits_frlg/white_circle.pal", ".gbapal");
 static const u32 sCreditsMonCircle_Tiles[] = INCGFX_U32("graphics/credits_frlg/white_circle.png", ".8bpp.smol");
 static const u32 sCreditsMonCircle_Tilemap[] = INCGFX_U32("graphics/credits_frlg/white_circle.bin", ".smolTM");
@@ -490,73 +520,69 @@ static const struct CompressedGraphicsHeader sCopyrightOrTheEndGfxHeaders[] = {
 #define CREDITS_THEENDGFX(idx, duration) { CREDITSSCRCMD_THEENDGFX, CREDITSCLOSING_##idx, duration }
 #define CREDITS_WAITBUTTON(time) { CREDITSSCRCMD_WAITBUTTON, .duration = time }
 
+// Gangster Outbreak: pages in the order of sCreditsTexts; no POKéMON scenes and a text page instead of the THE END picture
 static const struct CreditsScrcmd sCreditsScript[] = {
     CREDITS_MAPNEXT(ROUTE23, 16),
-    CREDITS_PRINT(DIRECTOR, 300),
-    CREDITS_PRINT(ART_DIRECTOR_BATTLE_DIRECTOR, 300),
-    CREDITS_PRINT(PROGRAM_LEADER_PLANNING_LEADER_GRAPHIC_DESIGN_LEADER, 300),
+    { CREDITSSCRCMD_PRINT, 0, 300 },
+    { CREDITSSCRCMD_PRINT, 1, 300 },
+    { CREDITSSCRCMD_PRINT, 2, 300 },
     CREDITS_PRINT(END, 60),
     CREDITS_MAPNEXT(VIRIDIAN_CITY, 0),
-    CREDITS_PRINT(PROGRAMMERS, 211),
-    CREDITS_PRINT(SYSTEM_PROGRAMMERS, 211),
-    CREDITS_PRINT(GRAPHIC_DESIGNERS, 211),
+    { CREDITSSCRCMD_PRINT, 3, 211 },
+    { CREDITSSCRCMD_PRINT, 4, 211 },
+    { CREDITSSCRCMD_PRINT, 5, 211 },
     CREDITS_MAPNEXT(PEWTER_CITY, 0),
-    CREDITS_PRINT(GRAPHIC_DESIGNERS_2, 211),
-    CREDITS_PRINT(MUSIC_COMPOSITION, 210),
-    CREDITS_PRINT(SOUND_EFFECTS, 210),
-    CREDITS_MON(CHARIZARD),
-    CREDITS_MAP(CERULEAN_CITY, 16),
-    CREDITS_PRINT(GAME_DESIGNERS, 211),
-    CREDITS_PRINT(GAME_DESIGNERS_2, 210),
-    CREDITS_PRINT(GAME_SCENARIO, 210),
+    { CREDITSSCRCMD_PRINT, 6, 211 },
+    { CREDITSSCRCMD_PRINT, 7, 210 },
+    { CREDITSSCRCMD_PRINT, 8, 210 },
+    CREDITS_MAPNEXT(CERULEAN_CITY, 16),
+    { CREDITSSCRCMD_PRINT, 9, 211 },
+    { CREDITSSCRCMD_PRINT, 10, 210 },
+    { CREDITSSCRCMD_PRINT, 11, 210 },
     CREDITS_MAPNEXT(ROUTE25, 16),
-    CREDITS_PRINT(SCRIPT_DESIGNER_MAP_DESIGNER, 211),
-    CREDITS_PRINT(PARAMETRIC_DESIGNERS, 210),
-    CREDITS_PRINT(POKEDEX_TEXT, 210),
+    { CREDITSSCRCMD_PRINT, 12, 211 },
+    { CREDITSSCRCMD_PRINT, 13, 210 },
+    { CREDITSSCRCMD_PRINT, 14, 210 },
     CREDITS_MAPNEXT(VERMILION_CITY, 16),
-    CREDITS_PRINT(POKEMON_DESIGNERS, 211),
-    CREDITS_PRINT(POKEMON_DESIGNERS_2, 210),
-    CREDITS_PRINT(POKEMON_DESIGNERS_3, 210),
-    CREDITS_MON(VENUSAUR),
-    CREDITS_MAP(ROUTE10, 16),
-    CREDITS_PRINT(SUPPORTING_PROGRAMMERS, 211),
-    CREDITS_PRINT(NCL_PRODUCT_TESTING, 210),
-    CREDITS_PRINT(SPECIAL_THANKS, 210),
+    { CREDITSSCRCMD_PRINT, 15, 211 },
+    { CREDITSSCRCMD_PRINT, 16, 210 },
+    { CREDITSSCRCMD_PRINT, 17, 210 },
+    CREDITS_MAPNEXT(ROUTE10, 16),
+    { CREDITSSCRCMD_PRINT, 18, 211 },
+    { CREDITSSCRCMD_PRINT, 19, 210 },
+    { CREDITSSCRCMD_PRINT, 20, 210 },
     CREDITS_MAPNEXT(CELADON_CITY, 16),
-    CREDITS_PRINT(SPECIAL_THANKS_2, 221),
-    CREDITS_PRINT(SPECIAL_THANKS_3, 221),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK, 221),
-    CREDITS_PRINT(INFORMATION_SUPERVISORS, 221),
+    { CREDITSSCRCMD_PRINT, 21, 221 },
+    { CREDITSSCRCMD_PRINT, 22, 221 },
+    { CREDITSSCRCMD_PRINT, 23, 221 },
+    { CREDITSSCRCMD_PRINT, 24, 221 },
     CREDITS_PRINT(END, 51),
     CREDITS_MAPNEXT(SAFFRON_CITY, 16),
-    CREDITS_PRINT(COORDINATORS, 211),
-    CREDITS_PRINT(TASK_MANAGERS, 210),
-    CREDITS_PRINT(PRODUCERS, 210),
-    CREDITS_MON(BLASTOISE),
-    CREDITS_MAP(ROUTE17, 16),
-    CREDITS_PRINT(EXECUTIVE_DIRECTOR, 331),
-    CREDITS_PRINT(EXECUTIVE_PRODUCER, 331),
-    CREDITS_PRINT(EXECUTIVE_PRODUCER_2, 331),
+    { CREDITSSCRCMD_PRINT, 25, 211 },
+    { CREDITSSCRCMD_PRINT, 26, 210 },
+    { CREDITSSCRCMD_PRINT, 27, 210 },
+    CREDITS_MAPNEXT(ROUTE17, 16),
+    { CREDITSSCRCMD_PRINT, 28, 331 },
+    { CREDITSSCRCMD_PRINT, 29, 331 },
+    { CREDITSSCRCMD_PRINT, 30, 331 },
     CREDITS_MAPNEXT(FUCHSIA_CITY, 16),
-    CREDITS_PRINT(ENGLISH_VERSION_COORDINATORS, 221),
-    CREDITS_PRINT(TRANSLATOR_TEXT_EDITOR, 221),
-    CREDITS_PRINT(PROGRAMMERS_2, 221),
-    CREDITS_PRINT(ENVIRONMENT_TOOL_PROGRAMMERS, 221),
+    { CREDITSSCRCMD_PRINT, 31, 221 },
+    { CREDITSSCRCMD_PRINT, 32, 221 },
+    { CREDITSSCRCMD_PRINT, 33, 221 },
+    { CREDITSSCRCMD_PRINT, 34, 221 },
     CREDITS_PRINT(END, 52),
     CREDITS_MAPNEXT(CINNABAR_ISLAND, 16),
-    CREDITS_PRINT(GRAPHIC_DESIGNER, 210),
-    CREDITS_PRINT(NOA_PRODUCT_TESTING, 210),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK_2, 211),
-    CREDITS_MON(PIKACHU),
-    CREDITS_MAP(ROUTE21_NORTH, 16),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK_3, 221),
-    CREDITS_PRINT(BRAILLE_CODE_CHECK_4, 221),
-    CREDITS_PRINT(SPECIAL_THANKS_4, 221),
-    CREDITS_PRINT(SPECIAL_THANKS_5, 221),
+    { CREDITSSCRCMD_PRINT, 35, 210 },
+    { CREDITSSCRCMD_PRINT, 36, 210 },
+    { CREDITSSCRCMD_PRINT, 37, 211 },
+    CREDITS_MAPNEXT(ROUTE21_NORTH, 16),
+    { CREDITSSCRCMD_PRINT, 38, 221 },
+    { CREDITSSCRCMD_PRINT, 39, 221 },
+    { CREDITSSCRCMD_PRINT, 40, 221 },
+    { CREDITSSCRCMD_PRINT, 41, 221 },
     CREDITS_PRINT(END, 52),
-    CREDITS_THEENDGFX(ALLRIGHTSRESERVED, 224),
-    CREDITS_THEENDGFX(THEEND, 240),
-    CREDITS_WAITBUTTON(600)
+    CREDITS_PRINT(THE_END, 480),
+    CREDITS_WAITBUTTON(300)
 };
 
 static const ALIGNED(4) u8 sTextColor_Unused[3] = {0, 1, 2};
@@ -573,12 +599,6 @@ static const struct WindowTemplate sCreditsWindowTemplate = {
     .baseBlock = 0x008
 };
 
-static const u16 sPlayerMale_Pal[]     = INCGFX_U16("graphics/credits_frlg/player_male.png", ".gbapal");
-static const u32 sPlayerMale_Tiles[]   = INCGFX_U32("graphics/credits_frlg/player_male.png", ".4bpp.smol");
-static const u16 sPlayerFemale_Pal[]   = INCGFX_U16("graphics/credits_frlg/player_female.png", ".gbapal");
-static const u32 sPlayerFemale_Tiles[] = INCGFX_U32("graphics/credits_frlg/player_female.png", ".4bpp.smol");
-static const u16 sRival_Pal[]          = INCGFX_U16("graphics/credits_frlg/rival.png", ".gbapal");
-static const u32 sRival_Tiles[]        = INCGFX_U32("graphics/credits_frlg/rival.png", ".4bpp.smol");
 static const u16 sGround_Grass_Pal[]   = INCGFX_U16("graphics/credits_frlg/ground_grass.png", ".gbapal");
 static const u32 sGround_Grass_Tiles[] = INCGFX_U32("graphics/credits_frlg/ground_grass.png", ".4bpp.smol");
 static const u16 sGround_Dirt_Pal[]    = INCGFX_U16("graphics/credits_frlg/ground_dirt.png", ".gbapal");
@@ -620,7 +640,7 @@ const union AnimCmd *const sAnimCmdTable_PlayerOrRival[] = {
     sAnimCmds_PlayerOrRival
 };
 
-static const struct SpriteTemplate sPlayerOrRivalSpriteTemplate = {
+static const struct SpriteTemplate UNUSED sPlayerOrRivalSpriteTemplate = {
     .oam = &sOamData_PlayerOrRival,
     .anims = sAnimCmdTable_PlayerOrRival,
     .affineAnims = gDummySpriteAffineAnimTable,
@@ -772,7 +792,17 @@ static const struct CreditsOverworldCmd *const sOverworldMapScenes[] = {
     sOverworldCmd_Route21
 };
 
+// Gangster Outbreak: the hack's own credits first, then the original staff (shown in the same order as the script)
 static const struct CreditsTextHeader sCreditsTexts[] = {
+    { sGangCredits_CreatedBy, sGangCredits_Wargun, FALSE },
+    { sGangCredits_StoryMaps, sGangCredits_Wargun2, FALSE },
+    { sGangCredits_BaseEngine, sGangCredits_Rhh, FALSE },
+    { sGangCredits_Decomp, sGangCredits_Pret, FALSE },
+    { sGangCredits_PlayerSprites, sGangCredits_PlayerArtists, FALSE },
+    { sGangCredits_VillainSprites, sGangCredits_VillainArtists, FALSE },
+    { sGangCredits_StatEditor, sGangCredits_StatEditorNames, FALSE },
+    { sGangCredits_StatEditorGfx, sGangCredits_StatEditorGfxNames, FALSE },
+    { sGangCredits_BasedOn, sGangCredits_Original, FALSE },
     { gCreditsString_Director, gCreditsString_Junichi_Masuda, FALSE },
     { gCreditsString_Art_Director_Battle_Director, gCreditsString_Ken_Sugimori_Shigeki_Morimoto, FALSE },
     { gCreditsString_Program_Leader_Planning_Leader_Graphic_Design_Leader, gCreditsString_Tetsuya_Watanabe_Koji_Nishino_Takao_Unno, FALSE },
@@ -792,12 +822,9 @@ static const struct CreditsTextHeader sCreditsTexts[] = {
     { gCreditsString_POKeMON_Designers_2, gCreditsString_Satoshi_Ohta_Asuka_Iwashita_Takao_Unno_Kanako_Eo_Aimi_Tomita, FALSE },
     { gCreditsString_POKeMON_Designers_3, gCreditsString_Atsuko_Nishida_Muneo_Saito_Rena_Yoshikawa_Jun_Okutani, TRUE  },
     { gCreditsString_Supporting_Programmers, gCreditsString_Teruyuki_Yoshioka_Takao_Nakano_Satoshi_Mitsuhara_Daisuke_Hoshino, FALSE },
-    { gCreditsString_NCL_Product_Testing, gCreditsString_NCL_Super_Mario_Club, FALSE },
     { gCreditsString_Special_Thanks, gCreditsString_Hiro_Nakamura_Hiroyuki_Uesugi_Teruki_Murakawa_Kazuya_Suyama, FALSE },
     { gCreditsString_Special_Thanks_2, gCreditsString_Kenji_Tominaga_Kenjiro_Ito_Tomotaka_Komura_Michiko_Takizawa, FALSE },
     { gCreditsString_Special_Thanks_3, gCreditsString_Makiko_Takada_Mikiko_Ohashi_Shusaku_Egami_Takanao_Kondo_Rui_Kawaguchi, FALSE },
-    { gCreditsString_Braille_Code_Check, gCreditsString_Japan_Braille_Library, FALSE },
-    { gCreditsString_Information_Supervisors, gCreditsString_Hiroki_Enomoto_Kazuyuki_Terada_Yuri_Sakurai_Yumi_Funasaka_Naoko_Yanase, FALSE },
     { gCreditsString_Coordinators, gCreditsString_Azusa_Tajima_Akira_Kinashi_Kazuki_Yoshihara_Retsuji_Nomoto, FALSE },
     { gCreditsString_Task_Managers, gCreditsString_Hitoshi_Yamagami_Gakuji_Nomoto, TRUE  },
     { gCreditsString_Producers, gCreditsString_Hiroyuki_Jinnai_Takehiro_Izushi_Hiroaki_Tsuru, FALSE },
@@ -808,13 +835,8 @@ static const struct CreditsTextHeader sCreditsTexts[] = {
     { gCreditsString_Translator_Text_Editor, gCreditsString_Nob_Ogasawara_Teresa_Lillygren, FALSE },
     { gCreditsString_Programmers_2, gCreditsString_Teruki_Murakawa_Souichi_Yamamoto_Yuichiro_Ito_Akira_Kinashi, FALSE },
     { gCreditsString_Environment_Tool_Programmers, gCreditsString_Teruki_Murakawa_Souichi_Yamamoto_Kimiko_Nakamichi, TRUE  },
-    { gCreditsString_NOA_Product_Testing, gCreditsString_Thomas_Hertzog_Kathy_Huguenard_Mika_Kurosawa, TRUE  },
-    { gCreditsString_Braille_Code_Check_2, gCreditsString_National_Federation_of_the_Blind_Patricia_A_Maurer_Japan_Braille_Library_European_Blind_Union, TRUE  },
-    { gCreditsString_Braille_Code_Check_3, gCreditsString_National_Information_Library_Service_Margaret_Campion, TRUE  },
-    { gCreditsString_Special_Thanks_4, gCreditsString_Takehiro_Izushi_Motoyasu_Tojima_Hitoshi_Yamagami_Hiroyuki_Uesugi, FALSE },
-    { gCreditsString_Special_Thanks_5, gCreditsString_Nicola_Pratt_Barlow_Shellie_Dow_Anthony_Howitt_Naoko_Saeki_Kyoko_Onishi, FALSE },
-    { gCreditsString_Braille_Code_Check_4, gCreditsString_The_Royal_New_Zealand_Foundation_of_the_Blind_Greg_Moran, FALSE },
-    { gCreditsString_Graphic_Designer, gCreditsString_Akira_Kinashi, FALSE },
+    { sGangCredits_ThanksTitle, sGangCredits_ThanksPlayer, FALSE },
+    { sGangCredits_TheEnd, gText_EmptyString2, FALSE },
     { gText_EmptyString2, gText_EmptyString2, FALSE }
 };
 
@@ -856,8 +878,8 @@ static void CB2_Credits(void)
         FlagClear(FLAG_HIDE_MAP_NAME_POPUP);
         gDisableMapMusicChangeOnMapLoad = MUSIC_DISABLE_OFF;
         Free(sCreditsMgr);
-        SoftReset(RESET_ALL);
-        // noreturn
+        // Gangster Outbreak: straight to the main menu with NEW GAME+ selected instead of a reset
+        MainMenu_OpenAfterCredits();
     }
 }
 
@@ -1434,8 +1456,7 @@ static void DestroyPlayerOrRivalSprite(void)
     if (sCreditsMgr->taskId != TASK_NONE)
     {
         struct CreditsTaskData * data = (void *)gTasks[sCreditsMgr->taskId].data;
-        FreeSpriteTilesByTag(data->characterTilesTag);
-        DestroySprite(&gSprites[data->characterSpriteId]);
+        FreeAndDestroyTrainerPicSprite(data->characterSpriteId);
         FreeSpriteTilesByTag(data->groundTilesTag);
         DestroySprite(&gSprites[data->groundSpriteId]);
         DestroyTask(sCreditsMgr->taskId);
@@ -1475,40 +1496,12 @@ static void LoadPlayerOrRivalSprite(u8 whichScene)
         data->spriteMoveCmd = sPlayerRivalSpriteParams[whichScene][2];
         data->characterTilesTag = GFXTAG_CHARACTER;
         data->characterPalTag = TAG_NONE;
-        switch (sPlayerRivalSpriteParams[whichScene][0])
-        {
-        case 0:
-            // Player
-            if (gSaveBlock2Ptr->playerGender == MALE)
-            {
-                sprSheet.data = sPlayerMale_Tiles;
-                sprSheet.size = 0x3000;
-                sprSheet.tag = data->characterTilesTag;
-                LoadCompressedSpriteSheet(&sprSheet);
-                LoadPalette(sPlayerMale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerMale_Pal));
-            }
-            else
-            {
-                sprSheet.data = sPlayerFemale_Tiles;
-                sprSheet.size = 0x3000;
-                sprSheet.tag = data->characterTilesTag;
-                LoadCompressedSpriteSheet(&sprSheet);
-                LoadPalette(sPlayerFemale_Pal, OBJ_PLTT_ID(15), sizeof(sPlayerFemale_Pal));
-            }
-            break;
-        case 1:
-            // Rival
-            sprSheet.data = sRival_Tiles;
-            sprSheet.size = 0x3000;
-            sprSheet.tag = data->characterTilesTag;
-            LoadCompressedSpriteSheet(&sprSheet);
-            LoadPalette(sRival_Pal, OBJ_PLTT_ID(15), sizeof(sRival_Pal));
-            break;
-        }
-        sprTemplate = sPlayerOrRivalSpriteTemplate;
-        sprTemplate.tileTag = data->characterTilesTag;
-        data->characterSpriteId = CreateSprite(&sprTemplate, x, y, 0);
-        gSprites[data->characterSpriteId].oam.paletteNum = 15;
+        // Gangster Outbreak: the player's own (custom) trainer pic and SILVER instead of the running RED/LEAF/BLUE sprites
+        if (sPlayerRivalSpriteParams[whichScene][0] == 0)
+            data->characterSpriteId = CreateTrainerPicSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender), TRUE, x, y, 15, TAG_NONE);
+        else
+            data->characterSpriteId = CreateTrainerPicSprite(TRAINER_PIC_CHAMPION_RIVAL_FRLG, TRUE, x, y, 15, TAG_NONE);
+        gSprites[data->characterSpriteId].oam.priority = 0;
         gSprites[data->characterSpriteId].subpriority = 0;
 
         data->groundTilesTag = GFXTAG_GROUND;

@@ -29,6 +29,8 @@
 #include "pokemon.h"
 #include "random.h"
 #include "rtc.h"
+#include "malloc.h"
+#include "m4a.h"
 #include "save.h"
 #include "load_save.h"
 #include "new_game.h"
@@ -937,6 +939,22 @@ static void Task_SwitchSaveFile(u8 taskId)
         Sav2_ClearSetDefault();
     sCurrItemAndOptionMenuCheck = 0;
     SetMainCallback2(CB2_ReinitMainMenu);
+}
+
+// Gangster Outbreak: after the credits the main menu opens with NEW GAME+ selected (no soft reset).
+// The Hall of Fame has just saved, so the save is loaded again like at boot.
+void MainMenu_OpenAfterCredits(void)
+{
+    m4aMPlayAllStop();
+    InitHeap(gHeap, HEAP_SIZE);
+    ResetMenuAndMonGlobals();
+    Save_ResetSaveCounters();
+    LoadGameSave(SAVE_NORMAL);
+    if (gSaveFileStatus == SAVE_STATUS_EMPTY || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+        Sav2_ClearSetDefault();
+    sCurrItemAndOptionMenuCheck = (NewGamePlus_IsUnlocked() && !IsMysteryGiftEnabled()) ? 2 : 0;
+    PlayBGM(MUS_TITLE);
+    SetMainCallback2(CB2_InitMainMenu);
 }
 
 static void Task_HighlightSelectedMainMenuItem(u8 taskId)

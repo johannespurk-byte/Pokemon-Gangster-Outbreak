@@ -1270,6 +1270,13 @@ static void SpriteCB_PokeballGlowEffect(struct Sprite *sprite)
 static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
 {
     u8 spriteId;
+    // Gangster Outbreak: never place more balls than the party has (an empty party used to loop until OUT OF SPRITE SLOTS)
+    if (sprite->sNumMons <= 0 || sprite->sCounter >= PARTY_SIZE)
+    {
+        sprite->sTimer = 32;
+        sprite->sState++;
+        return;
+    }
     if (sprite->sTimer == 0 || (--sprite->sTimer) == 0)
     {
         sprite->sTimer = 25;
