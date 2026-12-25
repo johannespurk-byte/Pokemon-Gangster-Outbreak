@@ -14,7 +14,7 @@ Pokémon Gangster Outbreak ist ein ROM-Hack auf Basis von pokeemerald-expansion 
 | ROM-Datei | Pokemon Gangster Outbreak.gba (aus pokefirered.gba) |
 | Interner Titel | GANGSTER OUT |
 | Auf dem PC | `./update_und_bauen.sh` holt den Stand und legt die ROM auf den Desktop |
-| Download | Vollversion über den Google-Drive-Link auf der Seite Wargun Romhacks; Patch (.bps) erzeugt `./update_und_bauen.sh` mit der originalen FeuerRot-ROM (tools/make\_patch.py) |
+| Download | Vollversion über den Google-Drive-Link auf der Seite Wargun Romhacks; Patch (.bps) für die deutsche Feuerrote Edition (CRC32 1A81EEDF), erzeugt mit tools/make\_patch.py |
 
 Docs und Commit-Nachrichten sind Deutsch.
 
@@ -244,7 +244,7 @@ Im Preisraum gibt es nur noch Legendäre auf Lv. 35, jeweils mit ihrem Mega-Stei
 
 ## Offene Planung
 
-- [ ] Patch erstellen und auf der Seite Wargun Romhacks hochladen – Werkzeug fertig: tools/make\_patch.py erzeugt die .bps-Datei aus der eigenen FeuerRot-ROM (USA 1.0), update\_und\_bauen.sh legt sie mit auf den Desktop; fehlt nur noch das Hochladen
+- [x] Patch erstellen und hochladen – erledigt 25.12.2026: .bps für die deutsche Feuerrote Edition, Release 1.0 auf GitHub (tools/make\_patch.py)
 - [x] In engen Tilesets (GRAVE TOWN, FLARE CITY, CLASH CITY, Indigo Plateau) fehlen Bus, Lager, umgekippte Autos und Schrotthaufen – erledigt mit tight\_deco.py: Bus, Autos, Lager, Schrott und Masten in GRAVE TOWN, FLARE CITY, CLASH CITY und am Indigo Plateau (ungenutzte Tiles freigemacht). Krater und zweiter Schrotthaufen passen nicht mehr hinein, in FLARE CITY ist kein Platz für den Bus
 - [x] Strände von Route 19, 20 und 21 mit Wrack-Teilen, Route 19 und 20 mit zusätzlichen Beutetaschen (beach\_deco.py). Route 17 bleibt mit Absicht ohne Deko und Bots: Auf dem Gefälle des Radwegs würden Bodenteile das Rollen stoppen, und die Tore auf Route 16 und 18 haben Bots.
 - [x] Im Intro prüfen, ob noch ein Pokémon-Ruf zu hören ist – erledigt: der letzte Ruf kam vom Porygon im RHH-Intro („Powered by“) und ist entfernt; GF-Logo, Gang-Stadt und Titelbildschirm haben keinen Ruf

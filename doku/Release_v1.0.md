@@ -6,7 +6,7 @@ Kanto nach dem Zusammenbruch: Banden aus allen Generationen haben die Arenen üb
 
 **[Herunterladen (Google Drive)](https://drive.google.com/drive/folders/1GHrsn2pxPJe7hy80g2TO3GJCy4eUuiX9?usp=sharing)**
 
-Gespielt wird über einen Patch auf die eigene, unveränderte ROM von **Pokémon Feuerrot (USA) 1.0**:
+Gespielt wird über einen Patch (`Pokemon Gangster Outbreak.bps`) auf die eigene, unveränderte ROM von **Pokémon Feuerrote Edition (Deutschland)** (CRC32 1A81EEDF):
 
 1. Patch (.bps) herunterladen.
 2. In [RomPatcher.js](https://www.marcrobledo.com/RomPatcher.js/) oder Floating IPS die eigene ROM und den Patch wählen, „Apply patch“.
