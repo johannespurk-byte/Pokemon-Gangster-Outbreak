@@ -197,7 +197,7 @@ Werkzeuge: `tools/apocalypse/mtmoon.py`, `cave_deco.py` (Teile und Paletten), `c
 - **Seeschauminseln ohne Felsen-Rätsel:** die Stärke-Felsen liegen von Anfang an an ihrem Ziel, beide Strömungen (B3F und B4F) sind gestoppt; man kommt mit Surfer direkt zu Arktos.
 - **Eisfallhöhle (POACHER CAVE) ohne Lorelei-Szene:** Lorelei und die Wilderer sind nicht mehr in der Höhle; ihr Ergebnis gilt sofort (Lorelei zu Hause auf Eiland Vier, Forscher im Ruinental weg).
 - **Top Vier immer offen:** nach der Ruhmeshalle sperrt die Wache den Eingang nicht mehr („Lorelei ist nicht da“); Revanche sofort möglich.
-- **Ende des Spiels:** Absturz der Ruhmeshalle behoben; Abspann mit eigenen Credits (WARGUN, RHH, pret, Sprite-Künstler), eigener Spielerfigur und Silver statt Red/Blau, ohne Glurak/Bisaflor/Turtok/Pikachu-Szenen; danach direkt das Hauptmenü mit NEW GAME+ ausgewählt.
+- **Ende des Spiels:** Absturz der Ruhmeshalle behoben; Abspann mit eigenen Credits (WARGUN, RHH, pret, Sprite-Künstler, danach gekürzt die wichtigsten Game-Freak-Mitarbeiter), eigener Spielerfigur und Silver statt Red/Blau, ohne Glurak/Bisaflor/Turtok/Pikachu-Szenen; danach direkt das Hauptmenü mit NEW GAME+ ausgewählt.
 - **Gehorsam:** alle Pokémon gehorchen immer, auch geklaute; die Level-Caps halten das Spiel fair.
 - **Zwei Spielstände:** SAVE A und SAVE B, im Hauptmenü mit Links/Rechts umschalten. Beim Speichern wählst du jedes Mal, in welches Fach; liegt im anderen schon ein Spiel, fragt das Spiel vor dem Überschreiben nach.
 - **Bots auf den Routen:** Heil-Bot und Shop-Bot auf 46 Routen, Wäldern und Inseln; der Shop-Bot hat je einen Ball, ein Heil-, ein Entwicklungs- und ein Kampf-Item im Angebot.
