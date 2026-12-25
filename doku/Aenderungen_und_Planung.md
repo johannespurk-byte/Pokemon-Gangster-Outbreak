@@ -14,7 +14,7 @@ Pokémon Gangster Outbreak ist ein ROM-Hack auf Basis von pokeemerald-expansion 
 | ROM-Datei | Pokemon Gangster Outbreak.gba (aus pokefirered.gba) |
 | Interner Titel | GANGSTER OUT |
 | Auf dem PC | `./update_und_bauen.sh` holt den Stand und legt die ROM auf den Desktop |
-| Download | Beta über den Google-Drive-Link auf der Seite Wargun Romhacks; Patch (.bps) erzeugt `./update_und_bauen.sh` mit der originalen FeuerRot-ROM (tools/make\_patch.py) |
+| Download | Vollversion über den Google-Drive-Link auf der Seite Wargun Romhacks; Patch (.bps) erzeugt `./update_und_bauen.sh` mit der originalen FeuerRot-ROM (tools/make\_patch.py) |
 
 Docs und Commit-Nachrichten sind Deutsch.
 
