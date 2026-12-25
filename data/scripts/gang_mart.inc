@@ -154,7 +154,7 @@ EventScript_GangMart4::
 	return
 
 	.align 2
-GangMart_Items4: @ ENFORCER, 62 items
+GangMart_Items4: @ ENFORCER, 66 items
 	.2byte ITEM_GREAT_BALL
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_NET_BALL
@@ -217,6 +217,10 @@ GangMart_Items4: @ ENFORCER, 62 items
 	.2byte ITEM_SLOWBRONITE
 	.2byte ITEM_AMPHAROSITE
 	.2byte ITEM_SCIZORITE
+	.2byte ITEM_ICIUM_Z
+	.2byte ITEM_FIGHTINIUM_Z
+	.2byte ITEM_FLYINIUM_Z
+	.2byte ITEM_BUGINIUM_Z
 	pokemartlistend
 
 EventScript_GangMart5::
@@ -224,7 +228,7 @@ EventScript_GangMart5::
 	return
 
 	.align 2
-GangMart_Items5: @ HITMAN, 85 items
+GangMart_Items5: @ HITMAN, 95 items
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_DUSK_BALL
@@ -310,6 +314,16 @@ GangMart_Items5: @ HITMAN, 85 items
 	.2byte ITEM_SCEPTILITE
 	.2byte ITEM_BLAZIKENITE
 	.2byte ITEM_SWAMPERTITE
+	.2byte ITEM_ICIUM_Z
+	.2byte ITEM_FIGHTINIUM_Z
+	.2byte ITEM_FLYINIUM_Z
+	.2byte ITEM_BUGINIUM_Z
+	.2byte ITEM_POISONIUM_Z
+	.2byte ITEM_GROUNDIUM_Z
+	.2byte ITEM_ROCKIUM_Z
+	.2byte ITEM_PSYCHIUM_Z
+	.2byte ITEM_PIKANIUM_Z
+	.2byte ITEM_EEVIUM_Z
 	pokemartlistend
 
 EventScript_GangMart6::
@@ -317,7 +331,7 @@ EventScript_GangMart6::
 	return
 
 	.align 2
-GangMart_Items6: @ CAPO, 102 items
+GangMart_Items6: @ CAPO, 118 items
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_DUSK_BALL
@@ -420,6 +434,22 @@ GangMart_Items6: @ CAPO, 102 items
 	.2byte ITEM_MANECTITE
 	.2byte ITEM_SALAMENCITE
 	.2byte ITEM_METAGROSSITE
+	.2byte ITEM_ICIUM_Z
+	.2byte ITEM_FIGHTINIUM_Z
+	.2byte ITEM_FLYINIUM_Z
+	.2byte ITEM_BUGINIUM_Z
+	.2byte ITEM_POISONIUM_Z
+	.2byte ITEM_GROUNDIUM_Z
+	.2byte ITEM_ROCKIUM_Z
+	.2byte ITEM_PSYCHIUM_Z
+	.2byte ITEM_PIKANIUM_Z
+	.2byte ITEM_EEVIUM_Z
+	.2byte ITEM_GHOSTIUM_Z
+	.2byte ITEM_DARKINIUM_Z
+	.2byte ITEM_STEELIUM_Z
+	.2byte ITEM_FAIRIUM_Z
+	.2byte ITEM_SNORLIUM_Z
+	.2byte ITEM_ALORAICHIUM_Z
 	pokemartlistend
 
 EventScript_GangMart7::
@@ -427,7 +457,7 @@ EventScript_GangMart7::
 	return
 
 	.align 2
-GangMart_Items7: @ UNDERBOSS, 120 items
+GangMart_Items7: @ UNDERBOSS, 144 items
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_DUSK_BALL
@@ -548,6 +578,30 @@ GangMart_Items7: @ UNDERBOSS, 120 items
 	.2byte ITEM_LOPUNNITE
 	.2byte ITEM_ABOMASITE
 	.2byte ITEM_GALLADITE
+	.2byte ITEM_ICIUM_Z
+	.2byte ITEM_FIGHTINIUM_Z
+	.2byte ITEM_FLYINIUM_Z
+	.2byte ITEM_BUGINIUM_Z
+	.2byte ITEM_POISONIUM_Z
+	.2byte ITEM_GROUNDIUM_Z
+	.2byte ITEM_ROCKIUM_Z
+	.2byte ITEM_PSYCHIUM_Z
+	.2byte ITEM_PIKANIUM_Z
+	.2byte ITEM_EEVIUM_Z
+	.2byte ITEM_GHOSTIUM_Z
+	.2byte ITEM_DARKINIUM_Z
+	.2byte ITEM_STEELIUM_Z
+	.2byte ITEM_FAIRIUM_Z
+	.2byte ITEM_SNORLIUM_Z
+	.2byte ITEM_ALORAICHIUM_Z
+	.2byte ITEM_DRAGONIUM_Z
+	.2byte ITEM_DECIDIUM_Z
+	.2byte ITEM_INCINIUM_Z
+	.2byte ITEM_PRIMARIUM_Z
+	.2byte ITEM_LYCANIUM_Z
+	.2byte ITEM_MIMIKIUM_Z
+	.2byte ITEM_KOMMONIUM_Z
+	.2byte ITEM_PIKASHUNIUM_Z
 	pokemartlistend
 
 EventScript_GangMart8::
@@ -555,7 +609,7 @@ EventScript_GangMart8::
 	return
 
 	.align 2
-GangMart_Items8: @ KINGPIN, 131 items
+GangMart_Items8: @ KINGPIN, 161 items
 	.2byte ITEM_ULTRA_BALL
 	.2byte ITEM_QUICK_BALL
 	.2byte ITEM_DUSK_BALL
@@ -687,4 +741,34 @@ GangMart_Items8: @ KINGPIN, 131 items
 	.2byte ITEM_EXCADRITE
 	.2byte ITEM_RAICHUNITE_X
 	.2byte ITEM_RAICHUNITE_Y
+	.2byte ITEM_ICIUM_Z
+	.2byte ITEM_FIGHTINIUM_Z
+	.2byte ITEM_FLYINIUM_Z
+	.2byte ITEM_BUGINIUM_Z
+	.2byte ITEM_POISONIUM_Z
+	.2byte ITEM_GROUNDIUM_Z
+	.2byte ITEM_ROCKIUM_Z
+	.2byte ITEM_PSYCHIUM_Z
+	.2byte ITEM_PIKANIUM_Z
+	.2byte ITEM_EEVIUM_Z
+	.2byte ITEM_GHOSTIUM_Z
+	.2byte ITEM_DARKINIUM_Z
+	.2byte ITEM_STEELIUM_Z
+	.2byte ITEM_FAIRIUM_Z
+	.2byte ITEM_SNORLIUM_Z
+	.2byte ITEM_ALORAICHIUM_Z
+	.2byte ITEM_DRAGONIUM_Z
+	.2byte ITEM_DECIDIUM_Z
+	.2byte ITEM_INCINIUM_Z
+	.2byte ITEM_PRIMARIUM_Z
+	.2byte ITEM_LYCANIUM_Z
+	.2byte ITEM_MIMIKIUM_Z
+	.2byte ITEM_KOMMONIUM_Z
+	.2byte ITEM_PIKASHUNIUM_Z
+	.2byte ITEM_MEWNIUM_Z
+	.2byte ITEM_TAPUNIUM_Z
+	.2byte ITEM_SOLGANIUM_Z
+	.2byte ITEM_LUNALIUM_Z
+	.2byte ITEM_MARSHADIUM_Z
+	.2byte ITEM_ULTRANECROZIUM_Z
 	pokemartlistend

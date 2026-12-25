@@ -38,8 +38,20 @@ MEGA = [
 ]
 
 
+# Z-crystals (the Z-POWER RING comes with badge 4 together with the NORMAL/FIRE/WATER/ELECTRIC/GRASS ones)
+ZCRYSTALS = [
+    '', '', '', '',                                                             # RECRUIT - SOLDIER
+    'ICIUM_Z FIGHTINIUM_Z FLYINIUM_Z BUGINIUM_Z',                               # ENFORCER
+    'POISONIUM_Z GROUNDIUM_Z ROCKIUM_Z PSYCHIUM_Z PIKANIUM_Z EEVIUM_Z',         # HITMAN
+    'GHOSTIUM_Z DARKINIUM_Z STEELIUM_Z FAIRIUM_Z SNORLIUM_Z ALORAICHIUM_Z',     # CAPO
+    'DRAGONIUM_Z DECIDIUM_Z INCINIUM_Z PRIMARIUM_Z LYCANIUM_Z MIMIKIUM_Z '
+    'KOMMONIUM_Z PIKASHUNIUM_Z',                                                # UNDERBOSS
+    'MEWNIUM_Z TAPUNIUM_Z SOLGANIUM_Z LUNALIUM_Z MARSHADIUM_Z ULTRANECROZIUM_Z',  # KINGPIN
+]
+
+
 def evo_items(rank):
-    return ' '.join(x for x in EVO[:rank + 1] + MEGA[:rank + 1] if x)
+    return ' '.join(x for x in EVO[:rank + 1] + MEGA[:rank + 1] + ZCRYSTALS[:rank + 1] if x)
 
 
 HELD_1 = 'LEFTOVERS EXPERT_BELT ROCKY_HELMET'

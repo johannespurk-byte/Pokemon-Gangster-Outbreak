@@ -390,6 +390,8 @@ u32 GangItems_GetPrice(enum Item itemId)
         // mega stones cost nothing in the expansion; the marts sell some of them from the second rank on
         if (GetItemHoldEffect(itemId) == HOLD_EFFECT_MEGA_STONE)
             return 10000;
+        if (GetItemHoldEffect(itemId) == HOLD_EFFECT_Z_CRYSTAL)
+            return 8000;
         return 0;
     }
 }
