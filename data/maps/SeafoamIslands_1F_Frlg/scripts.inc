@@ -4,4 +4,5 @@ SeafoamIslands_1F_Frlg_MapScripts::
 
 SeafoamIslands_1F_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_SEAFOAM_ISLANDS_1F
+	call Route20_EventScript_SettleSeafoamBoulders
 	end

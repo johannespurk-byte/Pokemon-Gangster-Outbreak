@@ -3,28 +3,28 @@ Route20_Frlg_MapScripts::
 	.byte 0
 
 Route20_OnTransition::
-	call_if_unset FLAG_STOPPED_SEAFOAM_B3F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB3F
-	call_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB4F
+	call Route20_EventScript_SettleSeafoamBoulders
 	end
 
-Route20_EventScript_ResetSeafoamBouldersForB3F::
-	clearflag FLAG_HIDE_SEAFOAM_1F_BOULDER_1
-	clearflag FLAG_HIDE_SEAFOAM_1F_BOULDER_2
+@ Gangster Outbreak: no boulder puzzle in the SEAFOAM ISLANDS. The boulders already lie where the puzzle
+@ wants them (B3F and B4F), both currents are stopped from the start, the other boulders are gone.
+Route20_EventScript_SettleSeafoamBoulders::
+	setflag FLAG_HIDE_SEAFOAM_1F_BOULDER_1
+	setflag FLAG_HIDE_SEAFOAM_1F_BOULDER_2
 	setflag FLAG_HIDE_SEAFOAM_B1F_BOULDER_1
 	setflag FLAG_HIDE_SEAFOAM_B1F_BOULDER_2
 	setflag FLAG_HIDE_SEAFOAM_B2F_BOULDER_1
 	setflag FLAG_HIDE_SEAFOAM_B2F_BOULDER_2
-	setflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_1
-	setflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_2
-	return
-
-Route20_EventScript_ResetSeafoamBouldersForB4F::
-	clearflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_3
-	clearflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_4
-	clearflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_5
-	clearflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_6
-	setflag FLAG_HIDE_SEAFOAM_B4F_BOULDER_1
-	setflag FLAG_HIDE_SEAFOAM_B4F_BOULDER_2
+	clearflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_1
+	clearflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_2
+	setflag FLAG_STOPPED_SEAFOAM_B3F_CURRENT
+	setflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_3
+	setflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_4
+	setflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_5
+	setflag FLAG_HIDE_SEAFOAM_B3F_BOULDER_6
+	clearflag FLAG_HIDE_SEAFOAM_B4F_BOULDER_1
+	clearflag FLAG_HIDE_SEAFOAM_B4F_BOULDER_2
+	setflag FLAG_STOPPED_SEAFOAM_B4F_CURRENT
 	return
 
 Route20_EventScript_SeafoamIslandsSign::
